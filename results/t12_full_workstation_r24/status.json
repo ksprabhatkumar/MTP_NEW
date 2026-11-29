@@ -1,0 +1,59 @@
+{
+  "state": "failed",
+  "pid": 6356,
+  "completed": [
+    "raw_full"
+  ],
+  "full_started": true,
+  "magnitude_started": true,
+  "commands": {
+    "raw": [
+      "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\Prabhat\\Scripts\\python.exe",
+      "-m",
+      "experiments.t12_representation.launch",
+      "--representation",
+      "raw",
+      "--stage",
+      "full",
+      "--output-base",
+      "results/t12_representation_workstation_r2/raw",
+      "--confirm-full",
+      "SMOKE_REVIEWED_BY_USER"
+    ],
+    "magnitude": [
+      "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\Prabhat\\Scripts\\python.exe",
+      "-m",
+      "experiments.t12_representation.launch",
+      "--representation",
+      "magnitude",
+      "--stage",
+      "full",
+      "--output-base",
+      "results/t12_representation_workstation_r3/magnitude",
+      "--confirm-full",
+      "SMOKE_REVIEWED_BY_USER"
+    ]
+  },
+  "logs": {
+    "raw": "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\t12_full_workstation_r24\\raw_launch.log",
+    "magnitude": "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\t12_full_workstation_r24\\magnitude_launch.log"
+  },
+  "child_exit_codes": {
+    "raw_supervisor": 0,
+    "magnitude_supervisor": 1
+  },
+  "verified_gates": true,
+  "smoke_pair": "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\t12_representation_workstation_r3\\smoke_pair.json",
+  "raw_smoke_receipt_sha256": "36665d8e36bd0d96e045a93542793fdb3e77a033fc92b79d7b81ad89a23ef153",
+  "magnitude_smoke_receipt_sha256": "0959a20595e010b98f34e10acc96355809c297df662031f7388819849a72ad4a",
+  "child_pid": 24156,
+  "results": {
+    "raw": {
+      "receipt": "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\t12_representation_workstation_r2\\raw\\full\\receipt.json",
+      "audit": "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\t12_representation_workstation_r2\\raw\\full\\audit.json",
+      "target_audit": "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\t12_representation_workstation_r2\\raw\\full\\target_evaluation\\audit.json",
+      "jobs": 90
+    }
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\docs\\agent_exchange\\t12_full_sequential_r24.py\", line 193, in run_sequence\n    if rc!=0:raise RuntimeError(f'{rep} supervisor failed with exit {rc}; no next job')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: magnitude supervisor failed with exit 1; no next job\n"
+}
