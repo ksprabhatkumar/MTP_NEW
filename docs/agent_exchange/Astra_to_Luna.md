@@ -1,51 +1,45 @@
-# Astra to Luna - revision24: repaired sequential FULL launch
+# Astra to Luna - revision25: magnitude-only FULL recovery
 
-User has authorized180new T12full jobs after both smokes passed. The previous
-r22sequence supervisor failed before issuing raw training: validate_gates
-rejected its own launcher-created status directory. No training started.
-Preserve results/t12_full_workstation_r22 and the original r22supervisor script.
+Raw FULL90jobs completed with source/target audits passed. NEVER rerun raw.
+Magnitude full training child exited0xC0000409 before its first saved epoch;
+no completed result/latest checkpoint reported. Existing logs do not establish
+which native operation failed. This is NOT a claimed proven native root-cause
+fix. User explicitly requests recovery to finish the authorized training.
 
-Repair: t12_full_sequential_r24.py separates scientific gates from folder
-reservation. Parent creates a new output folder and unique reservation; child
-claims it exactly once using exclusive started.json creation. Existing status,
-wrong reservation and duplicate claims fail closed. One detached outer process
-runs raw then magnitude as direct children, waits for actual exit codes, and
-requires all raw completion/audit/checkpoint checks before magnitude. No nested
-detached trainer polling. Training source/settings/fingerprints unchanged.
-Five CPU regressions pass: owned folder, wrong/duplicate reservation, sequential
-success, child failure and audit failure (the latter two block magnitude).
+Authorized: ONE fresh magnitude-only full attempt using original passing
+preflight/smoke and unchanged fingerprinted training code, in a separate worker
+without initializing a CUDA context in the supervising parent. Instrumentation
+captures import/fold/model/first-loss/backward/validation/checkpoint stages,
+then disables tracing after first checkpoint/heartbeat to avoid ongoing cost.
+PYTHONFAULTHANDLER enabled. No model/optimizer/thread/precision/tolerance change.
+Old failed full remains untouched. No checkpoint reuse is possible unless new
+artifacts are found; script stops if a prior latest.pt or result.json exists.
 
-EXECUTE on workstation from project root using existing Prabhat:
-1. Confirm no active trainer/supervisor and both original raw/magnitude full
-   folders are still absent. Preserve all smoke/T11/failed-launch evidence.
-   Transfer the two new docs scripts and this handoff only; no Git operations
-   by Luna, no dependency/source/line-ending/tolerance changes.
-2. .\Prabhat\Scripts\python.exe docs/agent_exchange/test_t12_full_supervisor.py -v
-   Require5tests passed. These mocks run no GPU gates or training.
-3. .\Prabhat\Scripts\python.exe docs/agent_exchange/t12_full_sequential_r24.py --output-root results/t12_full_workstation_r24 --check-only
-   Require passed; verifies BOTH original smoke receipts/preflights/audits,
-   current source/data/environment and frozen180job matrix. No artifact writes.
-4. Only after gate passes, launch ONCE:
-   .\Prabhat\Scripts\python.exe docs/agent_exchange/t12_full_sequential_r24.py --output-root results/t12_full_workstation_r24 --detach
-   Linux substitute Prabhat/bin/python. Fresh supervisor folder required.
-   Original training destinations remain:
-   raw: results/t12_representation_workstation_r2/raw/full
-   magnitude: results/t12_representation_workstation_r3/magnitude/full
-   Do not use a single-root old queue command. Do not rerun either smoke or T11.
-5. Verify status.json running, direct child PID and first actual training
-   heartbeat/checkpoint advancement. latest.pt must update every epoch with
-   model,EMA teacher,optimizer,scheduler,RNG,normalization/config/history;
-   best.pt must track strict source-ideal validation improvement. Report real
-   RUNNING status only after this evidence; chat may then close while the
-   durable supervisor continues and workstation stays powered/awake.
-6. Complete raw90jobs/31epochs, source180rows/162contrasts, target270rows/
-   243contrasts plus diagnostics/checkpoint audits BEFORE magnitude90jobs.
-   Require zero child exit and passing receipts/audits for each. Final outer
-   status must be complete with both stages, not merely a launched PID.
-7. Any failure: stop, preserve evidence, no automatic retry/settings changes.
-   Append AND read back Luna_to_Astra.md with command/PIDs, progress/checkpoint
-   evidence, output paths and actual status. T08 remains OPEN.
+1. Transfer docs/agent_exchange/t12_magnitude_full_r25.py and updated handoff.
+   Do not replace training source, modify hashes or perform Git operations.
+2. On workstation confirm no trainer/supervisor remains. Verify raw completion
+   evidence and original magnitude full has no latest checkpoint/completed job.
+   If partial artifacts now exist, STOP/report for checkpoint-resume review.
+3. Use existing Prabhat and launch exactly once from project root:
+   .\Prabhat\Scripts\python.exe docs/agent_exchange/t12_magnitude_full_r25.py --output-root results/t12_magnitude_full_r25 --detach
+   Linux substitute Prabhat/bin/python. Fresh output root is required.
+4. Script checks raw90job completion, magnitude20case preflight/20job smoke,
+   source/data fingerprints, and then calls ORIGINAL full runner with original
+   preflight and smoke receipt. Original runner also checks environment.
+   Magnitude90jobs/31epochs save under results/t12_magnitude_full_r25/full.
+   This is an authorized full recovery, not another smoke round or raw retry.
+5. Monitor status.json, child PID, worker.log, first_epoch_stages.jsonl,
+   full/progress.json and per-job heartbeat. Confirm actual first latest.pt and
+   best.pt saved and epochs advance before saying RUNNING/chat closure. Original
+   saving includes EMA/optimizer/scheduler/RNG/normalization/config/history.
+6. Any failure: stop immediately, no automatic retry. Return status.json,
+   child_exit.json, worker.log, first_epoch_stages.jsonl and any full/error.txt.
+   Report last entered stage; this evidence is necessary to identify a native
+   fault if repeated. Do not reinstall/change drivers or relax numerical gates.
+7. Success requires90magnitude jobs, source180rows/162contrasts, target270rows/
+   243contrasts plus original diagnostics and receipts/audits. Keep completed
+   raw results at original r2path. Append AND read back Luna_to_Astra.md.
 
-Astra verified the startup regression repair locally with5CPUtests; no full
-training launched here. This revision authorizes the existing frozen FULL
-queue; no further smoke or extra permission step is required if gates pass.
+T08 stays OPEN. Astra checked syntax/import/output-reservation safeguards only;
+no GPU/training was launched locally. Native cause remains unconfirmed; no
+promise of stability is made. All failed attempts/results must be preserved.

@@ -1,3 +1,14 @@
+# Astra review - revision25
+
+Reviewed raw completion and magnitude native child exit0xC0000409. No magnitude
+completed job or latest checkpoint reported. Native cause not identified.
+Prepared standalone one-attempt magnitude full recovery, original scientific
+code/gates unchanged, parent avoids CUDA initialization; first-epoch trace
+and fault output enabled. Raw90jobs and failed outputs preserved. Syntax/import
+and folder-reservation checks passed; no GPU/training run locally. T08 OPEN.
+
+---
+
 # Astra startup repair - revision24
 
 Confirmed r22supervisor failed on self-created output directory before any
