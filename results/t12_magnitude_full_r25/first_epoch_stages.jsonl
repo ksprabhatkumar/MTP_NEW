@@ -1,0 +1,20 @@
+{"time": 1795974506.5656273, "pid": 24280, "stage": "import_runner_enter"}
+{"time": 1795974510.2967618, "pid": 24280, "stage": "import_runner_return"}
+{"time": 1795974510.3067605, "pid": 24280, "stage": "main:call"}
+{"time": 1795974510.3127675, "pid": 24280, "stage": "configure:call"}
+{"time": 1795974510.3533423, "pid": 24280, "stage": "configure:return"}
+{"time": 1795974517.8969116, "pid": 24280, "stage": "build_fold:call"}
+{"time": 1795974519.2204287, "pid": 24280, "stage": "build_fold:return"}
+{"time": 1795974519.2334342, "pid": 24280, "stage": "run_job:call"}
+{"time": 1795974519.2384348, "pid": 24280, "stage": "enter seed_all(cfg['seed']);model=TemporalFactorial(cfg['arm'],cfg['temporal']).to(device);teacher=make_teacher(model)"}
+{"time": 1795974519.372414, "pid": 24280, "stage": "enter gens=streams(cfg['seed']);torch.manual_seed(cfg['dropout_seed']);torch.cuda.manual_seed_all(cfg['dropout_seed'])"}
+{"time": 1795974521.72312, "pid": 24280, "stage": "enter latest=path/'latest.pt'"}
+{"time": 1795974521.7261229, "pid": 24280, "stage": "enter for epoch in range(start_epoch,cfg['epochs']+1):"}
+{"time": 1795974521.733217, "pid": 24280, "stage": "enter opt.zero_grad(set_to_none=True);loss,parts,logits=loss_for_batch(model,teacher,batch,fold,gens['corruption'],epoch,stress_hasher=stresshash)"}
+{"time": 1795974522.0176058, "pid": 24280, "stage": "enter loss.backward();norm=torch.nn.utils.clip_grad_norm_(model.parameters(),1.,error_if_nonfinite=True)"}
+{"time": 1795974532.0648816, "pid": 24280, "stage": "enter ideal,_,_=evaluate(model,fold['data']['val_ideal'],64);selfm,_,_=evaluate(model,fold['data']['val_self'],64)"}
+{"time": 1795974532.4786727, "pid": 24280, "stage": "enter state=dict(model=model.state_dict(),teacher=teacher.state_dict(),optimizer=opt.state_dict(),scheduler=sch.state_dict(),config=cfg,epoch=epoch,best=best,best_epoch=best_epoch,history=history,mean=fold['mean'],std=fold['std'],raw_scale=fold['raw_scale'],streams={k:g.get_state() for k,g in gens.items()},**rng_state());atomic_torch(latest,state)"}
+{"time": 1795974532.5298321, "pid": 24280, "stage": "enter atomic_json(path/'heartbeat.json',dict(epoch=epoch,updated=datetime.now().astimezone().isoformat(),pid=os.getpid()))"}
+{"time": 1795974532.5338302, "pid": 24280, "stage": "enter print(f\"{cfg['temporal']} {cfg['arm']} subj{cfg['subject']} seed{cfg['seed']} epoch{epoch}/{cfg['epochs']} idealF1={ideal['macro_f1']:.4f} selfF1={selfm['macro_f1']:.4f}\",flush=True)"}
+{"time": 1795974532.5373476, "pid": 24280, "stage": "first_epoch_checkpoint_and_heartbeat_written; tracing_disabled"}
+{"time": 1796133459.4876754, "pid": 24280, "stage": "full_runner_returned"}
