@@ -1,0 +1,68 @@
+[
+  {
+    "phase": "dependencies",
+    "command": [
+      "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\Prabhat\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "returncode": 0,
+    "seconds": 1.1626575998961926
+  },
+  {
+    "phase": "contracts",
+    "command": [
+      "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\Prabhat\\Scripts\\python.exe",
+      "-m",
+      "unittest",
+      "experiments.t13_comparators.test_contract"
+    ],
+    "returncode": 0,
+    "seconds": 5.502250300021842
+  },
+  {
+    "phase": "checks",
+    "command": [
+      "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\Prabhat\\Scripts\\python.exe",
+      "-m",
+      "experiments.t13_comparators.check",
+      "--device",
+      "cuda",
+      "--output",
+      "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\t13_workstation_smoke_r3\\checks"
+    ],
+    "returncode": 0,
+    "seconds": 50.104682000004686
+  },
+  {
+    "phase": "smoke",
+    "command": [
+      "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\Prabhat\\Scripts\\python.exe",
+      "-m",
+      "experiments.t13_comparators.run",
+      "--stage",
+      "smoke",
+      "--checks",
+      "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\t13_workstation_smoke_r3\\checks\\checks.json",
+      "--output",
+      "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\t13_workstation_smoke_r3\\smoke"
+    ],
+    "returncode": 0,
+    "seconds": 839.7371907000197
+  },
+  {
+    "phase": "audit",
+    "command": [
+      "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\Prabhat\\Scripts\\python.exe",
+      "-m",
+      "experiments.t13_comparators.audit",
+      "--stage",
+      "smoke",
+      "--output",
+      "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\t13_workstation_smoke_r3\\smoke"
+    ],
+    "returncode": 0,
+    "seconds": 5.0936660000588745
+  }
+]
