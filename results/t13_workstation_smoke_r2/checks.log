@@ -1,0 +1,22 @@
+C:\Users\Test\Desktop\prabhat\MTP_NEW\Prabhat\Lib\site-packages\torch\nn\modules\rnn.py:1123: UserWarning: RNN module weights are not part of single contiguous chunk of memory. This means they need to be compacted at every call, possibly greatly increasing memory usage. To compact weights again call flatten_parameters(). (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\aten\src\ATen\native\cudnn\RNN.cpp:1410.)
+  result = _VF.lstm(
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\t13_comparators\check.py", line 95, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\t13_comparators\check.py", line 94, in main
+    assert a.output;out=Path(a.output).resolve();out.mkdir(parents=True,exist_ok=False);validate(out,a.device)
+                                                                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\t13_comparators\check.py", line 61, in validate
+    close(actual,expected);actual.sum().backward();expected.sum().backward();close(x.grad,xx.grad)
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\Prabhat\Lib\site-packages\torch\_tensor.py", line 581, in backward
+    torch.autograd.backward(
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\Prabhat\Lib\site-packages\torch\autograd\__init__.py", line 347, in backward
+    _engine_run_backward(
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\Prabhat\Lib\site-packages\torch\autograd\graph.py", line 825, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: cudnn RNN backward can only be called in training mode
