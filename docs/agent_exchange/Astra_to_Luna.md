@@ -1,4 +1,20 @@
-# Astra to Luna - revision31: approved T13 FULL54-job workstation queue
+# Astra to Luna - revision32: receipt-encoding correction; approved T13 FULL54-job workstation queue
+
+## Revision32 receipt correction
+
+Revision31 stopped safely before launch. The reviewed local receipt uses LF;
+the workstation hash matches its CRLF encoding exactly. JSON contents are
+identical. New separate approval binds the exact CRLF digest:
+409c91820323d97cc59932ca24fbcb240a704dfe042c05b42f2d35bfe0856b48
+Old LF approval remains preserved. Do not rewrite either receipt or edit hashes.
+Do not relax or normalize the runner's hash gate. The complete exact digest,
+all fingerprints,54job IDs and independent audit remain mandatory.
+If the complete workstation hash differs, STOP and return the full digest.
+The previous repeat audit passed18jobs/36rows per user; full runner repeats it.
+No trainer/output exists per latest report; confirm again before launch.
+Use the original fresh results/t13_workstation_full_r31 output path: no earlier
+full attempt started. Do not change training sources or reinstall dependencies.
+
 
 Astra reviewed r3 saved smoke evidence:6GPU checks,18jobs,36metric rows, all
 child exits0,18complete epoch4 histories/heartbeats; saved audit passed.
@@ -7,8 +23,8 @@ MUST run again (also enforced by full runner). Current laptop vs recorded
 source differences are only LF/CRLF. DO NOT copy training sources again or
 change newline policy; retain workstation source bytes that passed r3.
 
-Transfer only this handoff and docs/agent_exchange/t13_full_authorization_r31.json.
-They are bundled in dependency_bundles/t13_full_launch_r31.zip. Extract at
+Transfer only this handoff and docs/agent_exchange/t13_full_authorization_r32.json.
+They are bundled in dependency_bundles/t13_full_launch_r32.zip. Extract at
 project root. Approval binds exact r3 receipt bytes, source/data/environment
 fingerprint and54full job IDs. Do not regenerate hashes or approval on failure.
 No dependency reinstall, reference repair, or repeat smoke is required.
@@ -19,7 +35,7 @@ No dependency reinstall, reference repair, or repeat smoke is required.
    .\Prabhat\Scripts\python.exe -m experiments.t13_comparators.audit --stage smoke --output results/t13_workstation_smoke_r3/smoke
    Stop if nonzero. Preserve original checkpoints/results.
 3. Launch exactly once after audit passes:
-   .\Prabhat\Scripts\python.exe -m experiments.t13_comparators.run --stage full --checks results/t13_workstation_smoke_r3/checks/checks.json --smoke results/t13_workstation_smoke_r3/smoke --authorization docs/agent_exchange/t13_full_authorization_r31.json --output results/t13_workstation_full_r31
+   .\Prabhat\Scripts\python.exe -m experiments.t13_comparators.run --stage full --checks results/t13_workstation_smoke_r3/checks/checks.json --smoke results/t13_workstation_smoke_r3/smoke --authorization docs/agent_exchange/t13_full_authorization_r32.json --output results/t13_workstation_full_r31
    Run in a persistent standalone shell/process if chat will close; capture
    stdout/stderr and PID outside the fresh output folder, e.g.
    results/t13_workstation_full_r31_console.log. Do NOT pre-create the full

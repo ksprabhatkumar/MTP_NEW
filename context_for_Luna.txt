@@ -1,3 +1,15 @@
+# Astra revision32 receipt diagnosis - 2 December 2026
+
+Computed exact LF and CRLF hashes from reviewed r3 receipt. LF6af50da2...8b7455f
+matches r31 approval; CRLF409c9182...f0856b48 matches reported workstation hash.
+JSON equality verified. New t13_full_authorization_r32.json binds exact CRLF
+hash; original approval/receipt/results untouched, no gate relaxed. Review:
+docs/reviews/t13_receipt_hash_r32.json. No training launched here. Revision32
+permits the same54jobs only after existing strict workstation gates pass.
+T08 OPEN.
+
+---
+
 # Astra revision31 full decision - 2 December 2026
 
 Reviewed transferred r3 smoke evidence and prepared fingerprint-bound54-job
