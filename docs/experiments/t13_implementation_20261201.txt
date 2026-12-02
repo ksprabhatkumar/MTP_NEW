@@ -1,0 +1,109 @@
+T13 MATCHED PUBLISHED-MODEL IMPLEMENTATION — 1 December 2026
+
+Implemented scalar comparison: DeepConvLSTM, DynamicWHAR, DecomposeWHAR,
+each raw6 and mag_dot5 features per sensor. Eighteen smoke jobs cover all six
+architecture/representation combinations and all3folds (seed13,4epochs).
+Full matrix54jobs uses subjects2/5/15, validation3/8/16, seeds13/29/47,31epochs.
+No full authorization file has been issued. No scientific training was run
+during implementation. Synthetic fitting checks are implementation tests only.
+
+Training recipe: batch64, FP32, clean CE, Adam beta(.9,.999), eps1e-8,
+weight decay5e-4 except parameters marked no-decay by Mamba, global gradclip1.
+OneCycle maxLR1e-4, one step/epoch, pct_start.3, div_factor1000, final100.
+Exactly reuse original T11/T12 CPU train-only channel normalization, ideal-only
+training, deterministic order seed+10000, dropout seed+30000, no augmentation.
+Best checkpoint selected ONLY by source-ideal fixed33macro-F1, earliest tie.
+No EMA/teacher or repair loss is added to the clean-CE external comparators.
+Reuse corresponding T11/T12 none_clean predictions as matched controls.
+This is a common-budget adaptation, not replication of authors' reported scores
+or evidence that each comparator has reached its optimally tuned performance.
+Do not claim SOTA from this track alone; source-only recipe/saturation review
+must follow before drawing architecture-superiority conclusions.
+
+Source provenance: vendor/manifest.json records immutable commits, source URLs,
+original SHA256 and LF-normalized hashes. Byte-preserving original files kept;
+only line-ending transfer differences are accepted, never content changes.
+No Git operation performed. Author code loaded into isolated namespaces so
+the project's models/utils packages cannot be shadowed.
+- DynamicWHAR c355af6a3d31b76748e068c88ef376a425c4c9eb
+  https://github.com/wdkhuans/DynamicWHAR
+  GPL3 notice preserved. Author channel32, time-reduce8, hidden128, dropout.6;
+  project nodes9/window50/inputwidth6or5/classes33. Author upper-triangle edges
+  independently checked. One narrowly scoped runtime correction changes
+  rel_type.squeeze() to squeeze(-1), preserving B>1 math and allowing a final
+  single-window batch. Original vendor file is untouched.
+- DecomposeWHAR c6e1899539d9eb94d89967886d8f97b837a938bf
+  https://github.com/Anakin2555/DecomposeWHAR
+  No root license identified in downloaded tree; preserve authorship and review
+  redistribution rights before publishing third-party source. Local research
+  adapter is distinct from a claim of blanket permission to redistribute.
+  Author REALDISP D64/P50/S25/kernel3/r1/two decomposition blocks, one Mamba,
+  one attention layer; inputwindow50 yields2patches versus author's100->4.
+  This reduced temporal resolution is a disclosed consequence of matching
+  project windows, not a tuned result. Centers buffer allocated on CPU rather
+  than hard-coded CUDA; it is unused by CE forward. Unused imports omitted.
+  Mamba uses the pinned official Mamba class and official selective_scan_ref,
+  preserving its initialization and forward math; no fused CUDA extension.
+  Independent recurrence output/gradient parity checked. Runtime differs from
+  fused author training and must be measured on workstation. No center loss.
+- DeepConvLSTM is a paper-architecture PyTorch reimplementation: four valid
+  temporal5x1 convolution layers64filters, two LSTM128 layers, dropout.5,
+  final timestep classifier. It is not claimed to be original author code or
+  numerical parity with the original Lasagne implementation. In particular,
+  framework initialization/dropout details are implementation choices recorded
+  in model.py; the TRI-HAR repo's stride2 variant is deliberately not labelled
+  the original2016 network.
+  https://www.mdpi.com/1424-8220/16/1/115
+
+TRI-HAR adapter implemented, NOT in launchable matrix:
+- Author repository mbaek01/TRI-HAR pinned3562d4da4adeb15693e70069800db3653556be6d.
+  https://github.com/mbaek01/TRI-HAR
+  https://arxiv.org/abs/2608.15621
+- Uses author TRI_HAR_LocWise, shared encoder before location fusion, raw vectors
+  acc+gyro at9locations, k5, rot_order1-2, in_dim128/config default, concat fusion.
+  The paper's Cin14/Cout224 notation must be reconciled with this code's in_dim
+  before claiming exact paper hyperparameters. No target-based tuning.
+- Author model_builder uses double(); adapter retains float64 and moves plain
+  rotation-constant dictionaries with device changes. Synthetic CPU forward/
+  backward succeeds; independent location rotations change logits by about
+  4.45e-11 in the recorded probe. This is diagnostic, not a scientific result.
+- Existing per-axis centering/scaling is incompatible with structural rotational
+  invariance. Proposed separate track: no vector mean subtraction, one train-only
+  RMS scalar per location/modality, broadcast across xyz. Add the same scaling
+  control to internal raw no-graph models before interpreting gains. This track
+  needs its own frozen normalization, precision, capacity and recovery checks;
+  DO NOT feed standardized raw axes into TRI-HAR and claim structural invariance.
+- README advertises Apache2; only third-party MIT notice found in pinned tree.
+  Record this provenance limitation before redistributing its sources.
+
+Validation implemented:
+- Hash/source verification, author input-layout output/gradient parity, singleton
+  batch, missing-sensor masking/all-missing rejection;1e-6 absolute tolerance.
+- Official Mamba scan vs independent existing recurrence output/gradient check.
+- Save/load then fresh-process next optimizer-step equivalence including RNG,
+  parameters, optimizer and scheduler. Worker exit must be0.
+- Bounded synthetic loss-reduction test (20steps); not dataset training.
+- All3folds/2representations: changing held-out or validation inputs cannot
+  change training normalization; ideal-only training and subject separation.
+- Smoke independently audits18jobs,36metric rows, saved logits, sample-order
+  equality, earliest-best selection, epoch logs and checkpoints. No test access.
+
+Full execution implemented but gated by a future explicit authorization JSON:
+full_authorized=true, exact fingerprint, smoke_receipt_sha256, all54job_ids.
+The file is NOT created by the smoke supervisor. Source/environment changes
+invalidate checks. Fresh output required; stop on failure, never auto retry.
+Full evaluation saves162target rows and324paired contrasts against archived
+old/SSM none_clean. Every target sample's labels/recording/window IDs must match
+the archived control. Five rotations and nine sensor dropouts retain old seeds.
+Induced data has previously been inspected; no untouched-test claim is allowed.
+
+Artifacts: best/latest checkpoints, optimizer/scheduler/RNG/order state, config,
+normalization, epoch losses/accuracy/gradient norms/LR/validation scores/timing/
+GPU memory, heartbeat, prediction logits+labels+recording/window IDs, source
+snapshot/fingerprint, receipts, audits, timings, full-target confusion matrices,
+metrics and paired contrasts. Failure tracebacks and child logs are preserved.
+CPU validation is not GPU readiness; workstation must run fresh GPU checks.
+
+No measured new-model full-run ETA exists. Historical T12 runtime is not a
+valid promise for these larger models. Smoke measures actual time and memory.
+T08 remains OPEN. GAE/augmentation/O3 scope remains pending, not waived.

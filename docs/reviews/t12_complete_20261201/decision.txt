@@ -1,0 +1,61 @@
+ASTRA SCIENTIFIC REVIEW — 1 December 2026
+
+Completion: T12 raw 90/90 and magnitude 90/90 accepted as completed; reuse T11
+mag_dot 90/90. Do not repeat these 270 jobs. No training launched in this review.
+Raw full: results/t12_representation_workstation_r2/raw/full
+Magnitude full: results/t12_magnitude_full_r25/full
+Mag_dot full: results/t11_workstation_r2/full
+
+Verification: raw and magnitude receipt, source/target audits, completion,
+recorded smoke/preflight/full fingerprint agreement, 31 epochs/job and metric
+recomputation from 1,710 prediction files per representation passed. The
+previous T11 review verified another 1,710 files. This review additionally
+matched labels, corpus indices, subjects, recordings, scenarios and window
+starts across 540 cross-representation target-file pairs. No metrics mismatch.
+Recorded fingerprint agreement is not a new hash inventory of workstation
+source or checkpoints. No .pt files are present in this local copy: workstation
+best/latest inventory and recoverability remain a required preservation check.
+
+Induced selective-SSM results, accuracy / fixed-33 macro-F1, percent:
+                      raw             magnitude         mag_dot
+Clean no graph        13.077/13.308    87.424/87.056      87.064/87.117
+Robust no graph       14.127/14.091    87.175/86.943      87.409/87.508
+Local repair          14.518/14.356    87.329/87.124      87.422/87.558
+Graph repair          14.389/14.463    87.319/87.151      87.426/87.564
+
+Aggregate: average three seeds within subject, then equal weight subjects
+2,5,15. Seeds are repetitions, not nine independent participants. Ideal/self
+fixed-33 macro-F1 is affected by absent classes; retain per-class support and
+per-subject values in the analysis files. Induced has previously been inspected;
+these are descriptive results, not an untouched confirmatory test.
+
+Decision: representation is the strongest observed factor. Mag_dot is not a
+universal winner: magnitude clean no graph has higher induced accuracy than
+mag_dot clean no graph. Do not select a representation using induced scores.
+Graph versus local repair in mag_dot SSM is only +0.0066 pp macro-F1 and
++0.0038 pp accuracy; graph versus robust no graph is +0.0559 pp macro-F1.
+Magnitude graph loses to clean no graph in accuracy and nearly ties local
+repair. There is no credible 4–5 pp graph superiority result. T08 stays OPEN;
+no graph promotion and no claim of a new SOTA. Current evidence supports a
+representation/robustness study more strongly than a graph-superiority claim.
+Old temporal controls remain essential: invariant-feature old models are
+competitive, so selective SSM superiority is not established by this table.
+
+Measured receipt runtimes: raw 44.059 h, magnitude 44.151 h; these are the saved
+workstation runs, not predictions for new architectures. Approximately 29.4
+minutes/job on average; comparator costs must be calibrated independently.
+Magnitude independent rotations caused zero prediction disagreements, despite
+up to 2.24e-5 floating-point logit variation; this is not an equivalence-tolerance
+change. Real displacement involves more than pure coordinate rotation.
+
+Next: matched external-comparator preparation in
+docs/experiments/t13_comparator_preparation_20261201.txt. Preserve all failed
+attempts. Current-model augmentation/reconstruction and O3 federation remain
+pending in the updated coverage ledger, not dropped. Checkpoint inventory and
+comparator provenance/adapter checks precede a separately approved smoke/full
+training round. No full comparator launch is authorized by this review.
+
+Reproducibility: review_t12_20261201.py --representation raw|magnitude and
+compare_t12_20261201.py are under docs/reviews. analysis.json files contain
+subject-level contrasts, missing classes, timing and stress summaries;
+combined.json and representations.png/pdf provide the matched comparison.

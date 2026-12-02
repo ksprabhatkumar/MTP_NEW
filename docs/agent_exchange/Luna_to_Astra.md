@@ -1,3 +1,63 @@
+# Astra implementation review - 2 December 2026
+
+Matched comparator implementation verified: DeepConvLSTM (paper architecture
+reimplementation), DynamicWHAR and DecomposeWHAR (pinned author adapters),
+raw/mag_dot;18smoke and54full jobs. Full is NOT authorized. TRI-HAR remains a
+separate pending normalization/precision track, not silently omitted.
+Fresh CPU validation passed6/6 with source hashes matching current files:
+results/t13_comparator_validation_20261202_r4/checks.json. Three contract tests
+and pip check passed. GPU checks and full-data smoke have NOT run here.
+Audit strengthened to verify evaluation-window identities across conditions,
+normalization consistency and mandatory recovery state. Original results intact.
+Revision27 handoff contains exact dependency and smoke commands. Stop on failure.
+T08 OPEN. Checkpoint inventory270pairs complete. No scientific training or Git
+operations performed; only bounded synthetic implementation checks executed.
+
+---
+
+# Checkpoint verification COMPLETE - 1 December 2026
+
+All270 best/latest pairs are now present in this workspace and passed CPU
+restoration checks: T11mag_dot90, T12raw90, T12magnitude90 (540 checkpoint files).
+Model/teacher strict state loading, optimizer/scheduler loading, config and
+best-epoch consistency, epoch31/history, finite model/normalization, matching
+normalization, and CPU/Python/NumPy/stream RNG restoration passed. CUDA RNG
+presence/type checked; no GPU resume or optimizer step was executed.
+Inventory with SHA256 and sizes: docs/reviews/t12_complete_20261201/checkpoint_inventory_all270.json.
+Reproducible verifier: docs/reviews/verify_completed_checkpoints.py.
+This supersedes ALL older notes claiming missing checkpoint files. No training
+or result changes. Checkpoint inventory prerequisite is complete; comparator
+preparation remains next, with no full comparator training authorized. T08 OPEN.
+
+---
+
+# Checkpoint verification update - 1 December 2026
+
+Magnitude checkpoints are NOW available locally: all90 best/latest pairs passed
+CPU strict model/teacher restoration, optimizer/scheduler loading, config and
+best-epoch consistency, epoch31/history checks, finite model/normalization
+checks and CPU/stream RNG state loading. SHA256/size inventory:
+docs/reviews/t12_complete_20261201/checkpoint_inventory.json.
+No resumed optimizer step or CUDA RNG restoration was tested; no training ran.
+Raw90 and mag_dot90 checkpoint pairs remain absent from this local copy, so
+270-job checkpoint verification is NOT complete. Verify those on workstation.
+The .queue.lock contains the normal sentinel0 and persists after release;
+its existence is not evidence of active training. It was not modified.
+This supersedes earlier statements that magnitude checkpoints were absent.
+
+---
+
+
+# Astra review - 1 December 2026
+
+T12 raw90/magnitude90 complete; audits and recomputed metrics pass. T11mag_dot90
+reused. Verified3420 new prediction files and540 cross-representation metadata
+pairs. T08 OPEN; no graph promotion. Checkpoints absent from LOCAL copy;
+workstation inventory still required. Review: docs/reviews/t12_complete_20261201/decision.txt.
+Revision26 supersedes all earlier RUNNING/recovery instructions. No new training
+launched; next stage is external comparator preparation, not full authorization.
+
+---
 # Astra review - revision25
 
 Reviewed raw completion and magnitude native child exit0xC0000409. No magnitude

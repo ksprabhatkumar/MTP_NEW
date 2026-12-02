@@ -1,3 +1,14 @@
+
+# Astra review - 1 December 2026
+
+T12 raw90/magnitude90 complete; audits and recomputed metrics pass. T11mag_dot90
+reused. Verified3420 new prediction files and540 cross-representation metadata
+pairs. T08 OPEN; no graph promotion. Checkpoints absent from LOCAL copy;
+workstation inventory still required. Review: docs/reviews/t12_complete_20261201/decision.txt.
+Revision26 supersedes all earlier RUNNING/recovery instructions. No new training
+launched; next stage is external comparator preparation, not full authorization.
+
+---
 # Current override — 27 November 2026: MTP research first
 
 T11 core90jobs COMPLETE. T12 fills raw/magnitude cells with180newjobs and reuses

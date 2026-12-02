@@ -1,0 +1,974 @@
+{
+  "verified_prediction_files": 1710,
+  "job_count": 90,
+  "epoch_count": 2790,
+  "source_metric_rows": 180,
+  "target_metric_rows": 270,
+  "aggregate": [
+    {
+      "temporal": "old",
+      "arm": "graph_repair",
+      "scenario": "ideal",
+      "accuracy": 97.0821596889973,
+      "macro_f1": 92.76644858428521
+    },
+    {
+      "temporal": "old",
+      "arm": "graph_repair",
+      "scenario": "induced",
+      "accuracy": 87.24561617225214,
+      "macro_f1": 86.7631465909556
+    },
+    {
+      "temporal": "old",
+      "arm": "graph_repair",
+      "scenario": "self",
+      "accuracy": 96.89761334244464,
+      "macro_f1": 92.42337872595517
+    },
+    {
+      "temporal": "old",
+      "arm": "local_repair",
+      "scenario": "ideal",
+      "accuracy": 97.09148717695726,
+      "macro_f1": 92.76040383835988
+    },
+    {
+      "temporal": "old",
+      "arm": "local_repair",
+      "scenario": "induced",
+      "accuracy": 87.095108326039,
+      "macro_f1": 86.61895127776809
+    },
+    {
+      "temporal": "old",
+      "arm": "local_repair",
+      "scenario": "self",
+      "accuracy": 96.85288421760163,
+      "macro_f1": 92.3605462916644
+    },
+    {
+      "temporal": "old",
+      "arm": "none_clean",
+      "scenario": "ideal",
+      "accuracy": 97.66041650657036,
+      "macro_f1": 93.32371229865302
+    },
+    {
+      "temporal": "old",
+      "arm": "none_clean",
+      "scenario": "induced",
+      "accuracy": 86.43198984464225,
+      "macro_f1": 86.09728818976659
+    },
+    {
+      "temporal": "old",
+      "arm": "none_clean",
+      "scenario": "self",
+      "accuracy": 96.81457294164677,
+      "macro_f1": 92.52488634781957
+    },
+    {
+      "temporal": "old",
+      "arm": "none_robust",
+      "scenario": "ideal",
+      "accuracy": 97.03404382891563,
+      "macro_f1": 92.76089739137188
+    },
+    {
+      "temporal": "old",
+      "arm": "none_robust",
+      "scenario": "induced",
+      "accuracy": 86.76445234501541,
+      "macro_f1": 86.37567634938262
+    },
+    {
+      "temporal": "old",
+      "arm": "none_robust",
+      "scenario": "self",
+      "accuracy": 96.80985766544853,
+      "macro_f1": 92.23949231206659
+    },
+    {
+      "temporal": "old",
+      "arm": "physical_robust",
+      "scenario": "ideal",
+      "accuracy": 96.91698298535906,
+      "macro_f1": 92.487655899192
+    },
+    {
+      "temporal": "old",
+      "arm": "physical_robust",
+      "scenario": "induced",
+      "accuracy": 85.94622635842983,
+      "macro_f1": 84.03965316229437
+    },
+    {
+      "temporal": "old",
+      "arm": "physical_robust",
+      "scenario": "self",
+      "accuracy": 95.0655301207479,
+      "macro_f1": 90.6933860186873
+    },
+    {
+      "temporal": "ssm",
+      "arm": "graph_repair",
+      "scenario": "ideal",
+      "accuracy": 97.6505245308664,
+      "macro_f1": 93.41659136504215
+    },
+    {
+      "temporal": "ssm",
+      "arm": "graph_repair",
+      "scenario": "induced",
+      "accuracy": 87.31897350180186,
+      "macro_f1": 87.1513026963661
+    },
+    {
+      "temporal": "ssm",
+      "arm": "graph_repair",
+      "scenario": "self",
+      "accuracy": 97.75243855306144,
+      "macro_f1": 93.51215831177984
+    },
+    {
+      "temporal": "ssm",
+      "arm": "local_repair",
+      "scenario": "ideal",
+      "accuracy": 97.68195875033481,
+      "macro_f1": 93.44485182340273
+    },
+    {
+      "temporal": "ssm",
+      "arm": "local_repair",
+      "scenario": "induced",
+      "accuracy": 87.3288385856331,
+      "macro_f1": 87.12358701939876
+    },
+    {
+      "temporal": "ssm",
+      "arm": "local_repair",
+      "scenario": "self",
+      "accuracy": 97.78313324261137,
+      "macro_f1": 93.54492311449808
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_clean",
+      "scenario": "ideal",
+      "accuracy": 97.90302132182475,
+      "macro_f1": 93.82792208606416
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_clean",
+      "scenario": "induced",
+      "accuracy": 87.42397121492404,
+      "macro_f1": 87.05574150573688
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_clean",
+      "scenario": "self",
+      "accuracy": 97.677223639666,
+      "macro_f1": 93.47607881071747
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_robust",
+      "scenario": "ideal",
+      "accuracy": 97.63732152621041,
+      "macro_f1": 93.39368987157198
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_robust",
+      "scenario": "induced",
+      "accuracy": 87.17513142666041,
+      "macro_f1": 86.94282700131174
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_robust",
+      "scenario": "self",
+      "accuracy": 97.61682818925209,
+      "macro_f1": 93.33050263891235
+    },
+    {
+      "temporal": "ssm",
+      "arm": "physical_robust",
+      "scenario": "ideal",
+      "accuracy": 97.47827354664962,
+      "macro_f1": 93.36661804481756
+    },
+    {
+      "temporal": "ssm",
+      "arm": "physical_robust",
+      "scenario": "induced",
+      "accuracy": 86.39690789904473,
+      "macro_f1": 85.09595725932432
+    },
+    {
+      "temporal": "ssm",
+      "arm": "physical_robust",
+      "scenario": "self",
+      "accuracy": 96.34824019378847,
+      "macro_f1": 92.10243752761879
+    }
+  ],
+  "graph_contrasts": [
+    {
+      "temporal": "old",
+      "control": "none_robust",
+      "scenario": "ideal",
+      "subject_f1_pp": [
+        -0.008889666502531757,
+        -0.12889860412453508,
+        0.15444184936705224
+      ],
+      "mean_f1_pp": 0.005551192913328469,
+      "subject_accuracy_pp": [
+        0.0366300366300365,
+        0.017930787161557493,
+        0.08978675645342124
+      ],
+      "mean_accuracy_pp": 0.04811586008167174
+    },
+    {
+      "temporal": "old",
+      "control": "none_robust",
+      "scenario": "self",
+      "subject_f1_pp": [
+        0.32940916734296444,
+        0.23703944159802295,
+        -0.014789367275221585
+      ],
+      "mean_f1_pp": 0.1838864138885886,
+      "subject_accuracy_pp": [
+        0.32083755488010823,
+        0.0,
+        -0.05757052389176639
+      ],
+      "mean_accuracy_pp": 0.08775567699611395
+    },
+    {
+      "temporal": "old",
+      "control": "none_robust",
+      "scenario": "induced",
+      "subject_f1_pp": [
+        1.11747199158894,
+        0.08086370182835609,
+        -0.03592496869836055
+      ],
+      "mean_f1_pp": 0.3874702415729785,
+      "subject_accuracy_pp": [
+        1.0432540147696643,
+        0.032479584261320874,
+        0.3677578826792057
+      ],
+      "mean_accuracy_pp": 0.4811638272367303
+    },
+    {
+      "temporal": "old",
+      "control": "local_repair",
+      "scenario": "ideal",
+      "subject_f1_pp": [
+        -0.0628319929180258,
+        -0.011459434166372073,
+        0.09242566486038126
+      ],
+      "mean_f1_pp": 0.006044745925327795,
+      "subject_accuracy_pp": [
+        -0.05494505494505475,
+        -0.017930787161557493,
+        0.04489337822671062
+      ],
+      "mean_accuracy_pp": -0.009327487959967207
+    },
+    {
+      "temporal": "old",
+      "control": "local_repair",
+      "scenario": "self",
+      "subject_f1_pp": [
+        0.08464690305178824,
+        0.1287610346855909,
+        -0.02491063486504963
+      ],
+      "mean_f1_pp": 0.0628324342907765,
+      "subject_accuracy_pp": [
+        0.08443093549476885,
+        0.08813678829543056,
+        -0.03838034926117635
+      ],
+      "mean_accuracy_pp": 0.04472912484300769
+    },
+    {
+      "temporal": "old",
+      "control": "local_repair",
+      "scenario": "induced",
+      "subject_f1_pp": [
+        0.3251794279102197,
+        0.08584189127788244,
+        0.021564620374410946
+      ],
+      "mean_f1_pp": 0.14419531318750436,
+      "subject_accuracy_pp": [
+        0.3360293830344233,
+        0.0371195248700847,
+        0.07837463073491571
+      ],
+      "mean_accuracy_pp": 0.15050784621314123
+    },
+    {
+      "temporal": "ssm",
+      "control": "none_robust",
+      "scenario": "ideal",
+      "subject_f1_pp": [
+        -0.030980349632577415,
+        -0.011483827687719383,
+        0.11116865773075728
+      ],
+      "mean_f1_pp": 0.022901493470153494,
+      "subject_accuracy_pp": [
+        -0.0366300366300365,
+        0.05379236148466878,
+        0.022446689113357156
+      ],
+      "mean_accuracy_pp": 0.013203004655996478
+    },
+    {
+      "temporal": "ssm",
+      "control": "none_robust",
+      "scenario": "self",
+      "subject_f1_pp": [
+        -0.059163446609933334,
+        0.6280394726086806,
+        -0.023909007396235214
+      ],
+      "mean_f1_pp": 0.18165567286750403,
+      "subject_accuracy_pp": [
+        -0.06754474839580915,
+        0.4935660144544311,
+        -0.01919017463058633
+      ],
+      "mean_accuracy_pp": 0.1356103638093452
+    },
+    {
+      "temporal": "ssm",
+      "control": "none_robust",
+      "scenario": "induced",
+      "subject_f1_pp": [
+        -0.07931008544560894,
+        0.2553831320453245,
+        0.44935403856333583
+      ],
+      "mean_f1_pp": 0.20847569505435046,
+      "subject_accuracy_pp": [
+        -0.0976829601844272,
+        0.1252783964365271,
+        0.4039307891722392
+      ],
+      "mean_accuracy_pp": 0.14384207514144637
+    },
+    {
+      "temporal": "ssm",
+      "control": "local_repair",
+      "scenario": "ideal",
+      "subject_f1_pp": [
+        0.0053420811344961905,
+        -0.010654623922408863,
+        -0.0794688322938534
+      ],
+      "mean_f1_pp": -0.028260458360588693,
+      "subject_accuracy_pp": [
+        0.0,
+        0.017930787161553795,
+        -0.11223344556677839
+      ],
+      "mean_accuracy_pp": -0.0314342194684082
+    },
+    {
+      "temporal": "ssm",
+      "control": "local_repair",
+      "scenario": "self",
+      "subject_f1_pp": [
+        0.005009886518943704,
+        -0.028319046051357894,
+        -0.0749852486222835
+      ],
+      "mean_f1_pp": -0.032764802718232566,
+      "subject_accuracy_pp": [
+        -0.01688618709894859,
+        -0.017627357659085373,
+        -0.05757052389177009
+      ],
+      "mean_accuracy_pp": -0.030694689549934682
+    },
+    {
+      "temporal": "ssm",
+      "control": "local_repair",
+      "scenario": "induced",
+      "subject_f1_pp": [
+        -0.1162786169933631,
+        0.16332517453683987,
+        0.03610047335855422
+      ],
+      "mean_f1_pp": 0.02771567696734366,
+      "subject_accuracy_pp": [
+        -0.1367561442581951,
+        0.06495916852264175,
+        0.04220172424187485
+      ],
+      "mean_accuracy_pp": -0.009865083831226168
+    }
+  ],
+  "subject_means": [
+    {
+      "temporal": "old",
+      "arm": "none_robust",
+      "scenario": "ideal",
+      "subject": 2,
+      "macro_f1": 99.21061313585794
+    },
+    {
+      "temporal": "old",
+      "arm": "none_robust",
+      "scenario": "ideal",
+      "subject": 5,
+      "macro_f1": 90.65865971120206
+    },
+    {
+      "temporal": "old",
+      "arm": "none_robust",
+      "scenario": "ideal",
+      "subject": 15,
+      "macro_f1": 88.41341932705564
+    },
+    {
+      "temporal": "old",
+      "arm": "none_robust",
+      "scenario": "self",
+      "subject": 2,
+      "macro_f1": 98.9208575250388
+    },
+    {
+      "temporal": "old",
+      "arm": "none_robust",
+      "scenario": "self",
+      "subject": 5,
+      "macro_f1": 87.66488751635883
+    },
+    {
+      "temporal": "old",
+      "arm": "none_robust",
+      "scenario": "self",
+      "subject": 15,
+      "macro_f1": 90.13273189480213
+    },
+    {
+      "temporal": "old",
+      "arm": "none_robust",
+      "scenario": "induced",
+      "subject": 2,
+      "macro_f1": 95.86596204974468
+    },
+    {
+      "temporal": "old",
+      "arm": "none_robust",
+      "scenario": "induced",
+      "subject": 5,
+      "macro_f1": 93.28700940504538
+    },
+    {
+      "temporal": "old",
+      "arm": "none_robust",
+      "scenario": "induced",
+      "subject": 15,
+      "macro_f1": 69.97405759335778
+    },
+    {
+      "temporal": "old",
+      "arm": "local_repair",
+      "scenario": "ideal",
+      "subject": 2,
+      "macro_f1": 99.26455546227344
+    },
+    {
+      "temporal": "old",
+      "arm": "local_repair",
+      "scenario": "ideal",
+      "subject": 5,
+      "macro_f1": 90.54122054124389
+    },
+    {
+      "temporal": "old",
+      "arm": "local_repair",
+      "scenario": "ideal",
+      "subject": 15,
+      "macro_f1": 88.47543551156232
+    },
+    {
+      "temporal": "old",
+      "arm": "local_repair",
+      "scenario": "self",
+      "subject": 2,
+      "macro_f1": 99.16561978932997
+    },
+    {
+      "temporal": "old",
+      "arm": "local_repair",
+      "scenario": "self",
+      "subject": 5,
+      "macro_f1": 87.77316592327126
+    },
+    {
+      "temporal": "old",
+      "arm": "local_repair",
+      "scenario": "self",
+      "subject": 15,
+      "macro_f1": 90.14285316239197
+    },
+    {
+      "temporal": "old",
+      "arm": "local_repair",
+      "scenario": "induced",
+      "subject": 2,
+      "macro_f1": 96.6582546134234
+    },
+    {
+      "temporal": "old",
+      "arm": "local_repair",
+      "scenario": "induced",
+      "subject": 5,
+      "macro_f1": 93.28203121559586
+    },
+    {
+      "temporal": "old",
+      "arm": "local_repair",
+      "scenario": "induced",
+      "subject": 15,
+      "macro_f1": 69.91656800428501
+    },
+    {
+      "temporal": "old",
+      "arm": "graph_repair",
+      "scenario": "ideal",
+      "subject": 2,
+      "macro_f1": 99.20172346935541
+    },
+    {
+      "temporal": "old",
+      "arm": "graph_repair",
+      "scenario": "ideal",
+      "subject": 5,
+      "macro_f1": 90.52976110707752
+    },
+    {
+      "temporal": "old",
+      "arm": "graph_repair",
+      "scenario": "ideal",
+      "subject": 15,
+      "macro_f1": 88.5678611764227
+    },
+    {
+      "temporal": "old",
+      "arm": "graph_repair",
+      "scenario": "self",
+      "subject": 2,
+      "macro_f1": 99.25026669238176
+    },
+    {
+      "temporal": "old",
+      "arm": "graph_repair",
+      "scenario": "self",
+      "subject": 5,
+      "macro_f1": 87.90192695795686
+    },
+    {
+      "temporal": "old",
+      "arm": "graph_repair",
+      "scenario": "self",
+      "subject": 15,
+      "macro_f1": 90.11794252752692
+    },
+    {
+      "temporal": "old",
+      "arm": "graph_repair",
+      "scenario": "induced",
+      "subject": 2,
+      "macro_f1": 96.98343404133361
+    },
+    {
+      "temporal": "old",
+      "arm": "graph_repair",
+      "scenario": "induced",
+      "subject": 5,
+      "macro_f1": 93.36787310687374
+    },
+    {
+      "temporal": "old",
+      "arm": "graph_repair",
+      "scenario": "induced",
+      "subject": 15,
+      "macro_f1": 69.93813262465942
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_robust",
+      "scenario": "ideal",
+      "subject": 2,
+      "macro_f1": 99.28005249394974
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_robust",
+      "scenario": "ideal",
+      "subject": 5,
+      "macro_f1": 92.28002028375056
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_robust",
+      "scenario": "ideal",
+      "subject": 15,
+      "macro_f1": 88.62099683701567
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_robust",
+      "scenario": "self",
+      "subject": 2,
+      "macro_f1": 99.03471441459757
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_robust",
+      "scenario": "self",
+      "subject": 5,
+      "macro_f1": 90.96302897498178
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_robust",
+      "scenario": "self",
+      "subject": 15,
+      "macro_f1": 89.99376452715768
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_robust",
+      "scenario": "induced",
+      "subject": 2,
+      "macro_f1": 98.40664294175212
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_robust",
+      "scenario": "induced",
+      "subject": 5,
+      "macro_f1": 93.78288290295784
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_robust",
+      "scenario": "induced",
+      "subject": 15,
+      "macro_f1": 68.63895515922526
+    },
+    {
+      "temporal": "ssm",
+      "arm": "local_repair",
+      "scenario": "ideal",
+      "subject": 2,
+      "macro_f1": 99.24373006318267
+    },
+    {
+      "temporal": "ssm",
+      "arm": "local_repair",
+      "scenario": "ideal",
+      "subject": 5,
+      "macro_f1": 92.27919107998524
+    },
+    {
+      "temporal": "ssm",
+      "arm": "local_repair",
+      "scenario": "ideal",
+      "subject": 15,
+      "macro_f1": 88.81163432704028
+    },
+    {
+      "temporal": "ssm",
+      "arm": "local_repair",
+      "scenario": "self",
+      "subject": 2,
+      "macro_f1": 98.9705410814687
+    },
+    {
+      "temporal": "ssm",
+      "arm": "local_repair",
+      "scenario": "self",
+      "subject": 5,
+      "macro_f1": 91.61938749364182
+    },
+    {
+      "temporal": "ssm",
+      "arm": "local_repair",
+      "scenario": "self",
+      "subject": 15,
+      "macro_f1": 90.04484076838374
+    },
+    {
+      "temporal": "ssm",
+      "arm": "local_repair",
+      "scenario": "induced",
+      "subject": 2,
+      "macro_f1": 98.44361147329988
+    },
+    {
+      "temporal": "ssm",
+      "arm": "local_repair",
+      "scenario": "induced",
+      "subject": 5,
+      "macro_f1": 93.87494086046631
+    },
+    {
+      "temporal": "ssm",
+      "arm": "local_repair",
+      "scenario": "induced",
+      "subject": 15,
+      "macro_f1": 69.05220872443005
+    },
+    {
+      "temporal": "ssm",
+      "arm": "graph_repair",
+      "scenario": "ideal",
+      "subject": 2,
+      "macro_f1": 99.24907214431717
+    },
+    {
+      "temporal": "ssm",
+      "arm": "graph_repair",
+      "scenario": "ideal",
+      "subject": 5,
+      "macro_f1": 92.26853645606283
+    },
+    {
+      "temporal": "ssm",
+      "arm": "graph_repair",
+      "scenario": "ideal",
+      "subject": 15,
+      "macro_f1": 88.73216549474641
+    },
+    {
+      "temporal": "ssm",
+      "arm": "graph_repair",
+      "scenario": "self",
+      "subject": 2,
+      "macro_f1": 98.97555096798764
+    },
+    {
+      "temporal": "ssm",
+      "arm": "graph_repair",
+      "scenario": "self",
+      "subject": 5,
+      "macro_f1": 91.59106844759046
+    },
+    {
+      "temporal": "ssm",
+      "arm": "graph_repair",
+      "scenario": "self",
+      "subject": 15,
+      "macro_f1": 89.96985551976145
+    },
+    {
+      "temporal": "ssm",
+      "arm": "graph_repair",
+      "scenario": "induced",
+      "subject": 2,
+      "macro_f1": 98.32733285630651
+    },
+    {
+      "temporal": "ssm",
+      "arm": "graph_repair",
+      "scenario": "induced",
+      "subject": 5,
+      "macro_f1": 94.03826603500316
+    },
+    {
+      "temporal": "ssm",
+      "arm": "graph_repair",
+      "scenario": "induced",
+      "subject": 15,
+      "macro_f1": 69.0883091977886
+    }
+  ],
+  "dropout_f1": [
+    {
+      "temporal": "old",
+      "arm": "graph_repair",
+      "macro_f1": 90.2987802106106
+    },
+    {
+      "temporal": "old",
+      "arm": "local_repair",
+      "macro_f1": 90.19554421196322
+    },
+    {
+      "temporal": "old",
+      "arm": "none_clean",
+      "macro_f1": 86.84671355667545
+    },
+    {
+      "temporal": "old",
+      "arm": "none_robust",
+      "macro_f1": 89.38060435612066
+    },
+    {
+      "temporal": "old",
+      "arm": "physical_robust",
+      "macro_f1": 82.61861039196724
+    },
+    {
+      "temporal": "ssm",
+      "arm": "graph_repair",
+      "macro_f1": 91.12903049725574
+    },
+    {
+      "temporal": "ssm",
+      "arm": "local_repair",
+      "macro_f1": 91.04514951650329
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_clean",
+      "macro_f1": 86.51746655304208
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_robust",
+      "macro_f1": 90.37465682666614
+    },
+    {
+      "temporal": "ssm",
+      "arm": "physical_robust",
+      "macro_f1": 84.08978450871572
+    }
+  ],
+  "missing_class_ids": [
+    {
+      "subject": 2,
+      "scenario": "ideal",
+      "absent": []
+    },
+    {
+      "subject": 2,
+      "scenario": "induced",
+      "absent": []
+    },
+    {
+      "subject": 2,
+      "scenario": "self",
+      "absent": []
+    },
+    {
+      "subject": 5,
+      "scenario": "ideal",
+      "absent": []
+    },
+    {
+      "subject": 5,
+      "scenario": "induced",
+      "absent": []
+    },
+    {
+      "subject": 5,
+      "scenario": "self",
+      "absent": [
+        31
+      ]
+    },
+    {
+      "subject": 15,
+      "scenario": "ideal",
+      "absent": [
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "subject": 15,
+      "scenario": "induced",
+      "absent": []
+    },
+    {
+      "subject": 15,
+      "scenario": "self",
+      "absent": [
+        28,
+        29,
+        30
+      ]
+    }
+  ],
+  "rotation_prediction_disagreements": 0,
+  "rotation_max_absolute_logit_difference": 2.2411346435546875e-05,
+  "mean_minutes_per_job": [
+    {
+      "temporal": "old",
+      "arm": "graph_repair",
+      "minutes": 11.869212267037021
+    },
+    {
+      "temporal": "old",
+      "arm": "local_repair",
+      "minutes": 11.863756794629175
+    },
+    {
+      "temporal": "old",
+      "arm": "none_clean",
+      "minutes": 4.625392205741244
+    },
+    {
+      "temporal": "old",
+      "arm": "none_robust",
+      "minutes": 10.6728808288885
+    },
+    {
+      "temporal": "old",
+      "arm": "physical_robust",
+      "minutes": 10.662597366296515
+    },
+    {
+      "temporal": "ssm",
+      "arm": "graph_repair",
+      "minutes": 54.95394571277688
+    },
+    {
+      "temporal": "ssm",
+      "arm": "local_repair",
+      "minutes": 54.94223825203867
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_clean",
+      "minutes": 25.279218290925687
+    },
+    {
+      "temporal": "ssm",
+      "arm": "none_robust",
+      "minutes": 53.643235175555496
+    },
+    {
+      "temporal": "ssm",
+      "arm": "physical_robust",
+      "minutes": 53.856774499075044
+    }
+  ],
+  "epoch_hours": 43.85538770894463,
+  "receipt_hours": 44.15115422825001,
+  "best_epoch31_count": 3,
+  "local_checkpoint_files": 0,
+  "T08": "OPEN; no graph promotion",
+  "aggregation": "Mean seeds within each subject, then equal subjects; balanced 3x3 design, no pooled-window weighting"
+}

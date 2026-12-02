@@ -1,0 +1,86 @@
+T13 NEXT-STAGE SPECIFICATION — PREPARATION, NOT FULL-LAUNCH AUTHORIZATION
+1 December 2026
+
+Purpose: distinguish benefits of representation, temporal modelling and graph
+fusion using published comparators under the same project protocol. Do not
+compare paper leaderboard numbers directly with our folds. Do not call a
+reimplementation SOTA without evidence, or tune on inspected induced data.
+
+Priority queue for source review and adapter implementation:
+1. DynamicWHAR, official implementation, relevant inter-sensor baseline:
+   https://github.com/wdkhuans/DynamicWHAR
+2. DecomposeWHAR, official AAAI2025 implementation, relevant SSM/fusion baseline:
+   https://github.com/Anakin2555/DecomposeWHAR
+3. TRI-HAR, ISWC2026, closest structural independent-location invariance method:
+   https://arxiv.org/abs/2608.15621
+   Locate author code/license; if unavailable, record the gap and prepare an
+   equation-to-code reproduction specification. Do not substitute a generic
+   vector network and label it an author reproduction.
+4. DeepConvLSTM, classic sanity baseline, NOT a current SOTA claim:
+   https://www.mdpi.com/1424-8220/16/1/115
+
+Official repository identities and TRI-HAR abstract verified on 1 December.
+Implementation commits, license availability, exact architecture/dependencies
+and numerical parity are NOT yet verified. Download approved source archives
+without Git operations; record immutable revision, URL, SHA256 and license.
+Do not silently swap fused Mamba kernels for a different recurrence. Test any
+portable recurrence against author equations/outputs and gradients.
+
+Matched common-protocol track to implement:
+- Same corpus, nine IMUs, accelerometer+gyroscope only, window50, 33 labels.
+- Same original train/validation/test IDs and normalization rules as T11/T12;
+  test subjects2,5,15 with validation3,8,16 respectively; seeds13,29,47.
+- Train only ideal recordings, train-only normalization, no target adaptation.
+- Raw and mag_dot for scalar architectures, 9 jobs/representation/architecture.
+  DeepConvLSTM, DynamicWHAR, DecomposeWHAR: proposed54 jobs after parity review.
+  TRI-HAR accepts raw vectors: proposed9jobs, not a nonsensical mag_dot vector
+  adapter. Its representation is architectural and must be labelled accordingly.
+- Common31epoch FP32 batch64 clean CE track; copy exact optimizer, learning-rate
+  schedule, clipping, sampling and source-validation checkpoint-selection/tie
+  rule from T12 none_clean, serialize these values in a frozen matrix before
+  any launch. If a shape/dependency prevents faithful adaptation, report it;
+  do not change architecture or training budget silently.
+- Reuse T11/T12 old/SSM none_clean cells as matched internal controls. Keep
+  robust-loss arms in a separate labelled comparison; architecture conclusions
+  must not conflate clean-CE versus robust-loss differences.
+- Author-recipe reproduction is a separate track if settings differ. Estimate
+  its cost before deciding it; never present a31epoch adaptation as identical
+  to published author training. The proposed63jobs are not a frozen full queue.
+- Evaluate ideal/self/induced only after models/settings frozen; report prior
+  induced inspection. Retain rotations/dropouts with original stress seeds.
+  Report subject-level paired deltas, seed dispersion, supports/confusions,
+  accuracy/fixed33macro-F1, parameters, memory, wall time and inference latency.
+  Three participants limit inference: windows are not independent replicates.
+
+Mandatory readiness/smoke gates before a separate full decision:
+1. Inventory270 completed jobs on workstation: best.pt/latest.pt, SHA256,
+   expected epoch31, optimizer/EMA/scheduler/RNG/normalization recoverability.
+   Do not rebuild missing checkpoints by rerunning completed jobs automatically.
+2. Author-source/version/license manifest and architecture adaptation report.
+3. Shape, finite forward/backward, class mapping, exact split/window order,
+   normalization leakage checks; checkpoint save/load and resumed-step parity.
+4. Compare author vs adapter output/gradient for fixed inputs where possible;
+   fix tolerances before tests. Preserve existing project equivalence thresholds.
+5. Tiny-batch overfit as implementation check; full-data four-epoch smoke covers
+   each architecture/representation and all three folds, with separate outputs.
+   Preserve logs even on native failure. No automatic retry or relaxed gate.
+6. Freeze executable matrix, hashes and tested commands; then Astra reviews
+   smoke receipts/audits/calibration before authorizing the full queue.
+
+Saving contract: best/latest checkpoints, optimizer/scheduler/EMA if used, RNG,
+normalization, full config, epoch histories, learning rates, losses, validation
+selection, predictions+labels+recording/window IDs, confusion/support, receipt,
+independent audit, timings, GPU/CPU/RAM/environment/source/data fingerprints,
+heartbeat, exception/native-exit logs. Each run uses a fresh named output folder.
+
+Hardware: workstation reported RTX A2000 12GB; local RTX2050 4GB. Use workstation
+for full comparator training after smoke; laptop for review and CPU checks.
+Observed T12 average29.4min/job implies ~31h for63jobs ONLY if costs were equal;
+this is a rough planning anchor, not an ETA. Measure new models first. Do not
+change batch size/precision to fit hardware without recording a protocol change.
+
+Subsequent scope, in order: matched comparator review; reconcile current-model
+rotation augmentation/reconstruction/GAE with historical compatible evidence;
+port the approved O3 federation matrix (144historical bundles; no silent scope
+reduction); final cross-objective review and college presentation. Do not start
+new graph variants merely to chase already-inspected induced accuracy.
