@@ -1,3 +1,15 @@
+# Astra revision31 full decision - 2 December 2026
+
+Reviewed transferred r3 smoke evidence and prepared fingerprint-bound54-job
+full authorization. Repeat checkpoint audit on workstation required because
+local smoke .pt files absent. Exact source/data/environment/receipt checks
+remain enforced. No training launched here. T08 OPEN.
+Review: docs/reviews/t13_smoke_r3_review.json.
+Measured epoch801.112s vs smoke runner831.641s; full epoch estimate5.17h plus
+evaluation/overhead. No scientific settings changed.
+
+---
+
 # Astra revision30 - cuDNN backward validation fixed - 2 December 2026
 
 Validation-only fix keeps dropout disabled but zero-dropout RNN modules in
