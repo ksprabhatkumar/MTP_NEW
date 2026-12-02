@@ -1,3 +1,15 @@
+# Astra revision29 - 2 December 2026
+
+User reports revision28 offline dependencies passed; source gate failed before
+smoke. Prepared exact pinned Mamba reference repair archive, preserving all
+hash checks and backing up pre-existing bytes. Local archive/hash verification
+and isolated missing-file/corrupt-license restoration test passed, including
+full125vendor-file integrity checks. No scientific source edits or training.
+Workstation repair pending; revision29 then authorizes fresh r2smoke only.
+Do not repeat dependency installation; preserve r1 failure. T08 OPEN.
+
+---
+
 # Astra revision28 setup recovery - 2 December 2026
 
 Prepared five official pinned Windows/Python3.11 wheels with SHA256 manifest

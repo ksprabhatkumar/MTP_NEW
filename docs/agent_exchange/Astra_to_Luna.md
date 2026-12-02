@@ -1,55 +1,43 @@
-# Astra to Luna - revision 28: OFFLINE setup, then GPU checks and SMOKE ONLY
+# Astra to Luna - revision 29: exact reference repair, then fresh SMOKE ONLY
 
-Revision27 stopped before validation because the package index was unreachable.
-Do not repeat the online pip install. No settings/tolerances/matrix changed.
-User transfers dependency_bundles/t13_windows_py311_r28/ (all five .whl files
-and manifest.json), docs/agent_exchange/install_t13_offline.py and this handoff.
-A transfer archive dependency_bundles/t13_offline_setup_r28.zip contains these
-files at project-relative paths; extract into the workstation project root.
-Wheel files may be excluded by repository rules: verify their actual presence.
-Do not modify Git configuration or run Git operations.
+Revision28 offline setup passed. Do not reinstall dependencies/PyTorch. Its
+GPU source gate failed before smoke: reference source files missing, LICENSE
+hash mismatched. Cause of license mismatch is not established. Preserve
+results/t13_workstation_smoke_r1 and results/t13_offline_setup_r28 unchanged.
 
-From workstation project root, using EXISTING Prabhat Python3.11 Windows x64:
-    .\Prabhat\Scripts\python.exe docs/agent_exchange/install_t13_offline.py
+Transfer dependency_bundles/t13_reference_repair_r29.zip and extract into the
+workstation project root. It contains this handoff, repair script, payload ZIP
+and checksum manifest. Do not extract the inner payload into reference by hand:
+the script first backs up prior bytes. ZIP preserves source/license bytes across
+transfers. No Git operations, manifest edits, newline normalization or relaxed
+integrity checks permitted. Existing 270 completed jobs stay untouched.
 
-Installer verifies hashes, exact torch2.5.1+cu121, base scipy/sympy/numpy/
-packaging/mpmath availability, installs the five pinned additions with
---no-index --no-deps, checks exact versions, pip check, imports and CUDA.
-It does not replace PyTorch or update existing base dependencies. If any base
-package is missing/incompatible, STOP and report the exact error for a targeted
-bundle extension. Do not attempt online resolution or reinstall the environment.
-Preserve setup stdout/stderr in a fresh setup log. Stop on nonzero exit.
-Laptop verification: five hashes passed and pip offline dry-run resolved all
-five wheels. This does NOT claim workstation setup or GPU checks have passed.
+From project root with existing Prabhat, run:
+    .\Prabhat\Scripts\python.exe docs/agent_exchange/repair_t13_reference.py
 
-Only after setup exits0, confirm no active T13 process and output absent:
-    .\Prabhat\Scripts\python.exe -m experiments.t13_comparators.launch --output results/t13_workstation_smoke_r1
+Requires fresh results/t13_reference_repair_r29; stops if it exists. Backs up
+existing reference files there before restoration, verifies the archive and
+all files against exact hashes and pinned commit
+ e9594ce1c732d97440f0332fdc43170a2294dbfa,
+then calls the existing full source integrity checker (125 vendor files plus
+Mamba reference). Saves before.json, previous_reference/ and repair.json.
+Stop on any failure. No automatic retry. Laptop isolated repair test passed
+for missing source files plus a deliberately mismatched license, including
+backup verification. Workstation repair is still pending.
 
-Revision27 created no smoke output, so the planned name can be used if still
-absent. If present now, inspect/report; never overwrite or launch a duplicate.
-The supervisor runs contracts, fresh GPU validation,18four-epoch smoke jobs
-and independent audit. Full training is NOT authorized. Stop on any failure.
-Success requires6GPU cases passed,18smoke jobs,36metric rows, all child exits0,
-best/latest for18jobs, epoch4heartbeats, and full_authorized=false.
-Record actual timing and memory. Update AND read back Luna_to_Astra.md.
-T08 OPEN. Preserve all270completed jobs and failed setup evidence.
+Only after repair exits0 and repair.json passed=true, verify no active T13
+trainer/supervisor and fresh output path; run exactly once:
+    .\Prabhat\Scripts\python.exe -m experiments.t13_comparators.launch --output results/t13_workstation_smoke_r2
 
-## Unchanged scientific protocol and saving requirements
+Keep all existing checks: dependencies/contracts, fresh GPU author/recurrence
+parity and recovery checks,18full-data four-epoch smoke jobs, independent audit.
+Matrix: DeepConvLSTM/DynamicWHAR/DecomposeWHAR x raw/mag_dot x subjects2/5/15,
+validation3/8/16, seed13, batch64FP32, source-only selection. TRI-HAR separate.
+Do not use r1 output or bypass checks using CPU validation records.
 
-Smoke: DeepConvLSTM/DynamicWHAR/DecomposeWHAR x raw/mag_dot x subjects2,5,15,
-validation3,8,16, seed13,4epochs, batch64FP32. Source-ideal-only training,
-source-ideal validation checkpoint selection. No test/induced evaluation.
-Each job saves best.pt/latest.pt with optimizer/scheduler/RNG/config/normalization
-and history, prediction logits/metadata, heartbeat and epoch logs. Source/data/
-environment fingerprints and source snapshots, timings and failure logs saved.
-
-Success: status complete/full_authorized=false, checks.json passed6cases on GPU,
-all child exits0, smoke receipt passed18jobs, audit18jobs/36metric rows, each
-latest checkpoint/heartbeat epoch4, both checkpoints present for all18jobs.
-Report actual timing and peak GPU memory by model/representation; no estimated
-full ETA until calibration. Source changes require fresh checks.
-
-Append and read back Luna_to_Astra.md: command, output path, hardware, checks,
-all child exits, receipt/audit counts, checkpoint inventory, timing and failures.
-Then return to Astra for separate full54-job authorization. No authorization
-JSON has been issued; the full runner requires a fingerprint-bound approval.
+Success: all child exits0; GPU checks6/6; smoke18/18 and36metric rows; best.pt
+and latest.pt for every job, final epoch4heartbeat/history; audit passed;
+status complete and full_authorized=false. Report measured timing/memory.
+Stop on failure; preserve logs. No full training authorization exists.
+Append AND read back Luna_to_Astra.md with repair receipt, source verification,
+phase exits, smoke outcomes and artifact paths. T08 remains OPEN.
