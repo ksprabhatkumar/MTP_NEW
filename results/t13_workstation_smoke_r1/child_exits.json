@@ -1,0 +1,38 @@
+[
+  {
+    "phase": "dependencies",
+    "command": [
+      "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\Prabhat\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "returncode": 0,
+    "seconds": 1.1507097999565303
+  },
+  {
+    "phase": "contracts",
+    "command": [
+      "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\Prabhat\\Scripts\\python.exe",
+      "-m",
+      "unittest",
+      "experiments.t13_comparators.test_contract"
+    ],
+    "returncode": 0,
+    "seconds": 9.758662699954584
+  },
+  {
+    "phase": "checks",
+    "command": [
+      "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\Prabhat\\Scripts\\python.exe",
+      "-m",
+      "experiments.t13_comparators.check",
+      "--device",
+      "cuda",
+      "--output",
+      "C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\t13_workstation_smoke_r1\\checks"
+    ],
+    "returncode": 1,
+    "seconds": 5.1439795000478625
+  }
+]

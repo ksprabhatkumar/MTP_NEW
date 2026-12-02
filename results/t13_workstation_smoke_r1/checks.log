@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\t13_comparators\check.py", line 95, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\t13_comparators\check.py", line 94, in main
+    assert a.output;out=Path(a.output).resolve();out.mkdir(parents=True,exist_ok=False);validate(out,a.device)
+                                                                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\t13_comparators\check.py", line 48, in validate
+    report=dict(passed=False,device=device,environment=environment(device),sources=source_hashes(),cases=[],full_authorized=False)
+                                                                                   ^^^^^^^^^^^^^^^
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\t13_comparators\protocol.py", line 25, in source_hashes
+    verify_sources()
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\t13_comparators\author.py", line 23, in verify_sources
+    assert hashlib.sha256((ref/Path(path).name).read_bytes()).hexdigest()==digest
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
