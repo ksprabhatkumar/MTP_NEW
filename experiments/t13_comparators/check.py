@@ -20,6 +20,19 @@ def state_rng():return dict(cpu=torch.get_rng_state(),cuda=torch.cuda.get_rng_st
 def restore_rng(s):
     torch.set_rng_state(s['cpu'])
     if s['cuda']:torch.cuda.set_rng_state_all(s['cuda'])
+
+def deterministic_backward_mode(model):
+    """Disable stochastic layers but retain cuDNN RNN backward workspaces.
+
+    Only used in deterministic validation probes, never scientific training.
+    RNN internal dropout must be zero; otherwise train/eval math differs.
+    """
+    model.eval()
+    for module in model.modules():
+        if isinstance(module, torch.nn.RNNBase):
+            assert module.dropout == 0, 'Deterministic RNN probe requires zero internal dropout'
+            module.train()
+    return model
 def step(m,opt,sch,x,a,y):
     m.train();opt.zero_grad(set_to_none=True);out=m(x,a)[0];loss=F.cross_entropy(out,y);assert torch.isfinite(loss)
     loss.backward();torch.nn.utils.clip_grad_norm_(m.parameters(),1.,error_if_nonfinite=True)
@@ -50,7 +63,7 @@ def validate(out,device):
         report['mamba_max_error']=mamba_parity(device)
         for rep in REPRESENTATIONS:
             for name in MODELS:
-                torch.manual_seed(13);m=Comparator(name,rep).to(device).eval();ref=copy.deepcopy(m).eval()
+                torch.manual_seed(13);m=deterministic_backward_mode(Comparator(name,rep).to(device));ref=deterministic_backward_mode(copy.deepcopy(m))
                 x=torch.randn(2,50,9,6 if rep=='raw' else 5,device=device,requires_grad=True);xx=x.detach().clone().requires_grad_();a=torch.ones(2,9,dtype=torch.bool,device=device);a[0,3]=False;y=torch.tensor([0,1],device=device)
                 actual=m(x,a)[0]
                 # Independent layout path to the unmodified author core.
@@ -78,7 +91,7 @@ def validate(out,device):
                 assert r.returncode==0,f'Recovery child exit {r.returncode}: {name}/{rep}'
                 close(expected,torch.load(payload.with_suffix('.recovered.pt'),map_location=device,weights_only=False))
                 # Synthetic bounded fitting check with dropout disabled; not a scientific run.
-                m.eval();fit=torch.optim.Adam(m.parameters(),lr=.001);initial=float(F.cross_entropy(m(x,a)[0],y).detach())
+                deterministic_backward_mode(m);fit=torch.optim.Adam(m.parameters(),lr=.001);initial=float(F.cross_entropy(m(x,a)[0],y).detach())
                 for _ in range(20):
                     fit.zero_grad();loss=F.cross_entropy(m(x,a)[0],y);loss.backward();torch.nn.utils.clip_grad_norm_(m.parameters(),1.,error_if_nonfinite=True);fit.step()
                 final=float(F.cross_entropy(m(x,a)[0],y).detach());assert final<initial,'Synthetic loss did not decrease'
@@ -90,6 +103,10 @@ def validate(out,device):
     finally:atomic_json(out/'checks.json',report)
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output');p.add_argument('--device',choices=['cpu','cuda'],default='cpu');p.add_argument('--worker');a=p.parse_args();configure(a.device)
+    # Repeated gradient comparisons must not use nondeterministic cuDNN
+    # convolution reductions. This applies only to validation and its worker;
+    # the scientific runner retains its existing execution configuration.
+    torch.backends.cudnn.deterministic=True
     if a.worker:return worker(a.worker,a.device)
     assert a.output;out=Path(a.output).resolve();out.mkdir(parents=True,exist_ok=False);validate(out,a.device)
 if __name__=='__main__':main()

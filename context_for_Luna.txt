@@ -1,3 +1,19 @@
+# Astra revision30 - cuDNN backward validation fixed - 2 December 2026
+
+Validation-only fix keeps dropout disabled but zero-dropout RNN modules in
+training mode for cuDNN backward reserve state. Applied both to gradient parity
+and synthetic fitting. Added CUDA-capable regression test. A first local GPU
+attempt passed5cases then failed1e-6 gradient parity; preserved in
+results/t13_validation_r30_local_gpu. Validation/worker now use deterministic
+cuDNN convolution algorithms; no scientific runner change or tolerance change.
+Fresh RTX2050 validation passed6/6, exit0, matching final source hashes:
+results/t13_validation_r30_local_gpu_deterministic/checks.json. Four contract
+tests passed. No dataset training/smoke/full launched. Revision30 authorizes
+fresh workstation checks and18smoke jobs at results/t13_workstation_smoke_r3.
+Preserve prior r1/r2/repair evidence. T08 OPEN; full training not authorized.
+
+---
+
 # Astra revision29 - 2 December 2026
 
 User reports revision28 offline dependencies passed; source gate failed before

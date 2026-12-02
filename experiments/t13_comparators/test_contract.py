@@ -9,6 +9,26 @@ from .model import Comparator
 from .data import build_fold
 
 class Contract(unittest.TestCase):
+    def test_deterministic_rnn_backward(self):
+        from .check import deterministic_backward_mode
+        device='cuda' if torch.cuda.is_available() else 'cpu'
+        model=Comparator('deepconvlstm','raw').to(device)
+        x=torch.randn(2,50,9,6,device=device,requires_grad=True)
+        a=torch.ones(2,9,dtype=torch.bool,device=device)
+        model.eval()
+        with torch.no_grad():expected=model(x,a)[0]
+        deterministic_backward_mode(model)
+        self.assertFalse(model.training)
+        for layer in model.modules():
+            if isinstance(layer,torch.nn.Dropout):self.assertFalse(layer.training)
+            if isinstance(layer,torch.nn.RNNBase):self.assertTrue(layer.training)
+        actual=model(x,a)[0]
+        torch.testing.assert_close(actual,expected,atol=1e-6,rtol=0)
+        actual.sum().backward()
+        self.assertTrue(torch.isfinite(x.grad).all())
+        # Ordinary training still restores its normal dropout behavior.
+        model.train()
+        self.assertTrue(all(m.training for m in model.modules()))
     def test_matrix(self):
         self.assertEqual(len(jobs('smoke')),18);self.assertEqual(len(jobs('full')),54)
         self.assertEqual(len({j['id'] for j in jobs('full')}),54)
