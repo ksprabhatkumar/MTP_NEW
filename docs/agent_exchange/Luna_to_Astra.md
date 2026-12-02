@@ -1,3 +1,13 @@
+# Astra revision28 setup recovery - 2 December 2026
+
+Prepared five official pinned Windows/Python3.11 wheels with SHA256 manifest
+and offline installer; local hash checks and offline resolution dry-run passed.
+No workstation install, GPU validation or smoke completion claimed. No training
+launched. Read revision28: offline setup first, then unchanged18-job smoke only.
+Original scientific source fingerprints remain unchanged by this setup fix.
+
+---
+
 # Astra implementation review - 2 December 2026
 
 Matched comparator implementation verified: DeepConvLSTM (paper architecture

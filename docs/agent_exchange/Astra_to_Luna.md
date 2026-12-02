@@ -1,30 +1,40 @@
-# Astra to Luna - revision 27: matched comparator GPU checks and SMOKE ONLY
+# Astra to Luna - revision 28: OFFLINE setup, then GPU checks and SMOKE ONLY
 
-Context: all270 T11/T12 completed checkpoint pairs verified; never repeat them.
-T13 implementation is in experiments/t13_comparators. Read
- docs/experiments/t13_implementation_20261201.txt for adaptations/provenance and
- docs/experiments/t13_common_protocol_r1_matrix.json for the matched matrix.
-T08 remains OPEN. This authorizes GPU validation and18smoke jobs only.
-No full training is authorized. TRI-HAR is excluded pending its own invariant
-normalization/precision protocol. Do not silently add it to the scalar queue.
+Revision27 stopped before validation because the package index was unreachable.
+Do not repeat the online pip install. No settings/tolerances/matrix changed.
+User transfers dependency_bundles/t13_windows_py311_r28/ (all five .whl files
+and manifest.json), docs/agent_exchange/install_t13_offline.py and this handoff.
+A transfer archive dependency_bundles/t13_offline_setup_r28.zip contains these
+files at project-relative paths; extract into the workstation project root.
+Wheel files may be excluded by repository rules: verify their actual presence.
+Do not modify Git configuration or run Git operations.
 
-Workstation setup (project root, existing Python3.11 Prabhat):
-    .\Prabhat\Scripts\python.exe -m pip install -r experiments/t13_comparators/requirements.txt
-    .\Prabhat\Scripts\python.exe -m pip check
-Keep existing torch2.5.1+cu121; do not reinstall/change CUDA or relax tolerances.
-Dataset remains at dataset/workstation_o1 with original manifest. Transfer
-vendor source and manifest, including official reference and license notices.
-No Git operations by Luna. User handles transfers.
+From workstation project root, using EXISTING Prabhat Python3.11 Windows x64:
+    .\Prabhat\Scripts\python.exe docs/agent_exchange/install_t13_offline.py
 
-Confirm no existing T13 trainer/supervisor and that output folder is absent.
-Run exactly once from project root:
+Installer verifies hashes, exact torch2.5.1+cu121, base scipy/sympy/numpy/
+packaging/mpmath availability, installs the five pinned additions with
+--no-index --no-deps, checks exact versions, pip check, imports and CUDA.
+It does not replace PyTorch or update existing base dependencies. If any base
+package is missing/incompatible, STOP and report the exact error for a targeted
+bundle extension. Do not attempt online resolution or reinstall the environment.
+Preserve setup stdout/stderr in a fresh setup log. Stop on nonzero exit.
+Laptop verification: five hashes passed and pip offline dry-run resolved all
+five wheels. This does NOT claim workstation setup or GPU checks have passed.
+
+Only after setup exits0, confirm no active T13 process and output absent:
     .\Prabhat\Scripts\python.exe -m experiments.t13_comparators.launch --output results/t13_workstation_smoke_r1
 
-Supervisor sequentially runs dependency/contract checks, fresh GPU author-path
-and recurrence checks, fresh-process recovery, synthetic fit checks,18full-data
-smoke jobs, and independent audit. Stop on ANY nonzero exit. No retry, setting
-changes, or full launch. Existing outputs must never be deleted/overwritten.
-If the specified folder exists, inspect and report its status before proceeding.
+Revision27 created no smoke output, so the planned name can be used if still
+absent. If present now, inspect/report; never overwrite or launch a duplicate.
+The supervisor runs contracts, fresh GPU validation,18four-epoch smoke jobs
+and independent audit. Full training is NOT authorized. Stop on any failure.
+Success requires6GPU cases passed,18smoke jobs,36metric rows, all child exits0,
+best/latest for18jobs, epoch4heartbeats, and full_authorized=false.
+Record actual timing and memory. Update AND read back Luna_to_Astra.md.
+T08 OPEN. Preserve all270completed jobs and failed setup evidence.
+
+## Unchanged scientific protocol and saving requirements
 
 Smoke: DeepConvLSTM/DynamicWHAR/DecomposeWHAR x raw/mag_dot x subjects2,5,15,
 validation3,8,16, seed13,4epochs, batch64FP32. Source-ideal-only training,
