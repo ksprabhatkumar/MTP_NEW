@@ -1,3 +1,11 @@
+# Current handoff — matched centralized control r2 on workstation
+
+Use the updated experiments/o3_source_smoke/central_control.py. From the project root run once:
+
+    .\Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.central_control
+
+Confirm the updated runner selects fresh results/o3_ssm_central_control_ws_r2. Preserve r1. The command runs fold-2 source-window, normalization and initialization gates, then exact epoch-boundary recovery before one 31-epoch centralized job (seed 13). Stop on any failure, preserve partial outputs and record the traceback. On success inspect smoke/recovery.json, full/best.pt, full/latest.pt, the 31 epoch logs, predictions and replay_audit.json. Compare best/final source-validation macro-F1 with the existing FedAvg and FedBN pilot, then update and read back Luna_to_Astra.md. No other training or target evaluation. Keep T08 open.
+
 # Current handoff: source-only centralized comparator compatibility review
 
 The fold-2/seed-13 federated pair is complete. Reuse both jobs if the protocol stays fixed. The next authorized action is read-only. Compare the pilot with the archived T11 centralized job `results/t11_workstation_r2/full/jobs/ssm__none_clean__subject_2__seed_13` using source artifacts only. Cross-check recording/window IDs, training membership and counts, labels, normalization, initial weights or initialization evidence, feature/model/precision settings, Adam groups, scheduler cadence, sample order, budget and checkpoint-selection rule. Document expected differences from federation separately from uncontrolled discrepancies. Mark unavailable evidence explicitly. Record whether the existing centralized result is a matched control, a qualified reference, or requires a new control. Return findings in Luna_to_Astra.md. No training, target file access or queue launch. T08 remains open.
@@ -61,3 +69,4 @@ No new smoke/full training authorized. T08 OPEN: graph superiority unsupported.
 Next Astra work: source-only comparator fidelity review and separate TRI-HAR
 normalization/control protocol, followed by remaining objective scope review.
 Wait for an explicit new implementation/smoke handoff. No Git operations.
+

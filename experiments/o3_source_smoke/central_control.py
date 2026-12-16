@@ -17,7 +17,7 @@ from .data import load_fold
 from .training import _concatenate_training_clients, run_centralized
 
 
-OUTPUT = ROOT / 'results/o3_ssm_central_control_ws_r1'
+OUTPUT = ROOT / 'results/o3_ssm_central_control_ws_r2'
 PILOT = ROOT / 'results/o3_ssm_source_pilot_31r_ws_r1'
 
 
@@ -143,9 +143,13 @@ def recovery_smoke(fold, initial, out, device):
     resumed = make_model(initial, device)
     resumed.load_state_dict(saved['model'], strict=True)
     resumed_optimizer = optimizer_for(resumed)
-    resumed_optimizer.load_state_dict(saved['optimizer'])
     resumed_scheduler = scheduler_for(resumed_optimizer, 31)
+    # OneCycleLR construction initializes Adam's LR and momentum. Restore
+    # the saved parameter groups only after that initialization has finished.
     resumed_scheduler.load_state_dict(saved['scheduler'])
+    resumed_optimizer.load_state_dict(saved['optimizer'])
+    if saved['optimizer']['param_groups'] != resumed_optimizer.state_dict()['param_groups']:
+        raise RuntimeError('Restored optimizer parameter groups differ before epoch two')
     resumed_generator = order_generator(13)
     resumed_generator.set_state(saved['order_generator'])
     restore_rng(saved['rng'])
@@ -197,20 +201,14 @@ def main():
         raise FileExistsError(f'Refusing to overwrite {OUTPUT}')
     configure('cuda')
     fold = load_fold(2)
-    # Use the exact persisted pilot moments, even after verifying loader recomputation.
-    manifest = json.loads((PILOT / 'source_manifest.json').read_text(encoding='utf-8'))
-    fold['mean'] = torch.tensor(manifest['mean'], dtype=torch.float32)
-    fold['std'] = torch.tensor(manifest['std'], dtype=torch.float32)
-    from .data import _normalize
-    for subject in fold['client_subjects']:
-        fold['clients'][subject]['train'] = _normalize(fold['clients'][subject]['train'], fold['mean'], fold['std'])
-        fold['clients'][subject]['known_self'] = _normalize(fold['clients'][subject]['known_self'], fold['mean'], fold['std'])
-    fold['validation_ideal'] = _normalize(fold['validation_ideal'], fold['mean'], fold['std'])
+    # load_fold has already normalized the data. verify_gates compares its
+    # independently computed moments against the persisted pilot values.
     initial = initial_state(13)
     gates = verify_gates(fold, initial)
     OUTPUT.mkdir(parents=True)
     atomic_json(OUTPUT / 'pretraining_gates.json', gates)
     cfg = smoke_config()
+    cfg['scheduler']['rounds'] = 31
     cfg.update({'experiment': 'o3_ssm_matched_central_control', 'methods': ['centralized'],
                 'folds': [2], 'rounds': 31,
                 'checkpoint_selection': {'centralized': 'best source-validation ideal fixed-33 macro-F1; strict improvement; earliest tie'},
@@ -221,6 +219,20 @@ def main():
     with queue_lock(ROOT / 'results/.t11_device.lock'):
         run_centralized(fold, initial, OUTPUT / 'full', cfg, device='cuda', heartbeat=OUTPUT / 'heartbeat.json')
     metrics = json.loads((OUTPUT / 'full/metrics.json').read_text(encoding='utf-8'))
+    full = OUTPUT / 'full'
+    best = torch.load(full / 'best.pt', map_location='cpu', weights_only=False)
+    latest = torch.load(full / 'latest.pt', map_location='cpu', weights_only=False)
+    if latest['round'] != 31 or [r['round'] for r in latest['history']] != list(range(1, 32)):
+        raise RuntimeError('Incomplete centralized training history')
+    selected = max(latest['history'], key=lambda r: r['source_validation_ideal']['macro_f1'])
+    model = make_model(best['model'], 'cuda')
+    replay, logits = evaluate_part(model, fold['validation_ideal'], 'cuda')
+    with np.load(full / 'predictions/source_validation_ideal.npz') as archive:
+        if (not np.array_equal(logits, archive['logits'])
+                or not np.array_equal(logits.argmax(1), archive['predictions'])
+                or selected['round'] != best['round']
+                or replay['macro_f1'] != selected['source_validation_ideal']['macro_f1']):
+            raise RuntimeError('Full selected checkpoint replay or selection mismatch')
     atomic_json(OUTPUT / 'replay_audit.json', {
         'passed': True, 'target_evaluations': 0,
         'best_round': metrics['best_round'],
