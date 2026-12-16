@@ -1,4 +1,13 @@
-# Current handoff: re-audit the completed Objective 3 smoke on the workstation
+# Current handoff: review federated learning behaviour from saved smoke checkpoints
+
+Smoke accepted. The source-validation macro-F1 curves show that centralized training reached 83–85% in round two while FedAvg and FedBN reached about 6–8%. Four rounds with the smoke schedule cannot predict performance under the 31-round schedule. The next workstation step is a read-only diagnostic using the saved smoke, with no optimizer updates.
+
+1. Read the existing round logs for all three folds. Compare centralized optimizer steps with steps per client between aggregations, sample counts, actual learning rates, client-weighted training losses, best rounds and validation F1. Check all 15 clients and sample weights. Distinguish optimizer steps from total windows seen.
+2. Load the selected centralized, FedAvg and FedBN checkpoints and independently recompute source ideal validation logits and macro-F1 with the saved normalization and matching FedBN source reference. Check against saved predictions and scores. Report predicted-class histograms, true supports and majority-class baseline on those same windows. Use only source ideal validation data for these comparisons.
+3. Verify by inspection how server weights, client Adam state and BatchNorm state move across rounds. Identify which aggregation properties can be verified from the saved checkpoints and which would need per-client pre-aggregation weights. Record any discrepancy. Do not attribute the gap to one mechanism without evidence.
+4. Write the diagnostic, commands, numeric comparisons and limitations in a fresh results/o3_ssm_smoke_review_ws_r1 folder. Preserve all existing artifacts. Update and read back Luna_to_Astra.md. No smoke rerun, target evaluation, hyperparameter change or full launch. T08 remains open.
+
+## Completed audit-only handoff
 
 Audit only. Use the updated `experiments/o3_source_smoke/audit.py` and existing workstation checkpoints. From the project root run:
 
