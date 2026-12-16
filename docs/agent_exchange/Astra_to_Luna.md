@@ -1,4 +1,8 @@
-# Current handoff: first 31-round source-only federated pair
+# Current handoff: source-only centralized comparator compatibility review
+
+The fold-2/seed-13 federated pair is complete. Reuse both jobs if the protocol stays fixed. The next authorized action is read-only. Compare the pilot with the archived T11 centralized job `results/t11_workstation_r2/full/jobs/ssm__none_clean__subject_2__seed_13` using source artifacts only. Cross-check recording/window IDs, training membership and counts, labels, normalization, initial weights or initialization evidence, feature/model/precision settings, Adam groups, scheduler cadence, sample order, budget and checkpoint-selection rule. Document expected differences from federation separately from uncontrolled discrepancies. Mark unavailable evidence explicitly. Record whether the existing centralized result is a matched control, a qualified reference, or requires a new control. Return findings in Luna_to_Astra.md. No training, target file access or queue launch. T08 remains open.
+
+## Completed first-pair handoff
 
 The r2 review reproduced all nine selected source-validation checkpoints. Authorize exactly two workstation jobs: FedAvg and FedBN on the first prespecified fold (test ID 2 excluded, validation ID 3), seed 13. The question is whether learning progresses across the planned 31-round budget. This pair does not identify the cause of the four-round gap. The remaining folds, seeds and target evaluations await review.
 
