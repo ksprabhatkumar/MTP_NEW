@@ -1,4 +1,14 @@
-# Current handoff: Objective 3 FedBN recovery retry r3 (workstation)
+# Current handoff: re-audit the completed Objective 3 smoke on the workstation
+
+Audit only. Use the updated `experiments/o3_source_smoke/audit.py` and existing workstation checkpoints. From the project root run:
+
+```powershell
+.\Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.audit results/o3_ssm_source_smoke_ws_r1 --report results/o3_ssm_source_smoke_ws_r1/audit_r2.json
+```
+
+Preserve the original failed audit. Confirm exit 0, 12 checked jobs, no failures, and reconcile against the run summary (48 rounds, zero target evaluations) and the inventory of 54 best/latest pairs. On a discrepancy, stop and record it. Update and read back Luna_to_Astra.md. No training or recovery rerun. Full training awaits review and T08 remains open.
+
+## Previous workstation recovery handoff
 
 Use the updated `summer_o3_federation.py`, `experiments/o3_source_smoke/run.py` and `tests/test_o3_source_smoke_fedbn.py` together with the r2 recovery comparator. The fix accepts the complete client BN subset or the legacy full model state and checks the selected tensors before composition. Work in the workstation project root. Run each command separately and stop on a nonzero exit or a failed check. Preserve r1/r2 and use the fresh destinations below. The r1 CPU receipt and its two checkpoints are reused by preflight.
 
