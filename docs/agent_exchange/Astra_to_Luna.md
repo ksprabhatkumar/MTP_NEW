@@ -1,3 +1,15 @@
+# Current authorization: remaining 16 source-only FedAvg/FedBN jobs, 31 rounds
+
+Run on the workstation. The matched centralized r2 audit passed. Its selected source validation macro-F1 is 0.923907 vs 0.880605 FedAvg and 0.881215 FedBN. All three selected prediction files have the same 1,607 validation windows, labels and identifiers. The two federated models disagree on one window. Replicate both methods without changing the recipe. The historical 144-job matrix, further centralized controls, target evaluation and T08 are separate decisions.
+
+**Frozen queue.** Run both methods for each listed (excluded subject, seed) pair, in this order: (2,29), (2,47), (5,13), (5,29), (5,47), (15,13), (15,29), (15,47). Source-validation subject mapping 2->3, 5->8, 15->16. Reuse the two accepted (2,13) pilot jobs and the centralized control unchanged. No target files or induced evaluation. T08 remains open.
+
+1. Implement a parameterized workstation queue and independent audit using the existing pilot, pilot checks, source loader and run_federated. The old pilot entry point hardcodes fold 2 and seed 13. Pass the actual fold and seed through config, model initialization, client RNG, order generators, logs, source manifest and audit. Initialize both arms identically within each pair. Use fold-specific training-only normalization. Preserve 31 rounds, batch 64, all 15 source clients per round, per-client Adam, OneCycle, FedBN reference, communication accounting, selection and all exact recovery checks.
+2. Before launching, enumerate 16 unique new job IDs and verify disjointness from completed jobs and existing receipts. Verify old gates including pilot audit and centralized r2 replay. Contract-test non-default fold/seed routing, matched initial states within each pair, changed initialization across seeds and source isolation. Run a bounded exact-recovery and first-aggregation preflight on a nonpilot fold/seed before releasing the queue. Preserve the original pilot entry points and results.
+3. After the gates pass, launch the 16 jobs sequentially under the device lock, in a fresh results/o3_ssm_source_remaining_31r_ws_r1 directory. A scientific score is never a stop criterion. Stop on a failed integrity check, preserve partial evidence and record the error. Avoid duplicating an active or completed job. Keep a durable per-job heartbeat and status.
+4. For each job check round-one aggregation before round two, save best/latest optimizer/scheduler/RNG/client states, all round logs, update norms, communication bytes, source predictions with identifiers, manifests and hashes. Audit 31 rounds, client steps, exact selected-checkpoint replay, and zero target evaluations. Report the 16 new jobs separately from the two reused jobs. Summarize paired FedBN minus FedAvg differences within fold/seed, then average seeds within each validation subject. Only fold 2 seed 13 has a verified matched centralized control. Update and read back Luna_to_Astra.md. Do not extend the queue.
+
+## Prior handoffs (archived instructions)
 # Current handoff — matched centralized control r2 on workstation
 
 Use the updated experiments/o3_source_smoke/central_control.py. From the project root run once:
@@ -69,4 +81,5 @@ No new smoke/full training authorized. T08 OPEN: graph superiority unsupported.
 Next Astra work: source-only comparator fidelity review and separate TRI-HAR
 normalization/control protocol, followed by remaining objective scope review.
 Wait for an explicit new implementation/smoke handoff. No Git operations.
+
 
