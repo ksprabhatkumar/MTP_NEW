@@ -467,3 +467,10 @@ Read the r3 handoff. Preserved prior recovery and source-check results, includin
 5. Prescribed audit command ` .\Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.audit results/o3_ssm_source_smoke_ws_r1` exited 1. `audit.json` records 12 jobs checked and zero target/held-out evaluation, but fails six centralized checks: it expects a standalone `communication.json` and federated `optimizer_states`/`scheduler_states` fields in centralized latest checkpoints. Centralized metrics record zero communication in `metrics.json`; centralized `latest.pt` uses singular `optimizer` and `scheduler` fields. Per stop-on-failure instruction, no audit edits or rerun were made. Preserve this failed audit output and all smoke results.
 
 No Python training process remained active at final status check. Full training remains pending. T08 remains OPEN. Smoke artifacts are complete, but final audit status is FAILED pending review of the audit contract.
+## Objective 3 source-only smoke audit-only recheck - PASSED - 2026-12-16
+
+Read the audit-only handoff and used the existing `results/o3_ssm_source_smoke_ws_r1` artifacts. No training or recovery was run. Preserved the original failed `audit.json` unchanged.
+
+Ran exactly: ` .\Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.audit results/o3_ssm_source_smoke_ws_r1 --report results/o3_ssm_source_smoke_ws_r1/audit_r2.json`. Exit 0. `audit_r2.json` reports passed=true, 12/12 jobs checked, no failures, heldout_test_loaded=false and target_evaluations=0. Reconciled with `run_summary.json`: 12/12 jobs and 48/48 rounds, target_evaluations=0. Inventory confirms 54 `best.pt` and 54 `latest.pt` (54 checkpoint pairs). All 12 job metrics have target_evaluations=0; local-only reports 15 known clients on each of the three folds. The old `audit.json` remains failed as historical evidence; `audit_r2.json` is the passing audit.
+
+Full training remains pending. T08 remains OPEN.
