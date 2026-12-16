@@ -80,8 +80,15 @@ def weighted_state_average(states, counts, exclude=(), reference=None):
 
 
 def apply_local_state(shared, local, local_keys):
-    if shared.keys() != local.keys():
-        raise ValueError('Shared/local state dictionaries differ')
+    """Overlay client BN tensors from either a compact or full checkpoint."""
+    local_keys = frozenset(local_keys)
+    if not local_keys.issubset(shared):
+        raise ValueError('Client-local keys absent from shared state')
+    if local.keys() != local_keys and local.keys() != shared.keys():
+        raise ValueError('Expected exactly the client-local keys or a full model state')
+    for key in local_keys:
+        if local[key].shape != shared[key].shape or local[key].dtype != shared[key].dtype:
+            raise ValueError(f'Client-local state shape or dtype mismatch: {key}')
     return OrderedDict((key, local[key].clone() if key in local_keys
                         else value.clone()) for key, value in shared.items())
 

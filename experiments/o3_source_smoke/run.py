@@ -1,4 +1,5 @@
 """Run the frozen four-round source-only Objective 3 smoke."""
+import argparse
 import json
 import os
 import sys
@@ -13,12 +14,12 @@ from .data import load_fold, file_sha256
 from .training import run_centralized, run_local_only, run_federated
 
 
-def main(output):
+def main(output, preflight=None, gpu_receipt=None):
     output = Path(output).resolve()
     if output.exists():
         raise FileExistsError(f'Fresh smoke output required: {output}')
-    preflight = ROOT / 'results/o3_ssm_source_checks_ws_r1/preflight.json'
-    gpu_receipt = ROOT / 'results/o3_ssm_gpu_recovery_ws_r1/receipt.json'
+    preflight = Path(preflight or ROOT / 'results/o3_ssm_source_checks_ws_r1/preflight.json')
+    gpu_receipt = Path(gpu_receipt or ROOT / 'results/o3_ssm_gpu_recovery_ws_r1/receipt.json')
     cpu_receipt = ROOT / 'results/o3_ssm_cpu_recovery_ws_r1/receipt.json'
     for path in (preflight, gpu_receipt, cpu_receipt):
         if not path.is_file():
@@ -28,8 +29,20 @@ def main(output):
     cpu = json.loads(cpu_receipt.read_text(encoding='utf-8'))
     if not pf.get('passed') or not gpu.get('passed') or not cpu.get('passed'):
         raise RuntimeError('A required source-only or checkpoint recovery gate failed')
+    if pf.get('zero_target_access') is not True or gpu.get('target_evaluated') is not False:
+        raise RuntimeError('Source-only gate evidence required')
+    for method in ('fedavg', 'fedbn'):
+        result = gpu['methods'][method]
+        if (not all(result.get(k) is True for k in (
+                'resume_exact', 'checkpoint_state_equal', 'validation_logits_equal'))
+                or not (gpu_receipt.parent / result['checkpoint']).is_file()):
+            raise RuntimeError(f'Incomplete GPU recovery evidence for {method}')
     configure('cuda')
     output.mkdir(parents=True)
+    atomic_json(output / 'gate_receipts.json', {
+        name: {'path': str(path.resolve()), 'sha256': file_sha256(path)}
+        for name, path in [('source_preflight', preflight), ('gpu_recovery', gpu_receipt),
+                           ('cpu_recovery', cpu_receipt)]})
     config = smoke_config()
     (output / 'config.json').write_text(json.dumps(config, indent=2), encoding='utf-8')
     status_path = output / 'status.json'
@@ -100,4 +113,9 @@ def main(output):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--preflight', type=Path)
+    parser.add_argument('--gpu-receipt', type=Path)
+    args = parser.parse_args()
+    main(args.output, args.preflight, args.gpu_receipt)

@@ -1,4 +1,14 @@
-# Current handoff: Objective 3 source-only workstation smoke implementation
+# Current handoff: Objective 3 FedBN recovery retry r3 (workstation)
+
+Use the updated `summer_o3_federation.py`, `experiments/o3_source_smoke/run.py` and `tests/test_o3_source_smoke_fedbn.py` together with the r2 recovery comparator. The fix accepts the complete client BN subset or the legacy full model state and checks the selected tensors before composition. Work in the workstation project root. Run each command separately and stop on a nonzero exit or a failed check. Preserve r1/r2 and use the fresh destinations below. The r1 CPU receipt and its two checkpoints are reused by preflight.
+
+1. Run `Prabhat\Scripts\python.exe -m unittest discover -s tests -p "test_o3_source_smoke*.py" -v` (seven tests).
+2. Run `Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.preflight results/o3_ssm_source_checks_ws_r3`. Verify all three folds, all 15 source clients per fold and zero target access.
+3. Run `Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.gpu_recovery results/o3_ssm_gpu_recovery_ws_r3`. Verify both round-one checkpoints, exact resumed checkpoint state and validation logits for both methods, and no target evaluation.
+4. After all gates pass, run `Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.run results/o3_ssm_source_smoke_ws_r1 --preflight results/o3_ssm_source_checks_ws_r3/preflight.json --gpu-receipt results/o3_ssm_gpu_recovery_ws_r3/receipt.json`. The launcher records the paths and hashes of the selected receipts. Keep the existing four-round, twelve-job configuration.
+5. Run `Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.audit results/o3_ssm_source_smoke_ws_r1`. Verify 12 jobs, 48 method-rounds, checkpoint/heartbeat and communication artifacts, and zero held-out evaluations. Record exact commands, artifact paths and outcome in `Luna_to_Astra.md` and read it back. Leave full training pending and T08 open.
+
+## Prior implementation handoff
 
 Read `docs/reviews/next_stage_source_review/decision.md`, section 2. The source-only comparator review is complete. Use the current T11 `TemporalFactorial("none_clean", "ssm")` and magnitude-plus-dot features. The goal of this handoff is implementation and verification of a four-round source-only smoke. The full scientific queue requires a separate decision after the smoke audit.
 
