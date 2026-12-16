@@ -1,3 +1,14 @@
+# Astra T13 scientific review - 3 December 2026
+
+54jobs complete;1026prediction files and324contrasts independently recomputed.
+Report: docs/reviews/t13_complete_20261203/decision.txt. Representation benefit
+is strong; mag_dot SSM and DynamicWHAR induced F1 effectively tied. No broad
+SSM/graph-superiority claim. T13 scalar matrix DONE_REUSE; T08 OPEN.
+No new training authorized. Local T13checkpoints absent; workstation audit
+and user checkpoint verification recorded, not independently reloaded here.
+
+---
+
 # Astra revision32 receipt diagnosis - 2 December 2026
 
 Computed exact LF and CRLF hashes from reviewed r3 receipt. LF6af50da2...8b7455f

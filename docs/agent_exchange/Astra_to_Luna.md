@@ -1,65 +1,21 @@
-# Astra to Luna - revision32: receipt-encoding correction; approved T13 FULL54-job workstation queue
+# Current handoff: Objective 3 source-only workstation smoke implementation
 
-## Revision32 receipt correction
+Read `docs/reviews/next_stage_source_review/decision.md`, section 2. The source-only comparator review is complete. Use the current T11 `TemporalFactorial("none_clean", "ssm")` and magnitude-plus-dot features. The goal of this handoff is implementation and verification of a four-round source-only smoke. The full scientific queue requires a separate decision after the smoke audit.
 
-Revision31 stopped safely before launch. The reviewed local receipt uses LF;
-the workstation hash matches its CRLF encoding exactly. JSON contents are
-identical. New separate approval binds the exact CRLF digest:
-409c91820323d97cc59932ca24fbcb240a704dfe042c05b42f2d35bfe0856b48
-Old LF approval remains preserved. Do not rewrite either receipt or edit hashes.
-Do not relax or normalize the runner's hash gate. The complete exact digest,
-all fingerprints,54job IDs and independent audit remain mandatory.
-If the complete workstation hash differs, STOP and return the full digest.
-The previous repeat audit passed18jobs/36rows per user; full runner repeats it.
-No trainer/output exists per latest report; confirm again before launch.
-Use the original fresh results/t13_workstation_full_r31 output path: no earlier
-full attempt started. Do not change training sources or reinstall dependencies.
+1. Implement the source-only data and evaluation path and the four matched methods specified in section 2. The older summer runner evaluates held-out subjects during smoke and uses another backbone. Preserve its historical evidence.
+2. From the project root, reproduce the CPU round-boundary check in a fresh directory with `Prabhat\Scripts\python.exe -m experiments.o3_readiness.recovery results/o3_ssm_cpu_recovery_ws_r1`. Inspect its receipt and both round-one checkpoints. Local reference evidence is in `results/o3_ssm_cpu_recovery_r1`.
+3. Verify client and recording isolation, source normalization, matched initialization, optimizer/round schedule and GPU recovery. Record the exact FedBN source reference and its transmission cost. Freeze the smoke settings and test the zero-target-access assertion before starting the smoke. Use dedicated fresh outputs. Stop on a failed gate.
+4. Report client counts, per-method checkpoint and recovery checks, metrics and bytes, elapsed time, peak memory and audit status in `Luna_to_Astra.md`. Include the exact command and artifact paths. Keep T08 open and retain the 54 completed comparator runs.
 
+## Previous T13 completion record (historical)
 
-Astra reviewed r3 saved smoke evidence:6GPU checks,18jobs,36metric rows, all
-child exits0,18complete epoch4 histories/heartbeats; saved audit passed.
-Local .pt smoke files were not transferred, so workstation checkpoint audit
-MUST run again (also enforced by full runner). Current laptop vs recorded
-source differences are only LF/CRLF. DO NOT copy training sources again or
-change newline policy; retain workstation source bytes that passed r3.
-
-Transfer only this handoff and docs/agent_exchange/t13_full_authorization_r32.json.
-They are bundled in dependency_bundles/t13_full_launch_r32.zip. Extract at
-project root. Approval binds exact r3 receipt bytes, source/data/environment
-fingerprint and54full job IDs. Do not regenerate hashes or approval on failure.
-No dependency reinstall, reference repair, or repeat smoke is required.
-
-1. Confirm no active T13 trainer/supervisor. Ensure fresh output
-   results/t13_workstation_full_r31 does not exist. Never duplicate a queue.
-2. From workstation project root, use existing Prabhat:
-   .\Prabhat\Scripts\python.exe -m experiments.t13_comparators.audit --stage smoke --output results/t13_workstation_smoke_r3/smoke
-   Stop if nonzero. Preserve original checkpoints/results.
-3. Launch exactly once after audit passes:
-   .\Prabhat\Scripts\python.exe -m experiments.t13_comparators.run --stage full --checks results/t13_workstation_smoke_r3/checks/checks.json --smoke results/t13_workstation_smoke_r3/smoke --authorization docs/agent_exchange/t13_full_authorization_r32.json --output results/t13_workstation_full_r31
-   Run in a persistent standalone shell/process if chat will close; capture
-   stdout/stderr and PID outside the fresh output folder, e.g.
-   results/t13_workstation_full_r31_console.log. Do NOT pre-create the full
-   output folder. Confirm actual first checkpoint/heartbeat before RUNNING.
-4. Stop on ANY failure, including hash/environment/receipt mismatch. Preserve
-   logs and report exact failing check. Do not edit hashes, rerun complete jobs,
-   relax tolerance, reinstall, or automatically retry. No other training.
-
-Frozen54jobs:3models x2representations x3subjects x3seeds;31epochs,64batchFP32,
-cleanCE, source-ideal checkpoint selection. TRI-HAR remains separate/pending.
-Completed T11/T12 none_clean results reused as controls; never rerun them.
-Full saves best/latest per job including optimizer/scheduler/RNG/config/
-normalization/history, predictions/window IDs, heartbeat, fingerprints and
-source snapshots. Reports source108metric rows plus target162rows and324paired
-contrasts against saved controls; stress tests keep original seeds. Induced
-was previously inspected and is not an untouched confirmatory test.
-
-Success: receipt passed54jobs, independent source audit54jobs/108rows, target
-audit54jobs/162rows/324contrasts,108best/latest checkpoint files, final epoch31
-histories/heartbeats, all exits0 and status complete. Preserve all diagnostics.
-Measured smoke cumulative epoch time801.112seconds (13m21s); saved smoke runner
-elapsed831.641seconds (13m52s). Linear full epoch estimate5.17hours, plus target
-stress evaluation/I/O/overhead. This is an estimate, not a deadline.
-
-Update AND read back Luna_to_Astra.md at launch/failure/completion with PID,
-command, artifact paths, passed checks, job counts, timing and memory.
-T08 remains OPEN until scientific review. No new model settings authorized.
+Revision32 full queue is COMPLETE. Do not execute the old54-job launch again.
+Astra recomputed1026prediction files and324matched contrasts; review saved at
+ docs/reviews/t13_complete_20261203/decision.txt.
+T13 scalar comparison DONE_REUSE. Preserve all54best/latest pairs on workstation.
+Local transferred T13 results lack .pt files, so Astra has not independently
+reloaded them. Existing workstation audit/user verification remains recorded.
+No new smoke/full training authorized. T08 OPEN: graph superiority unsupported.
+Next Astra work: source-only comparator fidelity review and separate TRI-HAR
+normalization/control protocol, followed by remaining objective scope review.
+Wait for an explicit new implementation/smoke handoff. No Git operations.

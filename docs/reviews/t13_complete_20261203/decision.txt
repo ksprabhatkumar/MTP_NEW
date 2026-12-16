@@ -1,0 +1,49 @@
+T13 SCIENTIFIC REVIEW - 3 December 2026
+
+Completion accepted:54/54 full jobs; saved source108rows and target162rows/324contrasts pass. Recomputed1026prediction files,324paired contrasts, exact sample metadata matching to both archived controls,31epoch histories and best-source-ideal checkpoint selection. No training/results modifications.
+Local T13 .pt files are absent; cannot independently reload them here. Workstation checkpoint verification is user-reported and supported by saved audit, not a new local restoration check. Prior T11/T12 checkpoint verification remains separate.
+Runtime:5.232h receipt elapsed;5.113h cumulative epochs. All means use equal subjects after three-seed means. Three subjects are the independent units; nine seeds/folds are not nine participants.
+
+MATCHED CLEAN-CE TABLE (percent; ideal/self/induced macro-F1; induced accuracy)
+raw
+  old_none_clean: 92.868 / 65.939 / 12.326; induced accuracy 11.463
+  ssm_none_clean: 93.302 / 68.047 / 13.308; induced accuracy 13.077
+  deepconvlstm: 92.876 / 67.607 / 16.232; induced accuracy 17.373
+  dynamicwhar: 94.163 / 85.599 / 18.642; induced accuracy 16.208
+  decomposewhar: 90.510 / 57.528 / 6.813; induced accuracy 9.203
+mag_dot
+  old_none_clean: 93.669 / 92.589 / 87.379; induced accuracy 87.532
+  ssm_none_clean: 94.166 / 93.244 / 87.117; induced accuracy 87.064
+  deepconvlstm: 92.346 / 91.582 / 84.705; induced accuracy 85.634
+  dynamicwhar: 92.880 / 92.330 / 87.110; induced accuracy 87.474
+  decomposewhar: 87.036 / 85.646 / 78.518; induced accuracy 80.408
+
+INTERPRETATION
+1. Representation dominates induced displacement: mag_dot minus raw macro-F1 is +68.473pp DeepConvLSTM,+68.468pp DynamicWHAR,+71.705pp DecomposeWHAR. Gains generalize across the tested architectures but these three subject folds do not establish population-wide generalization.
+2. Mag_dot SSM clean87.117 vs DynamicWHAR87.110 induced macro-F1: +0.00675pp, effectively tied descriptively. Accuracy favors DynamicWHAR87.474 vs87.064 (-0.410pp for SSM). SSM is not the strongest accuracy model here.
+3. Mag_dot old clean control87.379 induced macro-F1 exceeds SSM87.117 by0.262pp. Selective SSM is not essential for this aggregate induced result. SSM does lead the matched mag_dot ideal94.166 and self93.244 macro-F1 table.
+4. Raw DynamicWHAR self85.599 vs SSM68.047 is +17.553pp; raw induced18.642 vs13.308 is +5.334pp. This is a real matched external architecture contrast, not evidence that our graph-repair arm beats its local/no-graph controls.
+5. T11 mag_dot graph-repair87.564 induced macro-F1 is only0.454pp above DynamicWHAR, and it uses a different robust objective. Do NOT present this as a matched graph contribution. Same-recipe T11 graph-vs-local remains about0.0066pp. T08 stays OPEN; no graph promotion.
+6. Subject15 is the common difficult induced fold: mag_dot macro-F1 DynamicWHAR71.003, old70.387, SSM69.638, DeepConvLSTM66.099, DecomposeWHAR62.620. DynamicWHAR wins over SSM there, while SSM wins on subjects2/5. Inspect per-class/recording errors descriptively; do not tune on this already-inspected target.
+7. Rotation and physical displacement differ. Mag_dot synthetic rotation macro-F1 averages equal ideal to displayed precision; raw rotation scores4.827/6.341/3.517 for DeepConvLSTM/DynamicWHAR/DecomposeWHAR. However mag_dot single-sensor dropout macro-F1 drops to82.997/88.283/57.187 respectively. These stress means average sensors/seeds/subjects and are not extra independent participants. Invariance alone does not solve missing sensors.
+8. DecomposeWHAR underperforms in this adaptation; do not infer the published method is intrinsically weak. Common31epoch/50window/cleanCE differs from author protocol; two patches instead of four, reference Mamba instead of fused kernel, and no author center-loss objective are disclosed. Only1/54jobs selected epoch31, but an early best epoch does not prove optimal recipe or adequate convergence.
+
+COMPARABILITY LIMITS
+Equal epochs/batches is not equal compute or parameter count. DeepConvLSTM is a paper-architecture reimplementation, not numerical reproduction of original Lasagne. External comparisons use none_clean controls; robust objectives must be labelled separately. Fixed33 macro-F1 for ideal/self includes absent classes. Induced has previously been inspected: descriptive benchmark, not untouched confirmatory evaluation. No significance or SOTA claim from small aggregate differences. No target-driven hyperparameter selection.
+
+MEASURED WORKSTATION COST (epoch time; excludes evaluation overhead)
+raw/deepconvlstm: 8.14min/job; 2,034,401parameters; peak allocated GPU 403.6MiB (not total device usage).
+raw/dynamicwhar: 2.39min/job; 1,419,306parameters; peak allocated GPU 75.3MiB (not total device usage).
+raw/decomposewhar: 7.26min/job; 2,360,929parameters; peak allocated GPU 147.9MiB (not total device usage).
+mag_dot/deepconvlstm: 7.00min/job; 1,739,489parameters; peak allocated GPU 345.4MiB (not total device usage).
+mag_dot/dynamicwhar: 2.37min/job; 1,419,274parameters; peak allocated GPU 75.9MiB (not total device usage).
+mag_dot/decomposewhar: 6.92min/job; 2,340,449parameters; peak allocated GPU 143.4MiB (not total device usage).
+
+NEXT DECISION / ORDER
+1. Mark T13 scalar common-budget54jobs DONE_REUSE. Never repeat this matrix. Preserve54best/latest pairs on workstation; transfer only if independent local restoration is needed.
+2. Before further performance claims, complete source-only comparator recipe/fidelity review: training/source-validation curves and author configuration, especially DecomposeWHAR patch/window and optimizer regime. Fix any justified additional protocol before viewing new target scores; keep this completed common-budget track intact.
+3. Prepare the separate TRI-HAR raw-vector track with equivariance-preserving train-only RMS scaling, no per-axis centering, and a matched internal raw no-graph scaling control. Resolve author hyperparameters and precision first, then parity/rotation/recovery checks, smoke and separate full approval. Do not feed our per-axis-standardized raw into TRI-HAR and claim invariance.
+4. Reconcile current-model augmentation/reconstruction/GAE and O3 federation with the coverage ledger and original objectives. These remain pending; do not silently drop them in favor of endless graph searches.
+5. Freeze final claims around robust representation evidence unless further predeclared experiments demonstrate architecture/graph value. No new training authorized by this review.
+
+Artifacts: analysis.json, matched_comparison.png/pdf; reproducible script docs/reviews/review_t13_20261203.py. Original results remain unchanged.
