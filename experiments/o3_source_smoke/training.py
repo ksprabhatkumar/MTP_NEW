@@ -242,7 +242,19 @@ def _save_federated_state(path, method, round_number, server, client_bn,
     })
 
 
-def run_federated(fold, initial, method, output, config, device='cuda', heartbeat=None):
+def _update_l2(before, after, exclude=()):
+    excluded = set(exclude)
+    accum = 0.0
+    for key, value in before.items():
+        if key in excluded or not value.is_floating_point():
+            continue
+        diff = value.detach().cpu().double() - after[key].detach().cpu().double()
+        accum += float(torch.sum(diff * diff))
+    return accum ** 0.5
+
+
+def run_federated(fold, initial, method, output, config, device='cuda', heartbeat=None,
+                  aggregation_observer=None, evaluate_known_self=True):
     if method not in ('fedavg', 'fedbn'):
         raise ValueError(method)
     output = Path(output)
@@ -256,6 +268,8 @@ def run_federated(fold, initial, method, output, config, device='cuda', heartbea
     client_bn = {s: {key: server[key].clone() for key in local_keys}
                  for s in subjects} if local_keys else {}
     optimizers, schedulers = _optimizer_bundles(model, subjects, config['rounds'])
+    if any(schedulers[s].total_steps != int(config['rounds']) for s in subjects):
+        raise RuntimeError('A client OneCycle scheduler does not match configured rounds')
     generators = {s: order_generator(config['seed'], s) for s in subjects}
     template = communication_template(server, local_keys, subjects)
     best_score, best_round = -1.0, 0
@@ -265,6 +279,7 @@ def run_federated(fold, initial, method, output, config, device='cuda', heartbea
         if device == 'cuda':
             torch.cuda.reset_peak_memory_stats()
         started = time.perf_counter()
+        incoming_server = clone_state(server)
         states, client_stats = [], {}
         for subject in subjects:
             if local_keys:
@@ -298,6 +313,21 @@ def run_federated(fold, initial, method, output, config, device='cuda', heartbea
         else:
             server = weighted_state_average(states, counts)
             source_reference = clone_state(server)
+
+        # Optional read-only observer sees the production inputs and outputs.
+        # It runs after this round's aggregation and before any later round.
+        if aggregation_observer is not None:
+            aggregation_observer(
+                round_number=round_number, method=method,
+                incoming_server=incoming_server, client_states=states,
+                subject_ids=subjects,
+                observed_windows=[len(fold['clients'][s]['train']['y'])
+                                  for s in subjects],
+                manifest_counts=fold['counts']['client_windows'],
+                outgoing_server=clone_state(server),
+                client_bn={str(s): clone_state(v) for s, v in client_bn.items()},
+                source_reference=clone_state(source_reference),
+                local_bn_keys=sorted(local_keys))
 
         validation_state = (apply_local_state(server, source_reference, local_keys)
                             if local_keys else server)
@@ -334,6 +364,15 @@ def run_federated(fold, initial, method, output, config, device='cuda', heartbea
                 'aggregate_reference_state_digest': state_digest(
                     {k: source_reference[k] for k in local_keys}) if local_keys else None,
             } if local_keys else None,
+            'client_update_norms_shared': {
+                str(subject): _update_l2(incoming_server, state, local_keys)
+                for subject, state in zip(subjects, states)},
+            'client_update_norms_local_bn': {
+                str(subject): _update_l2(
+                    {key: incoming_server[key] for key in local_keys},
+                    {key: state[key] for key in local_keys}) if local_keys else 0.0
+                for subject, state in zip(subjects, states)},
+            'aggregate_update_norm': _update_l2(incoming_server, server, local_keys),
         }
         history.append(row)
         if score > best_score:
@@ -366,10 +405,11 @@ def run_federated(fold, initial, method, output, config, device='cuda', heartbea
         model, fold['validation_ideal'], device,
         _tensor_metrics_path(output, 'source_validation_ideal.npz'))
     known = {}
-    for subject in subjects:
-        client_state = apply_local_state(best['server'], best['client_bn'][str(subject)], local_keys) if local_keys else best['server']
-        model.load_state_dict(client_state, strict=True)
-        known[str(subject)] = _record_client_metrics(model, fold, subject, output, device)
+    if evaluate_known_self:
+        for subject in subjects:
+            client_state = apply_local_state(best['server'], best['client_bn'][str(subject)], local_keys) if local_keys else best['server']
+            model.load_state_dict(client_state, strict=True)
+            known[str(subject)] = _record_client_metrics(model, fold, subject, output, device)
 
     actual_bytes = sum(item['actual_protocol_bytes'] for item in round_communication)
     reference_delivery = template['local_bn_state_bytes_per_client'] if local_keys else 0
@@ -395,6 +435,8 @@ def run_federated(fold, initial, method, output, config, device='cuda', heartbea
         'method': method, 'fold': fold['test_subject'],
         'validation_subject': fold['validation_subject'],
         'client_count': len(subjects), 'rounds': config['rounds'],
+        'client_scheduler_total_steps': {str(s): int(schedulers[s].total_steps)
+                                         for s in subjects},
         'best_round': best_round, 'selection_metric': 'source_validation_ideal_macro_f1',
         'source_validation_ideal': source_val, 'known_client_self': known,
         'history': history, 'communication': communication,
