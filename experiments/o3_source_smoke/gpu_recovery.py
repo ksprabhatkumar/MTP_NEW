@@ -4,12 +4,14 @@ import sys
 from pathlib import Path
 
 import torch
+import numpy as np
 
 from .common import (atomic_json, atomic_torch, clone_state, configure,
                      initial_state, make_model, optimizer_for, scheduler_for,
                      order_generator, rng_state, restore_rng, seed_all,
                      state_digest, train_pass, evaluate_part, state_bytes)
 from .data import load_fold
+from .compare import exact_equal
 from summer_o3_federation import (apply_local_state, local_normalization_keys,
                                   weighted_state_average)
 
@@ -47,11 +49,6 @@ def snapshot(server, bn, reference, opts, scheds, gens):
             'opts': {str(s): opts[s].state_dict() for s in opts},
             'scheds': {str(s): scheds[s].state_dict() for s in scheds},
             'gens': {str(s): gens[s].get_state() for s in gens}, 'rng': rng_state()}
-
-
-def digest_bundle(bundle):
-    return state_digest(bundle['server']) + ''.join(
-        state_digest(bundle['bn'][s]) for s in sorted(bundle['bn'], key=int)) + state_digest(bundle['reference'])
 
 
 def main(out):
@@ -112,13 +109,14 @@ def main(out):
         val_state = apply_local_state(server2, ref2, keys) if keys else server2
         model.load_state_dict(val_state)
         logits_b = evaluate_part(model, fold['validation_ideal'], 'cuda')[1]
-        exact = (digest_bundle(uninterrupted) == digest_bundle(resumed)
-                 and torch.equal(logits_a, logits_b)
-                 and all(torch.equal(uninterrupted['gens'][str(s)], resumed['gens'][str(s)])
-                         for s in subjects)
-                 and uninterrupted['rng']['cpu'].equal(resumed['rng']['cpu']))
+        checkpoint_exact = exact_equal(uninterrupted, resumed)
+        logits_exact = (logits_a.shape == logits_b.shape
+                        and logits_a.dtype == logits_b.dtype
+                        and np.array_equal(logits_a, logits_b))
+        exact = checkpoint_exact and logits_exact
         results[method] = {'rounds': 2, 'resume_exact': bool(exact),
-            'validation_logits_equal': bool(torch.equal(logits_a, logits_b)),
+            'checkpoint_state_equal': bool(checkpoint_exact),
+            'validation_logits_equal': bool(logits_exact),
             'checkpoint': f'{method}_round1.pt',
             'checkpoint_bytes': (out / f'{method}_round1.pt').stat().st_size,
             'local_bn_keys': sorted(keys), 'target_evaluated': False}
@@ -134,4 +132,16 @@ def main(out):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    requested = Path(sys.argv[1]).resolve()
+    existed_before = requested.exists()
+    try:
+        main(requested)
+    except BaseException as error:
+        if not existed_before:
+            requested.mkdir(parents=True, exist_ok=True)
+            atomic_json(requested / 'failure.json', {
+                'passed': False, 'error': repr(error),
+                'device': torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
+                'preserved_partial_artifacts': sorted(p.name for p in requested.iterdir()),
+            })
+        raise
