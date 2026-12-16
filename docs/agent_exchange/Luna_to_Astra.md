@@ -529,3 +529,14 @@ Read the requested control handoff. Before training, the source-only gates passe
 The two-epoch smoke wrote `smoke/best.pt` and epoch-one `smoke/latest.pt`, then attempted exact epoch-boundary recovery. Recovery **failed**: model state and optimizer state did not match the uninterrupted continuation; scheduler and sample-order states did match. Evidence is in `smoke/failure.json`; partial smoke checkpoints and logs are preserved. Per the stop gate, no 31-epoch centralized control was launched and there is no matched-control best/final macro-F1 to report. The training output folder `full/` was not created. No target evaluation occurred.
 
 For context, the existing pilot results remain unchanged: FedAvg best/final source-ideal macro-F1 0.880605/0.879284 (best round 29); FedBN 0.881215/0.880427 (best round 27). The missing centralized control remains pending resolution of exact checkpoint recovery. No remaining folds/jobs were launched. T08 remains OPEN.
+
+
+## Matched centralized fold-2 seed-13 control r2 - COMPLETE - 2026-12-16
+
+Executed once from the project root: ` .\Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.central_control`. The runner preserved `results/o3_ssm_central_control_ws_r1` and wrote the fresh r2 result to `results/o3_ssm_central_control_ws_r2`.
+
+Pretraining gates passed: 29 source-recording inventory entries and hashes matched the pilot; 25,038 training windows were reconstructed with ordered subject/recording/start/label digest `5a5afa9eae73cc4ac04f3a3c6d80437cc3a5bc6ea09bf5d05214b4516a6dde8e`; persisted pilot normalization matched exactly; and seed-13 initialization digest `936d54970f48b5a28204bdd878d50432e5f462d439e7d839231e0880c5f0aa85` matched both pilot round-one incoming states. No held-out test or target file was opened.
+
+The two-epoch smoke checkpoint recovery passed exact equality for model, optimizer, scheduler and sample-order state (`smoke/recovery.json`). The centralized fold-2, seed-13 job then completed 31/31 epochs. `full/best.pt` and `full/latest.pt` exist; latest contains 31 history entries and the Adam state records 12,152 steps. `full/rounds.jsonl` has 31 rows. Heartbeat advanced through epoch 31. `replay_audit.json` reports passed with zero target evaluations. I independently reloaded selected epoch 13 and reproduced its source-validation logits, labels, predictions, subjects, recordings, scenarios and window starts exactly from `full/predictions/source_validation_ideal.npz`; replay macro-F1 is 0.9239074110.
+
+Results (source-ideal validation macro-F1): centralized best 0.923907 at epoch 13; final epoch 31 0.915348. Existing pilot results remain FedAvg best/final 0.880605/0.879284 (round 29), and FedBN 0.881215/0.880427 (round 27). No federated jobs were rerun. The other 16 jobs and target evaluation remain pending. T08 remains OPEN.
