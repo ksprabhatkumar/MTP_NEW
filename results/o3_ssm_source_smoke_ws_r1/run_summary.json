@@ -1,0 +1,141 @@
+{
+  "state": "complete",
+  "completed_jobs": 12,
+  "expected_jobs": 12,
+  "completed_rounds": 48,
+  "expected_rounds": 48,
+  "target_evaluations": 0,
+  "device": "NVIDIA RTX A2000 12GB",
+  "config": {
+    "experiment": "o3_current_ssm_source_smoke_r1",
+    "model": {
+      "arm": "none_clean",
+      "temporal": "ssm",
+      "representation": "mag_dot"
+    },
+    "methods": [
+      "centralized",
+      "local_only",
+      "fedavg",
+      "fedbn"
+    ],
+    "folds": [
+      2,
+      5,
+      15
+    ],
+    "seed": 13,
+    "rounds": 4,
+    "batch_size": 64,
+    "precision": "fp32",
+    "loss": "clean_cross_entropy",
+    "optimizer": "Adam",
+    "optimizer_groups": "experiments.t10_temporal.model.optimizer_groups",
+    "lr": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0005,
+    "clip_norm": 1.0,
+    "scheduler": {
+      "name": "OneCycleLR",
+      "steps_per_round": 1,
+      "rounds": 4,
+      "pct_start": 0.3,
+      "div_factor": 1000.0,
+      "final_div_factor": 100.0
+    },
+    "client_participation": "all 15 source clients, one local pass per round",
+    "checkpoint_selection": {
+      "centralized_fedavg_fedbn": "best source-validation ideal fixed-33 macro-F1; strict improvement; earliest tie",
+      "local_only": "best per-client source-self macro-F1; client with no self source uses final round"
+    },
+    "heldout_test_data_loaded": false,
+    "target_evaluations": 0
+  },
+  "started": 1797405907.029102,
+  "last_completed": {
+    "fold": 15,
+    "method": "fedbn"
+  },
+  "completed_at": 1797407988.1158226,
+  "elapsed_seconds": 2081.0720412000082,
+  "jobs": [
+    {
+      "fold": 2,
+      "method": "centralized",
+      "seconds": 166.0600763000548,
+      "metrics_path": "fold_02\\centralized\\metrics.json"
+    },
+    {
+      "fold": 2,
+      "method": "local_only",
+      "seconds": 188.67606980004348,
+      "metrics_path": "fold_02\\local_only\\metrics.json"
+    },
+    {
+      "fold": 2,
+      "method": "fedavg",
+      "seconds": 165.7106723000761,
+      "metrics_path": "fold_02\\fedavg\\metrics.json"
+    },
+    {
+      "fold": 2,
+      "method": "fedbn",
+      "seconds": 165.8394117001444,
+      "metrics_path": "fold_02\\fedbn\\metrics.json"
+    },
+    {
+      "fold": 5,
+      "method": "centralized",
+      "seconds": 160.6212502999697,
+      "metrics_path": "fold_05\\centralized\\metrics.json"
+    },
+    {
+      "fold": 5,
+      "method": "local_only",
+      "seconds": 191.29271430009976,
+      "metrics_path": "fold_05\\local_only\\metrics.json"
+    },
+    {
+      "fold": 5,
+      "method": "fedavg",
+      "seconds": 168.16106289997697,
+      "metrics_path": "fold_05\\fedavg\\metrics.json"
+    },
+    {
+      "fold": 5,
+      "method": "fedbn",
+      "seconds": 170.48152870009653,
+      "metrics_path": "fold_05\\fedbn\\metrics.json"
+    },
+    {
+      "fold": 15,
+      "method": "centralized",
+      "seconds": 163.72623570007272,
+      "metrics_path": "fold_15\\centralized\\metrics.json"
+    },
+    {
+      "fold": 15,
+      "method": "local_only",
+      "seconds": 190.35237869992852,
+      "metrics_path": "fold_15\\local_only\\metrics.json"
+    },
+    {
+      "fold": 15,
+      "method": "fedavg",
+      "seconds": 167.92596759996377,
+      "metrics_path": "fold_15\\fedavg\\metrics.json"
+    },
+    {
+      "fold": 15,
+      "method": "fedbn",
+      "seconds": 168.0094135000836,
+      "metrics_path": "fold_15\\fedbn\\metrics.json"
+    }
+  ],
+  "source_audit_sha256": "4ca8e35039279d59e6149059ccb6df1465c3bf12e8bf57a96d5ebd28ccf90dfc",
+  "fold_preflight_sha256": "d187dbfdd2cafab6b70ffb8794d41bc129f97dd7cdb4d968019b925ccdad00c9"
+}
