@@ -254,7 +254,8 @@ def _update_l2(before, after, exclude=()):
 
 
 def run_federated(fold, initial, method, output, config, device='cuda', heartbeat=None,
-                  aggregation_observer=None, evaluate_known_self=True):
+                  aggregation_observer=None, evaluate_known_self=True,
+                  round_limit=None):
     if method not in ('fedavg', 'fedbn'):
         raise ValueError(method)
     output = Path(output)
@@ -275,7 +276,10 @@ def run_federated(fold, initial, method, output, config, device='cuda', heartbea
     best_score, best_round = -1.0, 0
     history, round_communication = [], []
 
-    for round_number in range(1, config['rounds'] + 1):
+    rounds_to_run = int(config['rounds'] if round_limit is None else round_limit)
+    if rounds_to_run < 1 or rounds_to_run > int(config['rounds']):
+        raise ValueError(f'Invalid round_limit={round_limit} for configured {config["rounds"]} rounds')
+    for round_number in range(1, rounds_to_run + 1):
         if device == 'cuda':
             torch.cuda.reset_peak_memory_stats()
         started = time.perf_counter()

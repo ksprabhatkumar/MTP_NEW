@@ -11,15 +11,20 @@ from .common import (ROOT, atomic_json, atomic_torch, clone_state, configure,
 from .data import load_fold
 from .gpu_recovery import do_round, snapshot
 from .compare import exact_equal
+from .remaining_queue_utils import verify_source_isolation
 
 
-def main(out):
+def main(out, fold_id=2, seed=13):
+    fold_id, seed = int(fold_id), int(seed)
     out = Path(out).resolve()
     if out.exists():
         raise FileExistsError(out)
     configure('cuda')
     out.mkdir(parents=True)
-    fold = load_fold(2)
+    fold = load_fold(fold_id)
+    isolation = verify_source_isolation(fold, fold_id)
+    if not isolation['passed']:
+        raise RuntimeError(f'Source isolation failed: {isolation["errors"]}')
     subjects = [fold['client_subjects'][0], fold['client_subjects'][3]]
     clients = {}
     for subject, n in zip(subjects, (3, 5)):
@@ -27,10 +32,10 @@ def main(out):
         clients[subject] = {key: (value[:n].clone() if isinstance(value, torch.Tensor)
                                   else value[:n].copy()) for key, value in part.items()}
     counts = [3, 5]
-    initial = initial_state(13)
+    initial = initial_state(seed)
     results = {}
     for method in ('fedavg', 'fedbn'):
-        seed_all(31013)
+        seed_all(31000 + seed)
         model = make_model(initial, 'cuda')
         from summer_o3_federation import local_normalization_keys
         keys = local_normalization_keys(model) if method == 'fedbn' else frozenset()
@@ -38,7 +43,7 @@ def main(out):
         bn = {s: {k: server[k].clone() for k in keys} for s in subjects} if keys else {}
         opts = {s: optimizer_for(model) for s in subjects}
         scheds = {s: scheduler_for(opts[s], 31) for s in subjects}
-        gens = {s: order_generator(13, s) for s in subjects}
+        gens = {s: order_generator(seed, s) for s in subjects}
         if any(scheds[s].total_steps != 31 for s in subjects):
             raise RuntimeError(f'{method} scheduler total_steps is not 31')
         server, bn, ref = do_round(model, server, bn, clients, subjects, counts,
@@ -61,7 +66,7 @@ def main(out):
         bn_b = {int(s): clone_state(v) for s, v in payload['client_bn'].items()}
         opts_b = {s: optimizer_for(model_b) for s in subjects}
         sched_b = {s: scheduler_for(opts_b[s], 31) for s in subjects}
-        gen_b = {s: order_generator(13, s) for s in subjects}
+        gen_b = {s: order_generator(seed, s) for s in subjects}
         for s in subjects:
             opts_b[s].load_state_dict(payload['optimizers'][str(s)])
             sched_b[s].load_state_dict(payload['schedulers'][str(s)])
@@ -78,12 +83,19 @@ def main(out):
         if not exact:
             raise RuntimeError(f'{method} 31-round scheduler recovery mismatch')
     report = {'passed': all(r['passed'] for r in results.values()),
-              'device': torch.cuda.get_device_name(0), 'seed': 13,
+              'device': torch.cuda.get_device_name(0), 'seed': seed,
+              'fold': fold_id, 'validation_subject': fold['validation_subject'],
               'model': 'mag_dot/ssm/none_clean', 'methods': results,
-              'target_evaluations': 0}
+              'source_isolation': isolation, 'target_evaluations': 0}
     atomic_json(out / 'receipt.json', report)
     print(json.dumps(report, indent=2))
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--fold', type=int, default=2)
+    parser.add_argument('--seed', type=int, default=13)
+    args = parser.parse_args()
+    main(args.output, args.fold, args.seed)

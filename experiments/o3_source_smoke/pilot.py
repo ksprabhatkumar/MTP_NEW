@@ -10,10 +10,11 @@ from pathlib import Path
 import torch
 
 from .common import (ROOT, atomic_json, atomic_torch, configure, initial_state,
-                     queue_lock, smoke_config, write_status)
+                     queue_lock, smoke_config, state_digest)
 from .data import load_fold, file_sha256
 from .pilot_checks import verify_first_aggregation
 from .training import run_federated
+from .remaining_queue_utils import build_config, verify_source_isolation
 
 
 def _first_round_observer(output, manifest, method):
@@ -89,36 +90,39 @@ def _validate_gates(recovery_path):
     return required
 
 
-def main(output, recovery_receipt):
+def main(output, recovery_receipt, fold_id=2, seed=13):
     output = Path(output).resolve()
     recovery_receipt = Path(recovery_receipt).resolve()
     if not output.is_dir():
         raise FileNotFoundError('Fresh pilot folder with saved recovery gate is required')
-    method_dirs = [output / 'fold_02' / method for method in ('fedavg', 'fedbn')]
+    fold_id, seed = int(fold_id), int(seed)
+    fold_name = f'fold_{fold_id:02d}'
+    method_dirs = [output / fold_name / method for method in ('fedavg', 'fedbn')]
     if any(path.exists() for path in method_dirs):
         raise FileExistsError('Pilot method output already exists; refusing to overwrite')
     configure('cuda')
     gates = _validate_gates(recovery_receipt)
-    fold = load_fold(2)
-    config = smoke_config()
-    config.update({'experiment': 'o3_ssm_first_federated_pair_31r', 'rounds': 31,
-                   'folds': [2], 'methods': ['fedavg', 'fedbn'],
-                   'seed': 13, 'target_evaluations': 0,
-                   'scheduler': {'name': 'OneCycleLR', 'steps_per_round': 1,
-                       'rounds': 31, 'pct_start': .3, 'div_factor': 1000.,
-                       'final_div_factor': 100.}})
+    recovery = json.loads(recovery_receipt.read_text(encoding='utf-8'))
+    if int(recovery.get('fold', fold_id)) != fold_id or int(recovery.get('seed', seed)) != seed:
+        raise RuntimeError(f'Exact recovery receipt is routed to another fold/seed: {recovery.get("fold")}/{recovery.get("seed")}')
+    fold = load_fold(fold_id)
+    isolation = verify_source_isolation(fold, fold_id)
+    if not isolation['passed']:
+        raise RuntimeError(f'Source isolation failed for fold {fold_id}: {isolation["errors"]}')
+    config = build_config(fold_id, seed)
     for method in ('fedavg', 'fedbn'):
-        method_dir = output / 'fold_02' / method
+        method_dir = output / fold_name / method
         method_dir.parent.mkdir(parents=True, exist_ok=True)
         if method_dir.exists():
             raise FileExistsError(method_dir)
-    initial = initial_state(13)
+    initial = initial_state(seed)
     files = [ROOT / p for p in (
         'experiments/o3_source_smoke/pilot.py',
         'experiments/o3_source_smoke/pilot_checks.py',
         'experiments/o3_source_smoke/pilot_recovery.py',
         'experiments/o3_source_smoke/training.py',
         'experiments/o3_source_smoke/data.py',
+        'experiments/o3_source_smoke/remaining_queue_utils.py',
         'experiments/t10_temporal/model.py',
         'summer_o3_federation.py')]
     output.mkdir(parents=True, exist_ok=True)
@@ -128,20 +132,23 @@ def main(output, recovery_receipt):
         'source_audit_sha256': file_sha256(ROOT / 'dataset/workstation_o1/audit.json'),
         'fold_preflight_sha256': file_sha256(ROOT / 'results/summer_o1_session_20261017_232945/training/fold_preflight.json'),
         'pilot_recovery_receipt_sha256': file_sha256(recovery_receipt),
+        'initial_state_sha256': state_digest(initial),
         'runtime': {'python': platform.python_version(), 'torch': torch.__version__,
                     'cuda': torch.version.cuda, 'device': torch.cuda.get_device_name(0)},
     })
     atomic_json(output / 'source_manifest.json', {
-        'fold': 2, 'validation_subject': fold['validation_subject'],
+        'fold': fold_id, 'seed': seed, 'validation_subject': fold['validation_subject'],
         'training_clients': list(fold['client_subjects']), 'counts': fold['counts'],
         'normalization': fold['normalization'], 'mean': fold['mean'].tolist(),
         'std': fold['std'].tolist(), 'source_recording_window_access': fold['access_log'],
-        'target_evaluations': 0, 'heldout_test_npz_opened': False})
+        'target_evaluations': 0, 'heldout_test_npz_opened': False,
+        'source_isolation': isolation, 'initial_state_sha256': state_digest(initial)})
     gate_paths = {name: {'path': str(path), 'sha256': file_sha256(path)}
                   for name, path in gates.items()}
     atomic_json(output / 'gate_receipts.json', gate_paths)
     status = {'state': 'running', 'completed_jobs': 0, 'expected_jobs': 2,
               'completed_rounds': 0, 'expected_rounds': 62,
+              'fold': fold_id, 'seed': seed,
               'target_evaluations': 0, 'started': time.time(),
               'device': torch.cuda.get_device_name(0), 'pid': os.getpid()}
     atomic_json(output / 'status.json', status)
@@ -149,7 +156,7 @@ def main(output, recovery_receipt):
     try:
         with queue_lock(ROOT / 'results/.t11_device.lock'):
             for method in ('fedavg', 'fedbn'):
-                method_dir = output / 'fold_02' / method
+                method_dir = output / fold_name / method
                 heartbeat = method_dir / 'heartbeat.json'
                 callback = _first_round_observer(method_dir, fold, method)
                 result = run_federated(fold, initial, method, method_dir, config,
@@ -177,5 +184,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('--recovery-receipt', type=Path, required=True)
+    parser.add_argument('--fold', type=int, default=2)
+    parser.add_argument('--seed', type=int, default=13)
     args = parser.parse_args()
-    main(args.output, args.recovery_receipt)
+    main(args.output, args.recovery_receipt, args.fold, args.seed)

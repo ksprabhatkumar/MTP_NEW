@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "device": "NVIDIA RTX A2000 12GB",
+  "seed": 29,
+  "fold": 5,
+  "validation_subject": 8,
+  "model": "mag_dot/ssm/none_clean",
+  "methods": {
+    "fedavg": {
+      "passed": true,
+      "rounds": 2,
+      "scheduler_total_steps": 31,
+      "client_windows": {
+        "1": 3,
+        "4": 5
+      },
+      "checkpoint": "fedavg_round1.pt",
+      "checkpoint_bytes": 3757418,
+      "checkpoint_resume_exact": true
+    },
+    "fedbn": {
+      "passed": true,
+      "rounds": 2,
+      "scheduler_total_steps": 31,
+      "client_windows": {
+        "1": 3,
+        "4": 5
+      },
+      "checkpoint": "fedbn_round1.pt",
+      "checkpoint_bytes": 3760598,
+      "checkpoint_resume_exact": true
+    }
+  },
+  "source_isolation": {
+    "passed": true,
+    "errors": [],
+    "fold": 5,
+    "validation_subject": 8,
+    "source_recordings_accessed": 29,
+    "training_clients": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "training_windows": 24932,
+    "heldout_test_npz_opened": false,
+    "target_evaluations": 0
+  },
+  "target_evaluations": 0
+}

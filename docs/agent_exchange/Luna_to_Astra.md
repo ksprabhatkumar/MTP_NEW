@@ -540,3 +540,44 @@ Pretraining gates passed: 29 source-recording inventory entries and hashes match
 The two-epoch smoke checkpoint recovery passed exact equality for model, optimizer, scheduler and sample-order state (`smoke/recovery.json`). The centralized fold-2, seed-13 job then completed 31/31 epochs. `full/best.pt` and `full/latest.pt` exist; latest contains 31 history entries and the Adam state records 12,152 steps. `full/rounds.jsonl` has 31 rows. Heartbeat advanced through epoch 31. `replay_audit.json` reports passed with zero target evaluations. I independently reloaded selected epoch 13 and reproduced its source-validation logits, labels, predictions, subjects, recordings, scenarios and window starts exactly from `full/predictions/source_validation_ideal.npz`; replay macro-F1 is 0.9239074110.
 
 Results (source-ideal validation macro-F1): centralized best 0.923907 at epoch 13; final epoch 31 0.915348. Existing pilot results remain FedAvg best/final 0.880605/0.879284 (round 29), and FedBN 0.881215/0.880427 (round 27). No federated jobs were rerun. The other 16 jobs and target evaluation remain pending. T08 remains OPEN.
+
+
+## Remaining 16-job source-only queue - RUNNING - 2026-12-16
+
+Started the detached sequential supervisor with ` .\Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.remaining_queue` from the workstation project root. Supervisor PID: 52688. Queue output: `results/o3_ssm_source_remaining_31r_ws_r1`; stdout/stderr: `results/o3_ssm_source_remaining_31r_ws_r1.supervisor.log` and `.supervisor.err.log`. The original fold-2/seed-13 pilot and centralized control are reused, not rerun.
+
+Gates passed before releasing the queue: original smoke/preflight/CPU/GPU/31-round recovery gates, pilot audit, centralized r2 replay audit, duplicate inventory, routing/isolation contract tests, all-fold source isolation, and same-seed/different-seed initialization checks. The bounded exact recovery passed on fold 5/seed 29. Production first-round aggregation preflight passed for FedAvg and FedBN with all 15 source clients (24,932 windows), both using initialization digest `f8243c82b9cbba9ad848520753fa740bf6aa21470163602f27504e6d8335e4ce`.
+
+At this readback the first authorized pair (fold 2, seed 29) is underway; FedAvg has passed the live round-one aggregation audit and its heartbeat is advancing. Queue status is RUNNING with 0/16 complete, no target evaluations, and T08 open. Per-job checkpoints, logs and audits will be retained under the queue output; final paired deltas and completion receipts remain pending.
+
+
+Progress update: pair (fold 2, seed 29) completed its independent audit (`pilot_audit.json`) with 2/2 jobs, 62/62 rounds, exact selected-prediction replay for both methods, and zero target evaluations. FedAvg best/final source macro-F1 was 0.856509/0.855418 (round 28); FedBN was 0.856509/0.855418 (round 28). The 16-job supervisor has advanced to pair (fold 2, seed 47); queue status is 2/16 jobs, 1/8 pairs complete. Other pairs remain sequential and pending. T08 remains OPEN.
+
+
+Progress update: pair (fold 2, seed 47) also completed and passed independent audit: 2/2 jobs, 62/62 rounds, selected-checkpoint prediction replay exact for both methods, zero target evaluations. FedAvg best/final macro-F1 0.851215/0.850086 (round 28); FedBN 0.850413/0.850212 (round 27). This pair's FedBN-FedAvg deltas are -0.000802 best and +0.000126 final. The supervisor advanced to fold 5/seed 13. Queue status: 4/16 jobs, 2/8 pairs complete; target evaluation remains pending and T08 remains OPEN.
+
+
+Progress update: pair (fold 5, seed 13) completed and passed its independent audit: 2/2 jobs, 62/62 rounds, exact selected-checkpoint prediction replay and zero target evaluations. FedAvg best/final source macro-F1 0.860567/0.858697 (best round 30); FedBN 0.861000/0.860326 (best round 28). FedBN-FedAvg deltas are +0.000433 best and +0.001629 final. The supervisor advanced to fold 5/seed 29. Queue status: 6/16 jobs, 3/8 pairs complete. T08 remains OPEN.
+
+
+Progress update: pair (fold 5, seed 29) completed and passed its independent audit: 2/2 jobs, 62/62 rounds, exact prediction replay and zero target evaluations. FedAvg best/final source macro-F1 0.882797/0.882483 (best round 29); FedBN 0.882797/0.882483 (best round 30). The supervisor advanced to fold 5/seed 47. Queue status: 8/16 jobs, 4/8 pairs complete; target evaluation remains pending and T08 remains OPEN.
+
+
+Progress update: pair (fold 5, seed 47) completed and passed its independent audit: 2/2 jobs, 62/62 rounds, exact selected-prediction replay, and zero target evaluations. FedAvg best/final source macro-F1 0.856872/0.856872 (round 31); FedBN 0.855586/0.855586 (round 31). FedBN-FedAvg deltas are -0.001287 for best and final. The supervisor advanced to fold 15/seed 13. Queue status: 10/16 jobs, 5/8 pairs complete. T08 remains OPEN.
+
+
+Progress update: pair (fold 15, seed 13) completed and passed its independent audit: 2/2 jobs, 62/62 rounds, exact selected-prediction replay, zero target evaluations. FedAvg best/final source macro-F1 0.834551/0.834551 (best round 26); FedBN 0.833977/0.833164 (best round 26). FedBN-FedAvg deltas are -0.000574 best and -0.001386 final. The supervisor advanced to fold 15/seed 29. Queue status: 12/16 jobs, 6/8 pairs complete. T08 remains OPEN.
+
+
+Progress update: pair (fold 15, seed 29) completed and passed its independent audit: 2/2 jobs, 62/62 rounds, exact selected prediction replay, zero target evaluations. FedAvg best/final macro-F1 0.890092/0.890092 (round 31); FedBN 0.888680/0.888680 (round 29). FedBN-FedAvg deltas are -0.001412 best and final. The supervisor advanced to the final pair (fold 15, seed 47). Queue status: 14/16 jobs, 7/8 pairs complete; T08 remains OPEN.
+
+
+## Remaining 16-job source-only queue - COMPLETE - 2026-12-17
+
+The detached sequential supervisor completed all 16 authorized jobs across eight fold/seed pairs (496/496 rounds). Final status is `complete`; all eight pair-level `pilot_audit.json` receipts report `passed=true`, no errors, zero target evaluations, and no held-out test files opened. The supervisor stderr log is empty. The original fold-2/seed-13 pilot and matched centralized control were reused; no training was repeated. The remaining jobs and target evaluation outside this queue remain pending. T08 remains OPEN.
+
+Results and checkpoints are preserved under `results/o3_ssm_source_remaining_31r_ws_r1/jobs/`; final status and metrics are in `status.json` and `queue_summary.json`. Each pair has its own FedAvg/FedBN checkpoints, logs, heartbeat, and `pilot_audit.json`. Queue stdout/stderr are `results/o3_ssm_source_remaining_31r_ws_r1.supervisor.log` and `.supervisor.err.log`.
+
+All source-only routing, isolation, exact recovery, and first-aggregation gates passed before launch. Every authorized pair completed sequentially and passed independent selected-checkpoint replay. No settings or hashes were changed. Final FedBN-minus-FedAvg paired means by validation subject (best / final source macro-F1) were: subject 3, -0.000401 / +0.000063 (2 seeds); subject 8, -0.000285 / +0.000114 (3 seeds); subject 16, -0.000755 / -0.001128 (3 seeds). Per-pair results are recorded in `queue_summary.json`.
+
+T08 remains OPEN.

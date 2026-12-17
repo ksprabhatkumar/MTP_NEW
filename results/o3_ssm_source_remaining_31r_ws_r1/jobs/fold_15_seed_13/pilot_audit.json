@@ -1,0 +1,387 @@
+{
+  "passed": true,
+  "errors": [],
+  "fold": 15,
+  "seed": 13,
+  "validation_subject": 16,
+  "methods": {
+    "fedavg": {
+      "best_round": 26,
+      "best_macro_f1": 0.8345508601681275,
+      "final_macro_f1": 0.8345508601681275,
+      "recomputed_macro_f1": 0.8345508601681275,
+      "predicted_class_coverage": 32,
+      "predicted_class_histogram": {
+        "0": 110,
+        "1": 111,
+        "2": 118,
+        "3": 41,
+        "4": 20,
+        "5": 43,
+        "6": 41,
+        "7": 37,
+        "8": 80,
+        "9": 89,
+        "10": 86,
+        "11": 38,
+        "12": 67,
+        "13": 30,
+        "14": 24,
+        "15": 32,
+        "16": 26,
+        "17": 136,
+        "18": 45,
+        "19": 44,
+        "20": 42,
+        "21": 55,
+        "22": 29,
+        "23": 16,
+        "24": 21,
+        "25": 14,
+        "26": 0,
+        "27": 74,
+        "28": 65,
+        "29": 28,
+        "30": 73,
+        "31": 18,
+        "32": 106
+      },
+      "source_validation_prediction_replay_exact": true,
+      "rounds": 31,
+      "round1_aggregation_check": {
+        "passed": true,
+        "errors": [],
+        "server_aggregation": {
+          "passed": true,
+          "errors": [],
+          "max_abs_error": 0.0
+        },
+        "fedbn_bn_reference_checks": {},
+        "observed_total_windows": 25221,
+        "client_count": 15
+      },
+      "round1_aggregation_evidence_bytes": 11501146,
+      "total_communication_bytes": 575915520,
+      "client_optimizer_steps": {
+        "1": [
+          899
+        ],
+        "2": [
+          899
+        ],
+        "3": [
+          806
+        ],
+        "4": [
+          682
+        ],
+        "5": [
+          930
+        ],
+        "6": [
+          589
+        ],
+        "7": [
+          124
+        ],
+        "8": [
+          837
+        ],
+        "9": [
+          930
+        ],
+        "10": [
+          930
+        ],
+        "11": [
+          1023
+        ],
+        "12": [
+          992
+        ],
+        "13": [
+          1116
+        ],
+        "14": [
+          899
+        ],
+        "17": [
+          837
+        ]
+      },
+      "client_scheduler_states": {
+        "1": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "2": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "3": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "4": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "5": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "6": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "7": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "8": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "9": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "10": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "11": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "12": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "13": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "14": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "17": {
+          "total_steps": 31,
+          "last_epoch": 31
+        }
+      },
+      "fedbn_latest_reference_checks": null,
+      "max_round_peak_cuda_mb": 403.7705078125
+    },
+    "fedbn": {
+      "best_round": 26,
+      "best_macro_f1": 0.8339765617067991,
+      "final_macro_f1": 0.8331643881299224,
+      "recomputed_macro_f1": 0.8339765617067991,
+      "predicted_class_coverage": 32,
+      "predicted_class_histogram": {
+        "0": 110,
+        "1": 111,
+        "2": 118,
+        "3": 41,
+        "4": 20,
+        "5": 43,
+        "6": 41,
+        "7": 37,
+        "8": 80,
+        "9": 89,
+        "10": 87,
+        "11": 37,
+        "12": 67,
+        "13": 30,
+        "14": 24,
+        "15": 32,
+        "16": 26,
+        "17": 136,
+        "18": 45,
+        "19": 44,
+        "20": 42,
+        "21": 55,
+        "22": 29,
+        "23": 16,
+        "24": 21,
+        "25": 14,
+        "26": 0,
+        "27": 74,
+        "28": 65,
+        "29": 28,
+        "30": 73,
+        "31": 18,
+        "32": 106
+      },
+      "source_validation_prediction_replay_exact": true,
+      "rounds": 31,
+      "round1_aggregation_check": {
+        "passed": true,
+        "errors": [],
+        "server_aggregation": {
+          "passed": true,
+          "errors": [],
+          "max_abs_error": 0.0
+        },
+        "fedbn_bn_reference_checks": {
+          "encoder.gin_agg.nn.1.bias": {
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          "encoder.gin_agg.nn.1.num_batches_tracked": {
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          "encoder.gin_agg.nn.1.running_mean": {
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          "encoder.gin_agg.nn.1.running_var": {
+            "passed": true,
+            "max_abs_error": 0.0
+          },
+          "encoder.gin_agg.nn.1.weight": {
+            "passed": true,
+            "max_abs_error": 0.0
+          }
+        },
+        "observed_total_windows": 25221,
+        "client_count": 15
+      },
+      "round1_aggregation_evidence_bytes": 11527180,
+      "total_communication_bytes": 575792760,
+      "client_optimizer_steps": {
+        "1": [
+          899
+        ],
+        "2": [
+          899
+        ],
+        "3": [
+          806
+        ],
+        "4": [
+          682
+        ],
+        "5": [
+          930
+        ],
+        "6": [
+          589
+        ],
+        "7": [
+          124
+        ],
+        "8": [
+          837
+        ],
+        "9": [
+          930
+        ],
+        "10": [
+          930
+        ],
+        "11": [
+          1023
+        ],
+        "12": [
+          992
+        ],
+        "13": [
+          1116
+        ],
+        "14": [
+          899
+        ],
+        "17": [
+          837
+        ]
+      },
+      "client_scheduler_states": {
+        "1": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "2": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "3": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "4": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "5": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "6": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "7": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "8": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "9": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "10": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "11": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "12": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "13": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "14": {
+          "total_steps": 31,
+          "last_epoch": 31
+        },
+        "17": {
+          "total_steps": 31,
+          "last_epoch": 31
+        }
+      },
+      "fedbn_latest_reference_checks": {
+        "encoder.gin_agg.nn.1.num_batches_tracked": true,
+        "encoder.gin_agg.nn.1.bias": true,
+        "encoder.gin_agg.nn.1.running_mean": true,
+        "encoder.gin_agg.nn.1.running_var": true,
+        "encoder.gin_agg.nn.1.weight": true
+      },
+      "max_round_peak_cuda_mb": 403.7705078125
+    }
+  },
+  "completed_jobs": 2,
+  "completed_rounds": 62,
+  "target_evaluations": 0,
+  "heldout_test_files_opened": false,
+  "source_validation_recordings": [
+    {
+      "recording": "subject16_ideal.log",
+      "sha256": "832ce94baf02ea1c695fa9353e61b15dfc47334368481bba61be59f5d85592dd",
+      "windows": 1759
+    }
+  ],
+  "source_manifest_sha256": "362773f3d0a0a61a5216a5b46f5c75f8bd42c9d60469d3abe206987343dfc904",
+  "first_aggregation_evidence_retained": true
+}

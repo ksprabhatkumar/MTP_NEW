@@ -7,8 +7,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from .common import ROOT, atomic_json, configure
-from .data import file_sha256
+from .common import ROOT, atomic_json, configure, initial_state, state_digest
+from .data import file_sha256, load_fold
+from .remaining_queue_utils import verify_source_isolation
 from .pilot_checks import verify_first_aggregation
 from .review import source_validation_only, checkpoint_model, infer
 from workstation_experiments import metric_values
@@ -38,24 +39,53 @@ def main(root):
     configure('cuda')
     status = read_json(root / 'status.json')
     manifest = read_json(root / 'source_manifest.json')
+    config = read_json(root / 'config.json')
+    fold_id = int(config.get('fold', manifest.get('fold', -1)))
+    seed = int(config.get('seed', manifest.get('seed', -1)))
+    fold_name = f'fold_{fold_id:02d}'
     errors, methods = [], {}
     if (status.get('state') != 'complete' or status.get('completed_jobs') != 2
-            or status.get('completed_rounds') != 62 or status.get('target_evaluations') != 0):
+            or status.get('completed_rounds') != 62 or status.get('target_evaluations') != 0
+            or int(status.get('fold', fold_id)) != fold_id
+            or int(status.get('seed', seed)) != seed):
         errors.append('pilot status or target boundary failed')
-    if (manifest.get('fold') != 2 or manifest.get('validation_subject') != 3
+    if (manifest.get('fold') != fold_id or manifest.get('seed', seed) != seed
+            or manifest.get('validation_subject') != config.get('validation_subject')
             or len(manifest.get('training_clients', [])) != 15
             or manifest.get('target_evaluations') != 0
             or manifest.get('heldout_test_npz_opened') is not False):
         errors.append('pilot source manifest failed')
+    try:
+        fold_data = load_fold(fold_id)
+        isolation = verify_source_isolation(fold_data, fold_id)
+        if not isolation['passed']:
+            errors.append(f'source isolation failed: {isolation["errors"]}')
+        recorded = {(x['recording'], int(x['subject']), x['scenario'], x['role'],
+                     int(x['windows']), x['sha256'])
+                    for x in manifest['source_recording_window_access']}
+        rebuilt = {(x['recording'], int(x['subject']), x['scenario'], x['role'],
+                    int(x['windows']), x['sha256'])
+                   for x in fold_data['access_log']}
+        if recorded != rebuilt:
+            errors.append('source recording inventory/hash differs from saved manifest')
+        if fold_data['counts'] != manifest['counts']:
+            errors.append('source window counts differ from saved manifest')
+        if (not torch.equal(fold_data['mean'], torch.tensor(manifest['mean']))
+                or not torch.equal(fold_data['std'], torch.tensor(manifest['std']))):
+            errors.append('source normalization differs from saved manifest')
+        if state_digest(initial_state(seed)) != manifest.get('initial_state_sha256'):
+            errors.append('initial state digest differs from manifest')
+    except Exception as exc:
+        errors.append(f'fold/seed source reconstruction failed: {exc!r}')
 
-    validation = source_validation_only(2, dict(
-        test_subject_id_for_fold_definition_only=2,
+    validation = source_validation_only(fold_id, dict(
+        test_subject_id_for_fold_definition_only=fold_id,
         validation_subject=manifest['validation_subject'],
         counts=manifest['counts'], mean=manifest['mean'], std=manifest['std']))
     labels = validation['y'].numpy()
     fold_results = {}
     for method in ('fedavg', 'fedbn'):
-        job = root / 'fold_02' / method
+        job = root / fold_name / method
         required = ('best.pt', 'latest.pt', 'metrics.json', 'communication.json',
                     'rounds.jsonl', 'heartbeat.json', 'round1_aggregation_check.json',
                     'round1_aggregation_evidence.pt', 'predictions/source_validation_ideal.npz')
@@ -68,11 +98,15 @@ def main(root):
         if len(log) != 31 or [row['round'] for row in log] != list(range(1, 32)):
             errors.append(f'{method}: round history does not contain exactly 1..31')
         heartbeat = read_json(job / 'heartbeat.json')
-        if heartbeat.get('round') != 31 or heartbeat.get('method') != method or heartbeat.get('fold') != 2:
+        if (heartbeat.get('round') != 31 or heartbeat.get('method') != method
+                or heartbeat.get('fold') != fold_id):
             errors.append(f'{method}: final heartbeat mismatch')
 
         agg_check = read_json(job / 'round1_aggregation_check.json')
         evidence = torch.load(job / 'round1_aggregation_evidence.pt', map_location='cpu', weights_only=False)
+        expected_initial = initial_state(seed)
+        if state_digest(evidence['incoming_server']) != state_digest(expected_initial):
+            errors.append(f'{method}: initial state digest does not match seed {seed}')
         observed = evidence['observed_training_windows']
         subject_ids = evidence['subject_ids']
         checked = verify_first_aggregation(
@@ -87,6 +121,9 @@ def main(root):
         latest = torch.load(job / 'latest.pt', map_location='cpu', weights_only=False)
         best = torch.load(job / 'best.pt', map_location='cpu', weights_only=False)
         metrics = read_json(job / 'metrics.json')
+        if (latest.get('config', {}).get('seed') != seed
+                or latest.get('config', {}).get('fold') != fold_id):
+            errors.append(f'{method}: checkpoint fold/seed route mismatch')
         if latest.get('round') != 31 or len(latest.get('history', [])) != 31:
             errors.append(f'{method}: latest checkpoint is not round 31')
         for field in ('rng', 'mean', 'std', 'history', 'optimizer_states',
@@ -178,7 +215,8 @@ def main(root):
         }
 
     report = {'passed': not errors and len(fold_results) == 2,
-        'errors': errors, 'fold': 2, 'validation_subject': 3,
+        'errors': errors, 'fold': fold_id, 'seed': seed,
+        'validation_subject': manifest.get('validation_subject'),
         'methods': fold_results, 'completed_jobs': status.get('completed_jobs'),
         'completed_rounds': status.get('completed_rounds'),
         'target_evaluations': 0, 'heldout_test_files_opened': False,
