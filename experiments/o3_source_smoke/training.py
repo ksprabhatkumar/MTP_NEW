@@ -37,18 +37,23 @@ def _record_client_metrics(model, fold, subject, method_dir, device='cuda'):
     return metrics
 
 
-def run_centralized(fold, initial, output, config, device='cuda', heartbeat=None):
+def run_centralized(fold, initial, output, config, device='cuda', heartbeat=None,
+                    round_limit=None, allow_existing_output=False):
     output = Path(output)
-    output.mkdir(parents=True, exist_ok=False)
+    output.mkdir(parents=True, exist_ok=allow_existing_output)
     seed_all(config['seed'])
-    model = make_model(initial, device)
+    representation = config.get('model', {}).get('representation', 'mag_dot')
+    model = make_model(initial, device, representation)
     optimizer = optimizer_for(model)
     scheduler = scheduler_for(optimizer, config['rounds'])
     generator = order_generator(config['seed'])
     best_score, best_round = -1.0, 0
     history = []
     train = _concatenate_training_clients(fold)
-    for round_number in range(1, config['rounds'] + 1):
+    rounds_to_run = int(config['rounds'] if round_limit is None else round_limit)
+    if not 1 <= rounds_to_run <= int(config['rounds']):
+        raise ValueError(f'Invalid round_limit={round_limit}')
+    for round_number in range(1, rounds_to_run + 1):
         if device == 'cuda':
             torch.cuda.reset_peak_memory_stats()
         lr_used = float(optimizer.param_groups[0]['lr'])
@@ -98,6 +103,7 @@ def run_centralized(fold, initial, output, config, device='cuda', heartbeat=None
         'method': 'centralized', 'fold': fold['test_subject'],
         'validation_subject': fold['validation_subject'],
         'client_count': len(fold['client_subjects']), 'rounds': config['rounds'],
+        'rounds_executed': rounds_to_run,
         'best_round': best_round, 'selection_metric': 'source_validation_ideal_macro_f1',
         'source_validation_ideal': source_val, 'known_client_self': known,
         'history': history, 'communication': {'total_bytes': 0,
@@ -121,24 +127,30 @@ def _concatenate_training_clients(fold):
     return output
 
 
-def run_local_only(fold, initial, output, config, device='cuda', heartbeat=None):
+def run_local_only(fold, initial, output, config, device='cuda', heartbeat=None,
+                   round_limit=None, allow_existing_output=False):
     output = Path(output)
-    output.mkdir(parents=True, exist_ok=False)
+    output.mkdir(parents=True, exist_ok=allow_existing_output)
     client_results = {}
+    fixed_final_self = {}
+    representation = config.get('model', {}).get('representation', 'mag_dot')
+    rounds_to_run = int(config['rounds'] if round_limit is None else round_limit)
+    if not 1 <= rounds_to_run <= int(config['rounds']):
+        raise ValueError(f'Invalid round_limit={round_limit}')
     counts = fold['counts']['client_windows']
     all_rounds = {str(r): 0 for r in range(1, config['rounds'] + 1)}
     for subject in fold['client_subjects']:
         client_dir = output / 'clients' / f'{subject:02d}'
         client_dir.mkdir(parents=True, exist_ok=False)
         seed_all(config['seed'] + int(subject) * 1009)
-        model = make_model(initial, device)
+        model = make_model(initial, device, representation)
         optimizer = optimizer_for(model)
         scheduler = scheduler_for(optimizer, config['rounds'])
         generator = order_generator(config['seed'], subject)
         part = fold['clients'][subject]['train']
         known = fold['clients'][subject]['known_self']
         best_score, best_round, history = -1.0, 0, []
-        for round_number in range(1, config['rounds'] + 1):
+        for round_number in range(1, rounds_to_run + 1):
             if device == 'cuda':
                 torch.cuda.reset_peak_memory_stats()
             lr_used = float(optimizer.param_groups[0]['lr'])
@@ -182,13 +194,21 @@ def run_local_only(fold, initial, output, config, device='cuda', heartbeat=None)
         if not (client_dir / 'best.pt').exists():
             # This source client has no valid self recording. It still has a
             # known-client model; retain the fixed final-round checkpoint.
-            best_round = config['rounds']
+            best_round = rounds_to_run
             atomic_torch(client_dir / 'best.pt', {
                 'method': 'local_only', 'client': subject,
                 'model': clone_state(model.state_dict()), 'round': best_round,
                 'selection': 'fixed final round; no valid source-self recording',
                 'config': config, 'mean': fold['mean'], 'std': fold['std'],
             })
+        # Preserve fixed-final-epoch known-client metrics separately from the
+        # selected self-validation checkpoint metrics.
+        if known is not None:
+            final_path = client_dir / 'predictions' / 'fixed_final_known_self.npz'
+            final_path.parent.mkdir(parents=True, exist_ok=True)
+            fixed_final_self[str(subject)], _ = evaluate_part(model, known, device, final_path)
+        else:
+            fixed_final_self[str(subject)] = None
         best = torch.load(client_dir / 'best.pt', map_location='cpu', weights_only=False)
         model.load_state_dict(best['model'])
         known_metrics = _record_client_metrics(model, fold, subject, client_dir, device)
@@ -197,6 +217,8 @@ def run_local_only(fold, initial, output, config, device='cuda', heartbeat=None)
             'best_round': int(best['round']),
             'selection': best.get('selection', 'best source-client self macro-F1'),
             'known_client_self': known_metrics,
+            'known_client_self_selection_set': known_metrics,
+            'known_client_self_fixed_final': fixed_final_self[str(subject)],
             'history': history,
             'checkpoint_dir': f'clients/{subject:02d}',
         }
@@ -207,10 +229,12 @@ def run_local_only(fold, initial, output, config, device='cuda', heartbeat=None)
         'method': 'local_only', 'fold': fold['test_subject'],
         'validation_subject': fold['validation_subject'],
         'client_count': len(fold['client_subjects']), 'rounds': config['rounds'],
+        'rounds_executed': rounds_to_run,
         'source_validation_ideal': None,
         'source_validation_note': 'No local-only checkpoint exists for the never-trained validation subject.',
         'clients': client_results,
-        'samples_per_round_across_clients': all_rounds,
+        'known_client_self_fixed_final': fixed_final_self,
+                'samples_per_round_across_clients': all_rounds,
         'communication': {'total_bytes': 0, 'server_to_client_bytes': 0,
                           'client_to_server_bytes': 0},
         'target_evaluations': 0,
@@ -255,13 +279,14 @@ def _update_l2(before, after, exclude=()):
 
 def run_federated(fold, initial, method, output, config, device='cuda', heartbeat=None,
                   aggregation_observer=None, evaluate_known_self=True,
-                  round_limit=None):
+                  round_limit=None, allow_existing_output=False):
     if method not in ('fedavg', 'fedbn'):
         raise ValueError(method)
     output = Path(output)
-    output.mkdir(parents=True, exist_ok=False)
+    output.mkdir(parents=True, exist_ok=allow_existing_output)
     seed_all(config['seed'])
-    model = make_model(initial, device)
+    representation = config.get('model', {}).get('representation', 'mag_dot')
+    model = make_model(initial, device, representation)
     subjects = list(fold['client_subjects'])
     counts = [int(fold['counts']['client_windows'][str(s)]) for s in subjects]
     local_keys = local_normalization_keys(model) if method == 'fedbn' else frozenset()
@@ -439,6 +464,7 @@ def run_federated(fold, initial, method, output, config, device='cuda', heartbea
         'method': method, 'fold': fold['test_subject'],
         'validation_subject': fold['validation_subject'],
         'client_count': len(subjects), 'rounds': config['rounds'],
+        'rounds_executed': rounds_to_run,
         'client_scheduler_total_steps': {str(s): int(schedulers[s].total_steps)
                                          for s in subjects},
         'best_round': best_round, 'selection_metric': 'source_validation_ideal_macro_f1',

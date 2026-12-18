@@ -116,17 +116,43 @@ def restore_rng(state):
     np.random.set_state(state['numpy'])
 
 
-def make_model(initial_state=None, device='cuda'):
-    model = TemporalFactorial('none_clean', 'ssm')
+def make_model(initial_state=None, device='cuda', representation='mag_dot'):
+    if representation == 'raw':
+        # Reuse T12's audited six-axis SSM input projection while leaving all
+        # shared T10/T11 modules and optimizer groups intact.
+        from experiments.t12_representation.model import TemporalFactorial as RawTemporalFactorial
+        import os
+        previous = os.environ.get('MTP_T12_REPRESENTATION')
+        os.environ['MTP_T12_REPRESENTATION'] = 'raw'
+        try:
+            model = RawTemporalFactorial('none_clean', 'ssm')
+        finally:
+            if previous is None:
+                os.environ.pop('MTP_T12_REPRESENTATION', None)
+            else:
+                os.environ['MTP_T12_REPRESENTATION'] = previous
+    elif representation == 'mag_dot':
+        model = TemporalFactorial('none_clean', 'ssm')
+    else:
+        raise ValueError(f'Unsupported O3 representation: {representation}')
     if initial_state is not None:
         model.load_state_dict(initial_state, strict=True)
     return model.to(device)
 
 
-def initial_state(seed=SEED):
+def initial_state(seed=SEED, representation='mag_dot'):
     seed_all(seed)
-    model = TemporalFactorial('none_clean', 'ssm')
-    return clone_state(model.state_dict())
+    model = make_model(representation=representation, device='cpu')
+    state = clone_state(model.state_dict())
+    if representation == 'raw':
+        # Share every same-shaped weight with the same-seed mag+dot SSM;
+        # only the three six-axis input-projection matrices are representation
+        # specific. Biases and all downstream tensors therefore match.
+        shared = initial_state(seed, 'mag_dot')
+        for name, value in state.items():
+            if name in shared and shared[name].shape == value.shape:
+                state[name] = shared[name].clone()
+    return state
 
 
 def order_generator(seed, client=None):

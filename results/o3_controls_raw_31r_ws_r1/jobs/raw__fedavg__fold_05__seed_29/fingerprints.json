@@ -1,0 +1,69 @@
+{
+  "matrix_sha256": "3cdf5ad47c0bbe2b6cc2638db5d4765f9a8ef9c0b41f6158231e57eb35ea5aa9",
+  "source_sha256": {
+    "experiments/o3_source_smoke/common.py": "9186c5b8a4c5469e7a3919c7f01e961842c5f4c1760caac8c9a6f2e774ea378a",
+    "experiments/o3_source_smoke/data.py": "671bdca7faa315ea4698f0d149d649d5b21f8f31b0aea53035377f2e06cc4673",
+    "experiments/o3_source_smoke/training.py": "cb60fb49b50c2c08dd689a85407aee72eef76371d5b84c47612755322c11d967",
+    "experiments/o3_source_smoke/controls_raw_matrix.py": "ee83eaa15c5cdaf67d0f9b395ee01a02ffbfd720482798cf2366202737fac8c8",
+    "experiments/t10_temporal/model.py": "cc6c3912bdadc080edf3719b88e21183db7ff28580b70c19da03fc034aa2bb7f",
+    "experiments/t12_representation/model.py": "767b18cd2abf4d8f4013bfff9c8ec9b81566906664685838b29f54c477af196a",
+    "summer_o3_federation.py": "b8afa82bd74a139b86d91fc75c82e4b2e2604ab92997fe9e45015f45f5ad887b"
+  },
+  "fold_audit_sha256": "4ca8e35039279d59e6149059ccb6df1465c3bf12e8bf57a96d5ebd28ccf90dfc",
+  "fold_preflight_sha256": "d187dbfdd2cafab6b70ffb8794d41bc129f97dd7cdb4d968019b925ccdad00c9",
+  "runtime": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "gpu": "NVIDIA RTX A2000 12GB",
+    "precision": "fp32"
+  },
+  "job_config": {
+    "experiment": "o3_controls_raw_matrix_r1",
+    "model": {
+      "arm": "none_clean",
+      "temporal": "ssm",
+      "representation": "raw"
+    },
+    "methods": [
+      "fedavg"
+    ],
+    "folds": [
+      5
+    ],
+    "seed": 29,
+    "rounds": 31,
+    "batch_size": 64,
+    "precision": "fp32",
+    "loss": "clean_cross_entropy",
+    "optimizer": "Adam",
+    "optimizer_groups": "experiments.t10_temporal.model.optimizer_groups",
+    "lr": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0005,
+    "clip_norm": 1.0,
+    "scheduler": {
+      "name": "OneCycleLR",
+      "steps_per_round": 1,
+      "rounds": 31,
+      "pct_start": 0.3,
+      "div_factor": 1000.0,
+      "final_div_factor": 100.0
+    },
+    "client_participation": "all 15 source clients, one local pass per round",
+    "checkpoint_selection": {
+      "centralized_fedavg_fedbn": "best source-validation ideal fixed-33 macro-F1; strict improvement; earliest tie",
+      "local_only": "per-client best source-self macro-F1; missing self uses final round; fixed-final self metrics separately recorded"
+    },
+    "heldout_test_data_loaded": false,
+    "target_evaluations": 0,
+    "stage": "full",
+    "fold": 5,
+    "validation_subject": 8
+  }
+}

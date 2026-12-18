@@ -581,3 +581,17 @@ Results and checkpoints are preserved under `results/o3_ssm_source_remaining_31r
 All source-only routing, isolation, exact recovery, and first-aggregation gates passed before launch. Every authorized pair completed sequentially and passed independent selected-checkpoint replay. No settings or hashes were changed. Final FedBN-minus-FedAvg paired means by validation subject (best / final source macro-F1) were: subject 3, -0.000401 / +0.000063 (2 seeds); subject 8, -0.000285 / +0.000114 (3 seeds); subject 16, -0.000755 / -0.001128 (3 seeds). Per-pair results are recorded in `queue_summary.json`.
 
 T08 remains OPEN.
+
+
+## Objective 3 controls/raw matrix - RUNNING - 2026-12-17
+
+Started the detached sequential supervisor (PID 4824) from the workstation project root with ` .\Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.controls_raw_matrix`. The fresh output is `results/o3_controls_raw_31r_ws_r1`; one GPU job at a time. Status, stage gate receipts, job checkpoints/predictions/logs/audits, and supervisor stdout/stderr are retained under that root and in `results/o3_controls_raw_31r_ws_r1.supervisor.log` / `.supervisor.err.log`.
+
+The exact 44-job matrix and 19 compatible completed-job reuse records were checked for unique IDs and disjointness. Target evaluation remains pending; T08 remains OPEN. Stage smoke/recovery/replay gates run before each stage's jobs.
+
+
+## Objective 3 controls/raw matrix - COMPLETE - 2026-12-17
+
+Completed all 44 new 31-round jobs (1,364 job-rounds); all independent audits passed. The 19 designated compatible jobs were reused. Target evaluation remains pending and T08 remains OPEN.
+
+Output root: `results/o3_controls_raw_31r_ws_r1`; full status: `status.json`; summary (if complete): `matrix_summary.json`; diagnostics and receipts are preserved in each stage/job folder. Supervisor PID: 4824; completed jobs: 44/44; completed rounds: 1364/1364. Target evaluations: 0. T08 remains OPEN.

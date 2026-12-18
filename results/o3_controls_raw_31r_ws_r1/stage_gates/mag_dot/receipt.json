@@ -1,0 +1,351 @@
+{
+  "passed": true,
+  "representation": "mag_dot",
+  "methods": [
+    {
+      "method": "centralized",
+      "recovery": {
+        "passed": true,
+        "representation": "mag_dot",
+        "method": "centralized",
+        "rounds_configured": 31,
+        "subjects_checked": 1,
+        "per_client_restore_checked": false,
+        "rows": [
+          {
+            "client": null,
+            "passed": true,
+            "comparisons": {
+              "model": true,
+              "optimizer": true,
+              "scheduler": true,
+              "order": true,
+              "rng": true
+            },
+            "uninterrupted_order_sha256": "1b8a4e1f1fb3d8a6b6b768d2a2303f04c5ffe2f2b75397b010b9b7d6ea81e0a9",
+            "replay_order_sha256": "1b8a4e1f1fb3d8a6b6b768d2a2303f04c5ffe2f2b75397b010b9b7d6ea81e0a9"
+          }
+        ],
+        "target_evaluations": 0
+      },
+      "smoke": {
+        "rounds_executed": 2,
+        "target_evaluations": 0
+      },
+      "replay": {
+        "passed": true,
+        "job_id": "mag_dot__centralized__fold_02__seed_13",
+        "method": "centralized",
+        "representation": "mag_dot",
+        "rows": [
+          {
+            "selected_replay": true,
+            "macro_f1": 0.047823799474470005,
+            "prediction_count": 1607
+          }
+        ],
+        "target_evaluations": 0
+      }
+    },
+    {
+      "method": "local_only",
+      "recovery": {
+        "passed": true,
+        "representation": "mag_dot",
+        "method": "local_only",
+        "rounds_configured": 31,
+        "subjects_checked": 15,
+        "per_client_restore_checked": true,
+        "rows": [
+          {
+            "client": 1,
+            "passed": true,
+            "comparisons": {
+              "model": true,
+              "optimizer": true,
+              "scheduler": true,
+              "order": true,
+              "rng": true
+            },
+            "uninterrupted_order_sha256": "78f52661cfba21e2aa04ffbf916ca5396f3e4b42f3400588abfb66b31d38e43c",
+            "replay_order_sha256": "78f52661cfba21e2aa04ffbf916ca5396f3e4b42f3400588abfb66b31d38e43c"
+          },
+          {
+            "client": 4,
+            "passed": true,
+            "comparisons": {
+              "model": true,
+              "optimizer": true,
+              "scheduler": true,
+              "order": true,
+              "rng": true
+            },
+            "uninterrupted_order_sha256": "27944f303221555203b5b96c12553c948a045e80a8ee7c6ed0bf6fef0eb20b6c",
+            "replay_order_sha256": "27944f303221555203b5b96c12553c948a045e80a8ee7c6ed0bf6fef0eb20b6c"
+          },
+          {
+            "client": 5,
+            "passed": true,
+            "comparisons": {
+              "model": true,
+              "optimizer": true,
+              "scheduler": true,
+              "order": true,
+              "rng": true
+            },
+            "uninterrupted_order_sha256": "18bfef919bfcfc432af71ee94c73a7d2e3b2b357efcaa74735a3c4d44bd00608",
+            "replay_order_sha256": "18bfef919bfcfc432af71ee94c73a7d2e3b2b357efcaa74735a3c4d44bd00608"
+          },
+          {
+            "client": 6,
+            "passed": true,
+            "comparisons": {
+              "model": true,
+              "optimizer": true,
+              "scheduler": true,
+              "order": true,
+              "rng": true
+            },
+            "uninterrupted_order_sha256": "f56b21612d144cd1cbee8819f84e56a700595a5b6d337064e7588d34cc51a72b",
+            "replay_order_sha256": "f56b21612d144cd1cbee8819f84e56a700595a5b6d337064e7588d34cc51a72b"
+          },
+          {
+            "client": 7,
+            "passed": true,
+            "comparisons": {
+              "model": true,
+              "optimizer": true,
+              "scheduler": true,
+              "order": true,
+              "rng": true
+            },
+            "uninterrupted_order_sha256": "3a91839915ca18cb61dd66e8e3ae53d4fd35703b13f979f14eaa8a1f6eb5c303",
+            "replay_order_sha256": "3a91839915ca18cb61dd66e8e3ae53d4fd35703b13f979f14eaa8a1f6eb5c303"
+          },
+          {
+            "client": 8,
+            "passed": true,
+            "comparisons": {
+              "model": true,
+              "optimizer": true,
+              "scheduler": true,
+              "order": true,
+              "rng": true
+            },
+            "uninterrupted_order_sha256": "f2c20a778bcb6175af52b6b6cc93ac4c59cb475034f6d055f650b3f9423ce271",
+            "replay_order_sha256": "f2c20a778bcb6175af52b6b6cc93ac4c59cb475034f6d055f650b3f9423ce271"
+          },
+          {
+            "client": 9,
+            "passed": true,
+            "comparisons": {
+              "model": true,
+              "optimizer": true,
+              "scheduler": true,
+              "order": true,
+              "rng": true
+            },
+            "uninterrupted_order_sha256": "5925fa79c1f806c62004c18652f4955b36167921a7755925a2707383859a49a6",
+            "replay_order_sha256": "5925fa79c1f806c62004c18652f4955b36167921a7755925a2707383859a49a6"
+          },
+          {
+            "client": 10,
+            "passed": true,
+            "comparisons": {
+              "model": true,
+              "optimizer": true,
+              "scheduler": true,
+              "order": true,
+              "rng": true
+            },
+            "uninterrupted_order_sha256": "8b80865e1f2e19daecf58bd47a474032245d33fbb6bbbeae787756a7b669dd1c",
+            "replay_order_sha256": "8b80865e1f2e19daecf58bd47a474032245d33fbb6bbbeae787756a7b669dd1c"
+          },
+          {
+            "client": 11,
+            "passed": true,
+            "comparisons": {
+              "model": true,
+              "optimizer": true,
+              "scheduler": true,
+              "order": true,
+              "rng": true
+            },
+            "uninterrupted_order_sha256": "13f289dcbea49bafc21672e4d75368dec3e19b434adc4aa31a9c098b95e5d249",
+            "replay_order_sha256": "13f289dcbea49bafc21672e4d75368dec3e19b434adc4aa31a9c098b95e5d249"
+          },
+          {
+            "client": 12,
+            "passed": true,
+            "comparisons": {
+              "model": true,
+              "optimizer": true,
+              "scheduler": true,
+              "order": true,
+              "rng": true
+            },
+            "uninterrupted_order_sha256": "cb86fefc9e8693e553a2f2461d7c9784d2b8f5aaf21fa86fd556f5ded72787df",
+            "replay_order_sha256": "cb86fefc9e8693e553a2f2461d7c9784d2b8f5aaf21fa86fd556f5ded72787df"
+          },
+          {
+            "client": 13,
+            "passed": true,
+            "comparisons": {
+              "model": true,
+              "optimizer": true,
+              "scheduler": true,
+              "order": true,
+              "rng": true
+            },
+            "uninterrupted_order_sha256": "c64fc7fb7b303aaac58cebd3f570d7a6069da9accef49bbbc42486c076f164e4",
+            "replay_order_sha256": "c64fc7fb7b303aaac58cebd3f570d7a6069da9accef49bbbc42486c076f164e4"
+          },
+          {
+            "client": 14,
+            "passed": true,
+            "comparisons": {
+              "model": true,
+              "optimizer": true,
+              "scheduler": true,
+              "order": true,
+              "rng": true
+            },
+            "uninterrupted_order_sha256": "4545a5c8f8fcd3ae2daeb21eb39c3bfb9f460bbc8eb5c1ce481a6a1faded2ad2",
+            "replay_order_sha256": "4545a5c8f8fcd3ae2daeb21eb39c3bfb9f460bbc8eb5c1ce481a6a1faded2ad2"
+          },
+          {
+            "client": 15,
+            "passed": true,
+            "comparisons": {
+              "model": true,
+              "optimizer": true,
+              "scheduler": true,
+              "order": true,
+              "rng": true
+            },
+            "uninterrupted_order_sha256": "4fbfc29464c9e58e146d92f517dc07268afe0a3bd584e2820b10619d89cbe666",
+            "replay_order_sha256": "4fbfc29464c9e58e146d92f517dc07268afe0a3bd584e2820b10619d89cbe666"
+          },
+          {
+            "client": 16,
+            "passed": true,
+            "comparisons": {
+              "model": true,
+              "optimizer": true,
+              "scheduler": true,
+              "order": true,
+              "rng": true
+            },
+            "uninterrupted_order_sha256": "258b6ad7a566cf947eb1e506ff56cc3125e64a9ba13560fdcccece344b2c777d",
+            "replay_order_sha256": "258b6ad7a566cf947eb1e506ff56cc3125e64a9ba13560fdcccece344b2c777d"
+          },
+          {
+            "client": 17,
+            "passed": true,
+            "comparisons": {
+              "model": true,
+              "optimizer": true,
+              "scheduler": true,
+              "order": true,
+              "rng": true
+            },
+            "uninterrupted_order_sha256": "ac68a2cf707356a64d8ce2a133b1cc70872240f5b68a821c30e7511aa9fd4100",
+            "replay_order_sha256": "ac68a2cf707356a64d8ce2a133b1cc70872240f5b68a821c30e7511aa9fd4100"
+          }
+        ],
+        "target_evaluations": 0
+      },
+      "smoke": {
+        "rounds_executed": 2,
+        "target_evaluations": 0
+      },
+      "replay": {
+        "passed": true,
+        "job_id": "mag_dot__local_only__fold_02__seed_13",
+        "method": "local_only",
+        "representation": "mag_dot",
+        "rows": [
+          {
+            "client": 1,
+            "selected_replay": true,
+            "selection_set_macro_f1": 0.016519348195900462
+          },
+          {
+            "client": 4,
+            "selected_replay": true,
+            "selection_set_macro_f1": 0.015718299899505
+          },
+          {
+            "client": 5,
+            "selected_replay": true,
+            "selection_set_macro_f1": 0.014948249714048407
+          },
+          {
+            "client": 6,
+            "selected_replay": "fixed-final fallback"
+          },
+          {
+            "client": 7,
+            "selected_replay": true,
+            "selection_set_macro_f1": 0.011236139578385568
+          },
+          {
+            "client": 8,
+            "selected_replay": true,
+            "selection_set_macro_f1": 0.025371583350745516
+          },
+          {
+            "client": 9,
+            "selected_replay": true,
+            "selection_set_macro_f1": 0.022585662732283653
+          },
+          {
+            "client": 10,
+            "selected_replay": true,
+            "selection_set_macro_f1": 0.015266457680250783
+          },
+          {
+            "client": 11,
+            "selected_replay": true,
+            "selection_set_macro_f1": 0.029107498257347975
+          },
+          {
+            "client": 12,
+            "selected_replay": true,
+            "selection_set_macro_f1": 0.025988298630667504
+          },
+          {
+            "client": 13,
+            "selected_replay": "fixed-final fallback"
+          },
+          {
+            "client": 14,
+            "selected_replay": true,
+            "selection_set_macro_f1": 0.005840156615771673
+          },
+          {
+            "client": 15,
+            "selected_replay": true,
+            "selection_set_macro_f1": 0.007908154746601113
+          },
+          {
+            "client": 16,
+            "selected_replay": true,
+            "selection_set_macro_f1": 0.01076449707752192
+          },
+          {
+            "client": 17,
+            "selected_replay": true,
+            "selection_set_macro_f1": 0.0012863118923724982
+          }
+        ],
+        "target_evaluations": 0
+      }
+    }
+  ],
+  "rounds_configured": 31,
+  "smoke_rounds": 2,
+  "source_fold": 2,
+  "target_evaluations": 0,
+  "heldout_test_npz_opened": false
+}

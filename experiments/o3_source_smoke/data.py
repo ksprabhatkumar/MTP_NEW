@@ -25,7 +25,7 @@ def file_sha256(path):
     return digest.hexdigest()
 
 
-def _load_recording(row, role, test_subject, access_log):
+def _load_recording(row, role, test_subject, access_log, representation='mag_dot'):
     source = row['source']
     subject = int(row['subject'])
     scenario = row['scenario']
@@ -53,7 +53,9 @@ def _load_recording(row, role, test_subject, access_log):
     if not availability_np.any(axis=1).all():
         raise ValueError(f'{source}: a source window has no available sensor')
     raw = torch.from_numpy(raw_np)
-    encoded = features(raw, 'mag_dot').contiguous()
+    # ``raw`` is the original six acceleration/gyro axes in source order.
+    # Keep the five-channel T11 mag+dot path byte-for-byte as before.
+    encoded = (raw if representation == 'raw' else features(raw, 'mag_dot')).contiguous()
     part = {
         'x_raw': raw,
         'x_features': encoded,
@@ -93,9 +95,11 @@ def _normalize(part, mean, std):
     return part
 
 
-def load_fold(test_subject):
+def load_fold(test_subject, representation='mag_dot'):
     """Build one strictly source-only fold; never opens held-out test NPZs."""
     test_subject = int(test_subject)
+    if representation not in ('raw', 'mag_dot'):
+        raise ValueError(f'Unsupported O3 representation: {representation}')
     if test_subject not in TEST_SUBJECTS:
         raise ValueError(test_subject)
     frozen = json.loads(FOLD_PATH.read_text(encoding='utf-8'))[str(test_subject)]
@@ -122,13 +126,13 @@ def load_fold(test_subject):
             continue
         if subject in clients and scenario == 'ideal':
             clients[subject]['train_parts'].append(
-                _load_recording(row, 'source_ideal_train', test_subject, access_log))
+                _load_recording(row, 'source_ideal_train', test_subject, access_log, representation))
         elif subject in clients and scenario == 'self':
             clients[subject]['self_parts'].append(
-                _load_recording(row, 'source_client_self', test_subject, access_log))
+                _load_recording(row, 'source_client_self', test_subject, access_log, representation))
         elif subject == validation_subject and scenario == 'ideal':
             validation_parts.append(
-                _load_recording(row, 'source_validation_ideal', test_subject, access_log))
+                _load_recording(row, 'source_validation_ideal', test_subject, access_log, representation))
 
     for subject, entry in clients.items():
         entry['train'] = _concat(entry.pop('train_parts'))
@@ -170,7 +174,7 @@ def load_fold(test_subject):
         'std': std,
         'normalization': {
             'source': 'all source ideal training clients only',
-            'feature_mode': 'mag_dot', 'shape': list(mean.shape),
+            'feature_mode': representation, 'shape': list(mean.shape),
             'correction': 1, 'windows': total_train_windows,
             'time_steps_per_window': 50,
             'observations_per_sensor_feature': total_train_windows * 50,

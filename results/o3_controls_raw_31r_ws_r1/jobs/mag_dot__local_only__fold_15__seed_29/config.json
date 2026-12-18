@@ -1,0 +1,47 @@
+{
+  "experiment": "o3_controls_raw_matrix_r1",
+  "model": {
+    "arm": "none_clean",
+    "temporal": "ssm",
+    "representation": "mag_dot"
+  },
+  "methods": [
+    "local_only"
+  ],
+  "folds": [
+    15
+  ],
+  "seed": 29,
+  "rounds": 31,
+  "batch_size": 64,
+  "precision": "fp32",
+  "loss": "clean_cross_entropy",
+  "optimizer": "Adam",
+  "optimizer_groups": "experiments.t10_temporal.model.optimizer_groups",
+  "lr": 0.0001,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "eps": 1e-08,
+  "weight_decay": 0.0005,
+  "clip_norm": 1.0,
+  "scheduler": {
+    "name": "OneCycleLR",
+    "steps_per_round": 1,
+    "rounds": 31,
+    "pct_start": 0.3,
+    "div_factor": 1000.0,
+    "final_div_factor": 100.0
+  },
+  "client_participation": "all 15 source clients, one local pass per round",
+  "checkpoint_selection": {
+    "centralized_fedavg_fedbn": "best source-validation ideal fixed-33 macro-F1; strict improvement; earliest tie",
+    "local_only": "per-client best source-self macro-F1; missing self uses final round; fixed-final self metrics separately recorded"
+  },
+  "heldout_test_data_loaded": false,
+  "target_evaluations": 0,
+  "stage": "full",
+  "fold": 15,
+  "validation_subject": 16
+}

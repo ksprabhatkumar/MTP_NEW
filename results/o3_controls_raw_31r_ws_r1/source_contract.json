@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "folds": [
+    {
+      "fold": 2,
+      "validation_subject": 3,
+      "recording_identity_count": 29,
+      "source_training_windows": 25038,
+      "validation_windows": 1607,
+      "raw_moments_training_clients_only": true,
+      "raw_tensor_equal_to_npz_source": true,
+      "heldout_test_npz_opened": false,
+      "target_evaluations": 0
+    },
+    {
+      "fold": 5,
+      "validation_subject": 8,
+      "recording_identity_count": 29,
+      "source_training_windows": 24932,
+      "validation_windows": 1674,
+      "raw_moments_training_clients_only": true,
+      "raw_tensor_equal_to_npz_source": true,
+      "heldout_test_npz_opened": false,
+      "target_evaluations": 0
+    },
+    {
+      "fold": 15,
+      "validation_subject": 16,
+      "recording_identity_count": 29,
+      "source_training_windows": 25221,
+      "validation_windows": 1759,
+      "raw_moments_training_clients_only": true,
+      "raw_tensor_equal_to_npz_source": true,
+      "heldout_test_npz_opened": false,
+      "target_evaluations": 0
+    }
+  ],
+  "raw_initialization": [
+    {
+      "passed": true,
+      "seed": 13,
+      "mag_dot_initial_sha256": "936d54970f48b5a28204bdd878d50432e5f462d439e7d839231e0880c5f0aa85",
+      "raw_initial_sha256": "c920648f8fb0d522322b2184dfe98ba6a05ac9c462e4eb4189bb1ead47df6bbb",
+      "same_shaped_shared_tensors_equal": true,
+      "input_widths": {
+        "encoder.gin_agg.nn.0": 6,
+        "encoder.gin_att.nn.0": 6,
+        "sender_encoder.0": 6
+      },
+      "raw_channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ]
+    },
+    {
+      "passed": true,
+      "seed": 29,
+      "mag_dot_initial_sha256": "f8243c82b9cbba9ad848520753fa740bf6aa21470163602f27504e6d8335e4ce",
+      "raw_initial_sha256": "8f054c23ef51285bdb57a8a047e5dd1e75f6166a98ccbf859179bf53d3b092d6",
+      "same_shaped_shared_tensors_equal": true,
+      "input_widths": {
+        "encoder.gin_agg.nn.0": 6,
+        "encoder.gin_att.nn.0": 6,
+        "sender_encoder.0": 6
+      },
+      "raw_channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ]
+    },
+    {
+      "passed": true,
+      "seed": 47,
+      "mag_dot_initial_sha256": "9a7dbdc3e535e059a17db84affb0bc029e9cd1b4305a3187a0c5f3a79117889e",
+      "raw_initial_sha256": "b79d7ed983c2b22f55ec519cfb73355c80af5c36ad359fa243cedcbfe724f5de",
+      "same_shaped_shared_tensors_equal": true,
+      "input_widths": {
+        "encoder.gin_agg.nn.0": 6,
+        "encoder.gin_att.nn.0": 6,
+        "sender_encoder.0": 6
+      },
+      "raw_channels": [
+        "ax",
+        "ay",
+        "az",
+        "gx",
+        "gy",
+        "gz"
+      ]
+    }
+  ],
+  "access_scope": "source ideal train, source self clients, source ideal validation only"
+}
