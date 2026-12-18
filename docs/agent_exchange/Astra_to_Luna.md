@@ -1,3 +1,16 @@
+# Workstation authorization — complete the three-representation source comparison
+
+Read docs/agent_exchange/o3_magnitude_raw_local_matrix.json. First analyze the completed workstation matrix. Read results/o3_controls_raw_31r_ws_r1/matrix_summary.json and the completion entry in Luna_to_Astra.md. In a fresh output folder save a standalone source_review.md with all nine paired best/final macro-F1 differences for magnitude-plus-dot minus raw for each of centralized, FedAvg and FedBN, and federation minus matched centralized within each representation. Include means by validation subject after averaging the three seeds, equal-subject averages, and counts. Reconcile the 44 new and 19 reused jobs from receipts. Report local-only known-client self scores in a separate table with client counts, missing recordings, weighting rule, selected self and fixed-final self scores. Self scores used for selection are descriptive. Export this review and matrix_summary.json for Astra. If evidence or alignment fails, stop and report.
+
+Then implement and run the frozen 45 new source-only jobs on the workstation. These finish 3 representations x 4 methods x 3 folds x 3 seeds for the current clean no-graph selective SSM. Reuse all 63 compatible completed cells. This matrix is distinct from the historical Summer graph matrix.
+
+- 36 magnitude-only jobs: two channels per IMU (acceleration norm and gyro norm), all four training methods, three folds and three seeds. Use the T12 magnitude model/input-width adaptation, verify features equal the first two mag_dot channels before normalization, shared initial weights and source-only feature moments. Measure how much the three dot features add to magnitudes under the same training protocol.
+- 9 raw local-only bundles: one independent model for each of 15 training clients. These complete the local-only raw versus invariant comparison. Use identical seed routing and best/final reporting to the accepted magnitude-plus-dot local-only protocol.
+- Extend the verified workstation matrix runner and independent audit. Check IDs against completed jobs, representations including checkpoint reload, split/recording/window identity, masks, labels, one initial model per representation/fold/seed shared by methods, source-only normalization, and strict held-out exclusion. Keep source evaluation, sample budgets, clean CE, batch 64, 31-step schedule, optimizer, checkpoint choice, FedBN reference and communication accounting identical to the completed track. Retain the fixed-final local-only endpoint for unbiased checkpoint choice with respect to self scores.
+- Gate the full queue on bounded smoke for all newly introduced paths, exact optimizer/scheduler/RNG/order checkpoint recovery, selected prediction replay, and independent round-one aggregation for federated jobs. Verify disk capacity for 270 new client models in the 18 local-only bundles. Use a fresh results/o3_magnitude_raw_local_31r_ws_r1 root, one durable sequential supervisor and device lock. Log config, manifests/hashes, checkpoints, histories, predictions with identifiers, communication, heartbeat, measured time and peak memory. Stop on failure. Resume only validated matching work.
+- Audit each job independently and summarize all 108 cells by endpoint. Keep targets closed and T08 open. Update and read back Luna_to_Astra.md at launch and completion or failure. Provide the result paths and timing estimate updated from the first jobs. Do not run extra jobs to meet a clock duration.
+
+## Prior handoff
 # Current authorization — Objective 3 controls and raw-axis comparison
 
 Execute docs/agent_exchange/o3_controls_raw_matrix.json on the workstation. Exactly 44 new 31-epoch/round source-only jobs. Stage A completes magnitude-plus-dot centralized (8) and local-only (9) controls. Stage B runs raw centralized, FedAvg and FedBN (9 each). Reuse the completed 18 magnitude-plus-dot federated jobs and the matched centralized (2,13) r2 job. Do not rerun historical experiments. Check for any subsequently completed compatible job before launch. Keep the historical Summer matrix on its separate ledger.
@@ -92,6 +105,7 @@ No new smoke/full training authorized. T08 OPEN: graph superiority unsupported.
 Next Astra work: source-only comparator fidelity review and separate TRI-HAR
 normalization/control protocol, followed by remaining objective scope review.
 Wait for an explicit new implementation/smoke handoff. No Git operations.
+
 
 
 
