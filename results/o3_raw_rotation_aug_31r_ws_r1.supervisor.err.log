@@ -1,0 +1,24 @@
+test_checkpoint_resume_replays_rotation_rng_optimizer_scheduler_and_order_exactly (tests.test_o3_raw_rotation_augmentation.RawRotationAugmentationTests.test_checkpoint_resume_replays_rotation_rng_optimizer_scheduler_and_order_exactly) ... ok
+test_random_rotation_has_proper_so3_matrices_and_respects_unavailable_masks (tests.test_o3_raw_rotation_augmentation.RawRotationAugmentationTests.test_random_rotation_has_proper_so3_matrices_and_respects_unavailable_masks) ... ok
+test_readiness_matrix_is_27_raw_jobs_with_training_pending (tests.test_o3_raw_rotation_augmentation.RawRotationAugmentationTests.test_readiness_matrix_is_27_raw_jobs_with_training_pending) ... ok
+test_rotation_transforms_both_raw_triples_and_preserves_vector_norms (tests.test_o3_raw_rotation_augmentation.RawRotationAugmentationTests.test_rotation_transforms_both_raw_triples_and_preserves_vector_norms) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.717s
+
+OK
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\o3_source_smoke\raw_rotation_matrix.py", line 395, in <module>
+    main()
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\o3_source_smoke\raw_rotation_matrix.py", line 389, in main
+    run_matrix()
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\o3_source_smoke\raw_rotation_matrix.py", line 340, in run_matrix
+    stage = _run_source_gates(OUTPUT)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\o3_source_smoke\raw_rotation_matrix.py", line 138, in _run_source_gates
+    stage_root.mkdir(parents=True, exist_ok=False)
+  File "C:\Users\Test\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1116, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\o3_raw_rotation_aug_31r_ws_r1\\stage_gate'

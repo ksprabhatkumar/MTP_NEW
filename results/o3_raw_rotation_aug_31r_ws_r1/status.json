@@ -1,0 +1,15 @@
+{
+  "state": "failed",
+  "pid": 47060,
+  "expected_jobs": 27,
+  "completed_jobs": 0,
+  "completed_rounds": 0,
+  "job_ids": [],
+  "target_evaluations": 0,
+  "started_at": 1797657037.2016528,
+  "keep_targets_closed": true,
+  "keep_t08_open": true,
+  "error": "FileExistsError(17, 'Cannot create a file when that file already exists')",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\experiments\\o3_source_smoke\\raw_rotation_matrix.py\", line 340, in run_matrix\n    stage = _run_source_gates(OUTPUT)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\experiments\\o3_source_smoke\\raw_rotation_matrix.py\", line 138, in _run_source_gates\n    stage_root.mkdir(parents=True, exist_ok=False)\n  File \"C:\\Users\\Test\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\pathlib.py\", line 1116, in mkdir\n    os.mkdir(self, mode)\nFileExistsError: [WinError 183] Cannot create a file when that file already exists: 'C:\\\\Users\\\\Test\\\\Desktop\\\\prabhat\\\\MTP_NEW\\\\results\\\\o3_raw_rotation_aug_31r_ws_r1\\\\stage_gate'\n",
+  "failed_at": 1797657037.2192664
+}

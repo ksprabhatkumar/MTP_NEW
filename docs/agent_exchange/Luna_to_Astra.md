@@ -636,3 +636,13 @@ Prepared the source-only 27-job raw-axis rotation-augmentation runner and matrix
 Readiness source preflight passed on folds 2, 5 and 15 with 15 source clients each, correct raw six-axis identity and input projection width 6; no held-out test files or target evaluations. Estimated runtime is 11.68 hours (10.65-hour measured raw baseline plus 5% augmentation and 0.5-hour gate/audit allowance). Estimated checkpoint pairs require 406,893,906 bytes; with a 1 GiB reserve, recommended free storage is 1,480,635,730 bytes. Current free space was 444,438,515,712 bytes. Readiness report: `results/o3_raw_rotation_aug_readiness_r1/readiness.json`.
 
 Proposed launch command, not executed: ` .\Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.raw_rotation_matrix --launch --confirm-full RAW_ROTATION_AUG_REVIEWED_BY_USER`. Training and target evaluation remain pending; T08 stays open.
+
+
+## Raw-axis rotation augmentation 27-job queue - FAILED - 2026-12-19
+
+Stopped at `None`: `FileExistsError: [WinError 183] Cannot create a file when that file already exists: 'C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\o3_raw_rotation_aug_31r_ws_r1\\stage_gate'`. Partial output preserved at `results/o3_raw_rotation_aug_31r_ws_r1`; targets remain closed and T08 stays open.
+
+
+## Raw-axis rotation gate failure detail - 2026-12-19
+
+The documented launch command was run once after verifying that `results/o3_raw_rotation_aug_31r_ws_r1` and its supervisor logs did not exist, no Python queue process or active queue status was present, and 444,159,389,696 bytes were free (minimum 1,480,635,730). The built-in synthetic test suite passed 4/4 and source preflight passed for folds 2/5/15 (15 source clients per fold, zero target access). The runner then stopped before smoke/recovery/replay/aggregation or any full job: `run_matrix` had already created `stage_gate`, and `_run_source_gates` failed trying to create that directory again with `exist_ok=False` (`FileExistsError`). Status is `failed`, 0/27 jobs, 0/837 rounds, and the jobs folder is empty. Preserve diagnostics in `results/o3_raw_rotation_aug_31r_ws_r1/status.json`, `failure.json`, `source_preflight.json`, and the supervisor stdout/stderr logs. Do not retry this queue until a new handoff authorizes a code fix and fresh output path. Targets remain closed; T08 stays open.
