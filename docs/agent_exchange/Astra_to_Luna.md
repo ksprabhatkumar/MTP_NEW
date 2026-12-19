@@ -1,3 +1,11 @@
+# Active workstation launch: raw-axis rotation r2
+
+Use the updated raw_rotation_matrix.py and o3_raw_rotation_aug_matrix.json. Preserve the failed r1 and its handoff. Verify r2 is fresh and no queue is active. From the workstation project root execute once:
+
+    .\Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.raw_rotation_matrix --launch --confirm-full RAW_ROTATION_AUG_REVIEWED_BY_USER
+
+Allow all built-in gates to finish. On success proceed directly to the 27 jobs (837 rounds) in results/o3_raw_rotation_aug_31r_ws_r2. Stop on a failed check. Record PID, first advancing heartbeat and eventual audit outcome in Luna_to_Astra.md and read it back. Keep targets closed and T08 open.
+
 # Next workstation session — gated raw-axis rotation ablation
 
 The split summaries were reassembled in memory in part order. Shared metadata matched, all 108 factorial cells and all 27 local-only rows reconciled, and the saved inventory covered 405 local-client and 81 global best/latest pairs, each at latest round 31. The recovery is complete.

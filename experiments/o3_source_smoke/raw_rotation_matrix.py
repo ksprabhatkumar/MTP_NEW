@@ -31,7 +31,7 @@ from .raw_rotation_augmentation import AUGMENTATION_SPEC, augmented_train_pass
 
 
 MATRIX_PATH = ROOT / 'docs/agent_exchange/o3_raw_rotation_aug_matrix.json'
-OUTPUT = ROOT / 'results/o3_raw_rotation_aug_31r_ws_r1'
+OUTPUT = ROOT / 'results/o3_raw_rotation_aug_31r_ws_r2'
 READINESS = ROOT / 'results/o3_raw_rotation_aug_readiness_r1'
 LUNA = ROOT / 'docs/agent_exchange/Luna_to_Astra.md'
 FOLDS = (2, 5, 15)
@@ -218,12 +218,12 @@ def _train_job(job, out):
     with common.queue_lock(ROOT / 'results/.t11_device.lock'):
         with _rotation_context(fold):
             if job['method'] == 'centralized':
-                metrics = training.run_centralized(fold, init, out, cfg, heartbeat=heartbeat)
+                metrics = training.run_centralized(fold, init, out, cfg, heartbeat=heartbeat, allow_existing_output=True)
             else:
                 metrics = training.run_federated(fold, init, job['method'], out, cfg,
                     heartbeat=heartbeat,
                     aggregation_observer=_aggregation_observer(out, fold, job['method']),
-                    evaluate_known_self=False)
+                    evaluate_known_self=False, allow_existing_output=True)
     if metrics.get('target_evaluations') != 0:
         raise RuntimeError(f'Target evaluation detected: {job_id(job)}')
     audit = _final_audit(job, out, fold=fold)
@@ -317,8 +317,7 @@ def run_matrix():
     if shutil.disk_usage(ROOT).free < required_space:
         raise RuntimeError(f'Insufficient storage: need {required_space} bytes free')
     OUTPUT.mkdir(parents=True, exist_ok=False)
-    for name in ('jobs', 'stage_gate'):
-        (OUTPUT / name).mkdir()
+    (OUTPUT / 'jobs').mkdir()
     atomic_json(OUTPUT / 'matrix.json', matrix)
     atomic_json(OUTPUT / 'source_preflight.json', source_gate)
     status = {'state': 'stage_gate', 'pid': os.getpid(), 'expected_jobs': 27,
@@ -341,8 +340,8 @@ def run_matrix():
         status.update({'state': 'running', 'stage_gate_passed': True})
         atomic_json(OUTPUT / 'stage_gate_receipt.json', stage)
         atomic_json(OUTPUT / 'status.json', status)
-        _append_luna('Raw-axis rotation augmentation 27-job queue - RUNNING - 2026-12-19',
-            f"Supervisor PID {os.getpid()} passed synthetic exact-recovery, source, smoke, replay and aggregation gates. Training output: `results/o3_raw_rotation_aug_31r_ws_r1`; 27 jobs will run sequentially. Targets remain closed; T08 stays open.")
+        _append_luna('Raw-axis rotation augmentation 27-job queue r2 - RUNNING - 2026-12-19',
+            f"Supervisor PID {os.getpid()} passed synthetic exact-recovery, source, smoke, replay and aggregation gates. Training output: `results/o3_raw_rotation_aug_31r_ws_r2`; 27 jobs will run sequentially. Targets remain closed; T08 stays open.")
         rows = []
         for job in jobs:
             status.update({'current_job': job_id(job), 'current_stage': job['method']})
@@ -363,15 +362,15 @@ def run_matrix():
                        'current_job': None, 'completed_jobs': 27,
                        'completed_rounds': 27 * ROUNDS})
         atomic_json(OUTPUT / 'status.json', status)
-        _append_luna('Raw-axis rotation augmentation 27-job queue - COMPLETE - 2026-12-19',
-            f"Completed 27/27 jobs (837 rounds); all independent audits passed. Results: `results/o3_raw_rotation_aug_31r_ws_r1`; targets remain closed and T08 stays open.")
+        _append_luna('Raw-axis rotation augmentation 27-job queue r2 - COMPLETE - 2026-12-19',
+            f"Completed 27/27 jobs (837 rounds); all independent audits passed. Results: `results/o3_raw_rotation_aug_31r_ws_r2`; targets remain closed and T08 stays open.")
     except BaseException as exc:
         status.update({'state': 'failed', 'error': repr(exc),
                        'traceback': traceback.format_exc(), 'failed_at': time.time()})
         atomic_json(OUTPUT / 'failure.json', status)
         atomic_json(OUTPUT / 'status.json', status)
-        _append_luna('Raw-axis rotation augmentation 27-job queue - FAILED - 2026-12-19',
-            f"Stopped at `{status.get('current_job') or status.get('current_stage')}`: `{type(exc).__name__}: {exc}`. Partial output preserved at `results/o3_raw_rotation_aug_31r_ws_r1`; targets remain closed and T08 stays open.")
+        _append_luna('Raw-axis rotation augmentation 27-job queue r2 - FAILED - 2026-12-19',
+            f"Stopped at `{status.get('current_job') or status.get('current_stage')}`: `{type(exc).__name__}: {exc}`. Partial output preserved at `results/o3_raw_rotation_aug_31r_ws_r2`; targets remain closed and T08 stays open.")
         raise
     finally:
         stop.set()
