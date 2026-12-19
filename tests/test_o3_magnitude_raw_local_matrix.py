@@ -4,7 +4,9 @@ import torch
 
 from o2_features import features
 from experiments.o3_source_smoke.common import initial_state, make_model, state_digest
-from experiments.o3_source_smoke.magnitude_raw_local_matrix import _matrix_jobs, _reuse_inventory
+from experiments.o3_source_smoke.magnitude_raw_local_matrix import (
+    _matrix_jobs, _reuse_inventory, _reuse_as_cells,
+)
 
 
 class MagnitudeRawLocalMatrixTests(unittest.TestCase):
@@ -19,6 +21,15 @@ class MagnitudeRawLocalMatrixTests(unittest.TestCase):
     def test_magnitude_features_are_exactly_first_two_magdot_channels(self):
         raw=torch.randn(4,50,9,6)
         self.assertTrue(torch.equal(features(raw,'magnitude'),features(raw,'mag_dot')[...,:2]))
+
+    def test_reused_cell_tuple_order_keeps_fold_and_seed_routing(self):
+        rows=[{'job_id':'raw__local_only__fold_02__seed_13','representation':'raw',
+            'fold':2,'seed':13,'method':'local_only','source_path':'x',
+            'audit_path':'x/audit.json','selection_set_scores':{},'fixed_final_scores':{}}]
+        cell=_reuse_as_cells(rows)[0]
+        self.assertEqual((cell['representation'],cell['fold'],cell['seed'],cell['method']),
+                         ('raw',2,13,'local_only'))
+        self.assertEqual(cell['validation_subject'],3)
 
     def test_representation_input_widths_and_shared_initial_weights(self):
         for seed in (13,29,47):

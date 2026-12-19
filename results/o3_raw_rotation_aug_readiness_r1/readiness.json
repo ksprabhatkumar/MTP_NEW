@@ -1,0 +1,92 @@
+{
+  "ready": true,
+  "training_launched": false,
+  "target_evaluation_launched": false,
+  "job_count": 27,
+  "methods": [
+    "centralized",
+    "fedavg",
+    "fedbn"
+  ],
+  "folds": [
+    2,
+    5,
+    15
+  ],
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "rounds": 31,
+  "source_preflight": {
+    "passed": true,
+    "folds": [
+      {
+        "fold": 2,
+        "validation_subject": 3,
+        "source_clients": 15,
+        "source_train_windows": 25038,
+        "source_validation_windows": 1607,
+        "raw_six_axis_identity": true,
+        "projection_widths": [
+          6,
+          6,
+          6
+        ],
+        "target_evaluations": 0,
+        "heldout_test_npz_opened": false
+      },
+      {
+        "fold": 5,
+        "validation_subject": 8,
+        "source_clients": 15,
+        "source_train_windows": 24932,
+        "source_validation_windows": 1674,
+        "raw_six_axis_identity": true,
+        "projection_widths": [
+          6,
+          6,
+          6
+        ],
+        "target_evaluations": 0,
+        "heldout_test_npz_opened": false
+      },
+      {
+        "fold": 15,
+        "validation_subject": 16,
+        "source_clients": 15,
+        "source_train_windows": 25221,
+        "source_validation_windows": 1759,
+        "raw_six_axis_identity": true,
+        "projection_widths": [
+          6,
+          6,
+          6
+        ],
+        "target_evaluations": 0,
+        "heldout_test_npz_opened": false
+      }
+    ],
+    "target_evaluations": 0,
+    "heldout_test_npz_opened": false
+  },
+  "synthetic_test_command": ".\\Prabhat\\Scripts\\python.exe -m unittest tests.test_o3_raw_rotation_augmentation -v",
+  "measured_baseline_raw_training_hours_27_jobs": 10.65,
+  "estimated_rotation_augmented_runtime_hours": 11.68,
+  "timing_basis": "27 completed non-augmented raw central/FedAvg/FedBN jobs from controls/raw matrix; plus 5% augmentation allowance and 0.5h sequential gate/audit allowance",
+  "measured_checkpoint_pair_median_bytes_by_method": {
+    "centralized": 2605901,
+    "fedavg": 21272096,
+    "fedbn": 21332437
+  },
+  "estimated_best_latest_checkpoint_bytes": 406893906,
+  "storage_reserve_bytes": 1073741824,
+  "recommended_free_storage_bytes": 1480635730,
+  "currently_free_storage_bytes": 444438515712,
+  "output_root": "results\\o3_raw_rotation_aug_31r_ws_r1",
+  "launch_command": ".\\Prabhat\\Scripts\\python.exe -m experiments.o3_source_smoke.raw_rotation_matrix --launch --confirm-full RAW_ROTATION_AUG_REVIEWED_BY_USER",
+  "matrix_path": "docs\\agent_exchange\\o3_raw_rotation_aug_matrix.json",
+  "target_evaluations": 0,
+  "t08_open": true
+}

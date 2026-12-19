@@ -304,7 +304,10 @@ def _independent_summary(job,out,audit,wall_seconds):
             'selected_self_window_weighted_macro_f1':mean_score('selected',True),
             'fixed_final_self_equal_client_macro_f1':mean_score('fixed'),
             'fixed_final_self_window_weighted_macro_f1':mean_score('fixed',True),
-            'client_metrics':m['clients'],'wall_seconds':wall_seconds,'peak_cuda_allocated_mb':peak,
+            'client_metrics':{'selection_set_scores':{
+                s:v.get('known_client_self_selection_set') for s,v in m['clients'].items()},
+                'fixed_final_scores':m['known_client_self_fixed_final']},
+            'wall_seconds':wall_seconds,'peak_cuda_allocated_mb':peak,
             'audit':audit,'reused':False}
     scores=[float(x['source_validation_ideal']['macro_f1']) for x in m['history']]
     peak=max((float(x.get('peak_cuda_allocated_mb',0)) for x in m['history']),default=0)
