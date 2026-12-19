@@ -1,4 +1,14 @@
-# Workstation handoff — summary-only recovery, then prepare the rotation ablation
+# Next workstation session — gated raw-axis rotation ablation
+
+The split summaries were reassembled in memory in part order. Shared metadata matched, all 108 factorial cells and all 27 local-only rows reconciled, and the saved inventory covered 405 local-client and 81 global best/latest pairs, each at latest round 31. The recovery is complete.
+
+When the user sends the launch prompt, use the prepared runner and the frozen o3_raw_rotation_aug_matrix.json. Check available space against the readiness report, the fresh output directory and absence of another active queue. From the workstation project root run once:
+
+    .\Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.raw_rotation_matrix --launch --confirm-full RAW_ROTATION_AUG_REVIEWED_BY_USER
+
+Preserve the built-in tests, source preflight, smoke, exact recovery, replay and aggregation gates. Stop on failure. After they pass, run the 27 new augmented jobs only, preserving all 108 baseline cells. Verify the final 27 audits, 837 rounds, checkpoint pairs and zero target evaluations. Record status, timing and output paths in Luna_to_Astra.md and read back the entry. Keep T08 open.
+
+## Previous preparation handoff
 
 1. From the workstation project root verify the repaired tuple unpacking and run the new summary-only command below. If the r2 summary has already been transferred, verify it against the workstation receipts instead of overwriting it. Never run the 45-job supervisor or its resume option. Preserve the failed r1 status and all original jobs.
    
