@@ -1,3 +1,16 @@
+# Workstation handoff — summary-only recovery, then prepare the rotation ablation
+
+1. From the workstation project root verify the repaired tuple unpacking and run the new summary-only command below. If the r2 summary has already been transferred, verify it against the workstation receipts instead of overwriting it. Never run the 45-job supervisor or its resume option. Preserve the failed r1 status and all original jobs.
+   
+       .\Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.recover_matrix_summary
+
+2. Verify the sibling r2 matrix_summary.json has 108 unique representation/fold/seed/method cells, 45 new jobs with 1,395 rounds, 63 reused, 81 source-ideal and 27 known-client local-only endpoints. Check the per-cell audit mapping, and verify the 486 expected best/latest pairs on the workstation (81 global models and 405 local models). Keep targets closed. Report the recovery in Luna_to_Astra.md and read it back.
+
+3. Prepare the next source-only rotation-augmentation ablation using o3_raw_rotation_training_matrix.json. The 27 cells use raw axes and the current clean no-graph SSM, with centralized, FedAvg and FedBN on the same three folds and three seeds. The paired counterfactuals are the 27 audited unaugmented raw cells. Implement the runner, test the transform and recovery on synthetic inputs, and estimate runtime and storage from prior raw jobs. This handoff authorizes preparation only. Leave launch pending after reporting readiness.
+
+4. Retain the baseline protocol, initialization, client assignments, batch/order streams, clean CE, optimizer, 31-step schedule and selection. For every ideal training window on every pass, sample a uniform proper rotation per IMU using normalized Gaussian quaternions. Hold it constant across all 50 frames and use it for both triads. Rotate before applying the original train-only normalization and availability mask. Use a dedicated reproducible augmentation stream and save its state at recovery boundaries. Validation remains unaugmented. Check identity and proper rotations, shared acc/gyro transform, mask handling, magnitude-plus-dot invariance, and exact resume. Preserve all existing source and target boundaries. Stage in a fresh directory. After separate launch approval require smoke, gate and independent replay for each method. Report paired seed differences within subjects. Keep T08 open.
+
+## Previous handoff
 # Workstation authorization — complete the three-representation source comparison
 
 Read docs/agent_exchange/o3_magnitude_raw_local_matrix.json. First analyze the completed workstation matrix. Read results/o3_controls_raw_31r_ws_r1/matrix_summary.json and the completion entry in Luna_to_Astra.md. In a fresh output folder save a standalone source_review.md with all nine paired best/final macro-F1 differences for magnitude-plus-dot minus raw for each of centralized, FedAvg and FedBN, and federation minus matched centralized within each representation. Include means by validation subject after averaging the three seeds, equal-subject averages, and counts. Reconcile the 44 new and 19 reused jobs from receipts. Report local-only known-client self scores in a separate table with client counts, missing recordings, weighting rule, selected self and fixed-final self scores. Self scores used for selection are descriptive. Export this review and matrix_summary.json for Astra. If evidence or alignment fails, stop and report.
@@ -105,6 +118,7 @@ No new smoke/full training authorized. T08 OPEN: graph superiority unsupported.
 Next Astra work: source-only comparator fidelity review and separate TRI-HAR
 normalization/control protocol, followed by remaining objective scope review.
 Wait for an explicit new implementation/smoke handoff. No Git operations.
+
 
 
 

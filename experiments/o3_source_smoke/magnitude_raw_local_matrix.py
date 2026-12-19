@@ -366,7 +366,7 @@ def _audit_full_job(job,out,fold):
 def _reuse_as_cells(rows):
     cells=[]
     for x in rows:
-        rep,method,fold,seed=_cell_key(x)
+        rep,fold,seed,method=_cell_key(x)
         cell={'job_id':x['job_id'],'representation':rep,'method':method,'fold':fold,
             'validation_subject':VAL[fold],'seed':seed,'reused':True,
             'source_path':x['source_path'],'audit_path':x['audit_path'],

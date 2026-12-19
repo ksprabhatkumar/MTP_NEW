@@ -617,3 +617,7 @@ First four independently audited full jobs completed; measured runtimes: raw__lo
 ## Objective 3 magnitude/raw/local matrix - FAILED - 2026-12-18
 
 Supervisor stopped in state `failed` at stage/job `magnitude/None`. Error: `KeyError(13)`. Partial evidence is preserved in `results/o3_magnitude_raw_local_31r_ws_r1`; targets remain closed and T08 stays open.
+
+## Objective 3 matrix summary recovered from saved artifacts
+
+The error came from unpacking (representation, fold, seed, method) as (representation, method, fold, seed). The seed became the validation-fold key. Corrected the mapping and used a summary-only entry point. The laptop copy reassembled and read back results/o3_magnitude_raw_local_summary_r2/matrix_summary.json. Verified 108 unique cells with passing audit receipt links, 45 new jobs/1395 rounds and 63 reused cells, 81 source-ideal and 27 separate local-only endpoints. No training, target access or checkpoint replay was performed in this recovery. The failed r1 evidence is preserved. Workstation checkpoint inventory and preparation of the raw training rotation ablation are the next handoff. T08 stays open.
