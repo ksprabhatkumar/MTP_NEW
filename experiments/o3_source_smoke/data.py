@@ -53,9 +53,9 @@ def _load_recording(row, role, test_subject, access_log, representation='mag_dot
     if not availability_np.any(axis=1).all():
         raise ValueError(f'{source}: a source window has no available sensor')
     raw = torch.from_numpy(raw_np)
-    # ``raw`` is the original six acceleration/gyro axes in source order.
-    # Keep the five-channel T11 mag+dot path byte-for-byte as before.
-    encoded = (raw if representation == 'raw' else features(raw, 'mag_dot')).contiguous()
+    # ``raw`` preserves all original axes. Magnitude and mag+dot use the
+    # established feature extractor; magnitude is its first two channels.
+    encoded = (raw if representation == 'raw' else features(raw, representation)).contiguous()
     part = {
         'x_raw': raw,
         'x_features': encoded,
@@ -98,7 +98,7 @@ def _normalize(part, mean, std):
 def load_fold(test_subject, representation='mag_dot'):
     """Build one strictly source-only fold; never opens held-out test NPZs."""
     test_subject = int(test_subject)
-    if representation not in ('raw', 'mag_dot'):
+    if representation not in ('raw', 'mag_dot', 'magnitude'):
         raise ValueError(f'Unsupported O3 representation: {representation}')
     if test_subject not in TEST_SUBJECTS:
         raise ValueError(test_subject)

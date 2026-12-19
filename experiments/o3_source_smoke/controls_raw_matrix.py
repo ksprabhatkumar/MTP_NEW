@@ -270,10 +270,9 @@ def _config(job, stage='full'):
 def _model_check(initial, representation, sample):
     model = make_model(initial, 'cuda', representation)
     observed = int(sample['x'].shape[-1])
-    if representation == 'raw' and observed != 6:
-        raise RuntimeError(f'Raw source tensor width mismatch: {observed}')
-    if representation == 'mag_dot' and observed != 5:
-        raise RuntimeError(f'Magnitude-plus-dot source tensor width mismatch: {observed}')
+    expected_width={'raw':6,'magnitude':2,'mag_dot':5}[representation]
+    if observed != expected_width:
+        raise RuntimeError(f'{representation} source tensor width mismatch: {observed} != {expected_width}')
     projections = (model.encoder.gin_agg.nn[0], model.encoder.gin_att.nn[0], model.sender_encoder[0])
     if any(module.in_features != observed for module in projections):
         raise RuntimeError(f'Model input projections disagree with {representation} tensor width')
@@ -386,8 +385,8 @@ def _run_method(job, output, rounds=None):
     return fold, cfg, metrics
 
 
-def _replay_job(job, output, stage=False):
-    fold = load_fold(job['fold'], job['representation'])
+def _replay_job(job, output, stage=False, fold=None):
+    fold = fold if fold is not None else load_fold(job['fold'], job['representation'])
     rep, method, device = job['representation'], job['method'], 'cuda'
     metrics = _read(output / 'metrics.json')
     if metrics.get('target_evaluations') != 0 or int(metrics.get('rounds_executed', metrics.get('rounds', 0))) != (SMOKE_ROUNDS if stage else ROUNDS):
@@ -458,11 +457,11 @@ def _replay_job(job, output, stage=False):
             'representation': rep, 'rows': rows, 'target_evaluations': 0}
 
 
-def _stage_gate(rep, jobs, root):
+def _stage_gate(rep, jobs, root, method_list=None):
     stage_root = root / 'stage_gates' / rep
     stage_root.mkdir(parents=True, exist_ok=False)
     fold = load_fold(2, rep)
-    methods = METHODS[rep]
+    methods = tuple(method_list if method_list is not None else METHODS[rep])
     rows = []
     for method in methods:
         job = {'representation': rep, 'fold': 2, 'seed': 13, 'method': method,
@@ -520,14 +519,15 @@ def _final_record(status, summary=None):
         raise RuntimeError('Luna_to_Astra final entry did not read back')
 
 
-def _final_audit(job, out):
-    audit = _replay_job(job, out, stage=False)
+def _final_audit(job, out, fold=None):
+    fold = fold if fold is not None else load_fold(job['fold'], job['representation'])
+    audit = _replay_job(job, out, stage=False, fold=fold)
     expected = 15 if job['method'] == 'local_only' else 1
     checkpoint_count = len(list(out.glob('clients/*/best.pt'))) if job['method'] == 'local_only' else int((out/'best.pt').is_file())
     latest_count = len(list(out.glob('clients/*/latest.pt'))) if job['method'] == 'local_only' else int((out/'latest.pt').is_file())
     if checkpoint_count != expected or latest_count != expected:
         raise RuntimeError(f'Checkpoint inventory mismatch for {_job_id(job)}: {checkpoint_count}/{latest_count}, expected {expected}')
-    dirs = [out / 'clients' / f'{s:02d}' for s in load_fold(job['fold'], job['representation'])['client_subjects']] if job['method']=='local_only' else [out]
+    dirs = [out / 'clients' / f'{s:02d}' for s in fold['client_subjects']] if job['method']=='local_only' else [out]
     for folder in dirs:
         latest = torch.load(folder/'latest.pt', map_location='cpu', weights_only=False)
         required = ({'optimizer_states','scheduler_states','order_generator_states','rng','history','mean','std'}

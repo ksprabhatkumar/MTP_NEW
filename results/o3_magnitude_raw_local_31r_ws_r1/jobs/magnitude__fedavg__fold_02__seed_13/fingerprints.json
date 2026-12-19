@@ -1,0 +1,78 @@
+{
+  "matrix_sha256": "51d33541c4a440820e8cdb9734ea475ef10167f92cf5de54f7cb3ca9046f4786",
+  "source_sha256": {
+    "experiments/o3_source_smoke/common.py": "b37eca348991e193e37dbe296d4aee9b8e80ba44c246190bc2cd3cb2635a6568",
+    "experiments/o3_source_smoke/data.py": "a1350ad352124d9826d27a0f8549c33057fe5a82b19cafcf6f841ae019e47835",
+    "experiments/o3_source_smoke/training.py": "cb60fb49b50c2c08dd689a85407aee72eef76371d5b84c47612755322c11d967",
+    "experiments/o3_source_smoke/controls_raw_matrix.py": "57a6c095f98583fd8894f7d8a18132bef9d1aba4eeef894323b9728a7b0205f4",
+    "experiments/o3_source_smoke/magnitude_raw_local_matrix.py": "58fe7960dac25a83b483118aadc367460f68d4c8e2fdc1f0714efe14e81548e5",
+    "experiments/t10_temporal/model.py": "cc6c3912bdadc080edf3719b88e21183db7ff28580b70c19da03fc034aa2bb7f",
+    "experiments/t12_representation/model.py": "767b18cd2abf4d8f4013bfff9c8ec9b81566906664685838b29f54c477af196a",
+    "o2_features.py": "760ae338e99ca907a6fcb5c000880a3cd170e0df7f09afbcc069b21c96049d74",
+    "summer_o3_federation.py": "b8afa82bd74a139b86d91fc75c82e4b2e2604ab92997fe9e45015f45f5ad887b"
+  },
+  "dataset_audit_sha256": "4ca8e35039279d59e6149059ccb6df1465c3bf12e8bf57a96d5ebd28ccf90dfc",
+  "fold_preflight_sha256": "d187dbfdd2cafab6b70ffb8794d41bc129f97dd7cdb4d968019b925ccdad00c9",
+  "runtime": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "gpu": "NVIDIA RTX A2000 12GB",
+    "precision": "fp32"
+  },
+  "matrix_job": {
+    "representation": "magnitude",
+    "method": "fedavg",
+    "fold": 2,
+    "validation_subject": 3,
+    "seed": 13
+  },
+  "config": {
+    "experiment": "o3_controls_raw_matrix_r1",
+    "model": {
+      "arm": "none_clean",
+      "temporal": "ssm",
+      "representation": "magnitude"
+    },
+    "methods": [
+      "fedavg"
+    ],
+    "folds": [
+      2
+    ],
+    "seed": 13,
+    "rounds": 31,
+    "batch_size": 64,
+    "precision": "fp32",
+    "loss": "clean_cross_entropy",
+    "optimizer": "Adam",
+    "optimizer_groups": "experiments.t10_temporal.model.optimizer_groups",
+    "lr": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0005,
+    "clip_norm": 1.0,
+    "scheduler": {
+      "name": "OneCycleLR",
+      "steps_per_round": 1,
+      "rounds": 31,
+      "pct_start": 0.3,
+      "div_factor": 1000.0,
+      "final_div_factor": 100.0
+    },
+    "client_participation": "all 15 source clients, one local pass per round",
+    "checkpoint_selection": {
+      "centralized_fedavg_fedbn": "best source-validation ideal fixed-33 macro-F1; strict improvement; earliest tie",
+      "local_only": "per-client best source-self macro-F1; missing self uses final round; fixed-final self metrics separately recorded"
+    },
+    "heldout_test_data_loaded": false,
+    "target_evaluations": 0,
+    "stage": "full",
+    "fold": 2,
+    "validation_subject": 3
+  }
+}

@@ -595,3 +595,25 @@ The exact 44-job matrix and 19 compatible completed-job reuse records were check
 Completed all 44 new 31-round jobs (1,364 job-rounds); all independent audits passed. The 19 designated compatible jobs were reused. Target evaluation remains pending and T08 remains OPEN.
 
 Output root: `results/o3_controls_raw_31r_ws_r1`; full status: `status.json`; summary (if complete): `matrix_summary.json`; diagnostics and receipts are preserved in each stage/job folder. Supervisor PID: 4824; completed jobs: 44/44; completed rounds: 1364/1364. Target evaluations: 0. T08 remains OPEN.
+
+
+## Three-representation source review - COMPLETE - 2026-12-18
+
+Read and reconciled `results/o3_controls_raw_31r_ws_r1/matrix_summary.json`, all 44 new independent audits, all 19 reuse receipts, and the prior 44-job completion entry. The 63 unique completed cells reconcile (44 new + 19 reused); all receipts passed, targets remained closed, and T08 is open. Source/representation alignment gates passed for folds 2/5/15.
+
+The standalone comparison review and exported summary are `results/o3_source_review_magnitude_raw_local_r1/source_review.md` and `matrix_summary.json`. The review contains all nine paired best/final mag+dot-minus-raw differences for centralized/FedAvg/FedBN; FedAvg/FedBN minus matched centralized within mag+dot and raw; seed means per validation subject and equal-subject means; and the separate nine-job mag+dot local-only known-self table with selected and fixed-final self metrics, missing recordings, and equal-client/window-weighted summaries. Magnitude-only cells and raw local-only cells were not yet complete.
+
+
+## Objective 3 magnitude/raw/local matrix - RUNNING - 2026-12-18
+
+Detached supervisor PID **45412** launched with ` .\Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.magnitude_raw_local_matrix`. Output: `results/o3_magnitude_raw_local_31r_ws_r1`; stdout/stderr: `results/o3_magnitude_raw_local_31r_ws_r1.supervisor.log` and `.supervisor.err.log`. All 63 prior cells were independently verified and will be reused; exactly 45 jobs are queued sequentially (36 magnitude, 9 raw local-only; 1395 rounds). All magnitude and raw-local stage smoke/recovery/replay receipts passed: `['C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\o3_magnitude_raw_local_31r_ws_r1\\stage_gates\\magnitude\\receipt.json', 'C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\o3_magnitude_raw_local_31r_ws_r1\\stage_gates\\raw\\receipt.json']`. Initial matrix estimate: 17.03 hours. Targets remain closed; T08 stays open.
+
+
+## Objective 3 matrix timing update - 2026-12-18
+
+First four independently audited full jobs completed; measured runtimes: raw__local_only__fold_02__seed_13=1435s, magnitude__centralized__fold_02__seed_13=1381s, magnitude__fedavg__fold_02__seed_13=1462s, magnitude__fedbn__fold_02__seed_13=1532s. Using these method runtimes and the frozen remaining-job counts, current queue estimate is approximately 18.28 hours total from supervisor start; this is a runtime estimate only and adds no jobs. Targets remain closed; T08 stays open.
+
+
+## Objective 3 magnitude/raw/local matrix - FAILED - 2026-12-18
+
+Supervisor stopped in state `failed` at stage/job `magnitude/None`. Error: `KeyError(13)`. Partial evidence is preserved in `results/o3_magnitude_raw_local_31r_ws_r1`; targets remain closed and T08 stays open.

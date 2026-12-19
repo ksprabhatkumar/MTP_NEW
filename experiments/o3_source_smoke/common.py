@@ -117,13 +117,13 @@ def restore_rng(state):
 
 
 def make_model(initial_state=None, device='cuda', representation='mag_dot'):
-    if representation == 'raw':
-        # Reuse T12's audited six-axis SSM input projection while leaving all
-        # shared T10/T11 modules and optimizer groups intact.
+    if representation in ('raw', 'magnitude'):
+        # Reuse T12's audited representation-specific SSM input projection
+        # while leaving shared T10/T11 modules and optimizer groups intact.
         from experiments.t12_representation.model import TemporalFactorial as RawTemporalFactorial
         import os
         previous = os.environ.get('MTP_T12_REPRESENTATION')
-        os.environ['MTP_T12_REPRESENTATION'] = 'raw'
+        os.environ['MTP_T12_REPRESENTATION'] = representation
         try:
             model = RawTemporalFactorial('none_clean', 'ssm')
         finally:
@@ -137,6 +137,11 @@ def make_model(initial_state=None, device='cuda', representation='mag_dot'):
         raise ValueError(f'Unsupported O3 representation: {representation}')
     if initial_state is not None:
         model.load_state_dict(initial_state, strict=True)
+    expected_width = {'raw': 6, 'magnitude': 2, 'mag_dot': 5}[representation]
+    projections = (model.encoder.gin_agg.nn[0], model.encoder.gin_att.nn[0],
+                   model.sender_encoder[0])
+    if any(int(layer.in_features) != expected_width for layer in projections):
+        raise RuntimeError(f'{representation} SSM projection width differs from {expected_width}')
     return model.to(device)
 
 
@@ -144,10 +149,10 @@ def initial_state(seed=SEED, representation='mag_dot'):
     seed_all(seed)
     model = make_model(representation=representation, device='cpu')
     state = clone_state(model.state_dict())
-    if representation == 'raw':
+    if representation in ('raw', 'magnitude'):
         # Share every same-shaped weight with the same-seed mag+dot SSM;
-        # only the three six-axis input-projection matrices are representation
-        # specific. Biases and all downstream tensors therefore match.
+        # input-projection matrices are representation specific. Biases and
+        # all downstream tensors therefore match.
         shared = initial_state(seed, 'mag_dot')
         for name, value in state.items():
             if name in shared and shared[name].shape == value.shape:
