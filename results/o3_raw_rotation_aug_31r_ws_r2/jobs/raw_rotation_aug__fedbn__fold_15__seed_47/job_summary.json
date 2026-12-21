@@ -1,0 +1,49 @@
+{
+  "job_id": "raw_rotation_aug__fedbn__fold_15__seed_47",
+  "method": "fedbn",
+  "fold": 15,
+  "seed": 47,
+  "wall_seconds": 1583.7835764884949,
+  "best_macro_f1": 0.11701970112031089,
+  "best_round": 17,
+  "final_macro_f1": 0.11531627257718195,
+  "target_evaluations": 0,
+  "audit": {
+    "passed": true,
+    "job_id": "raw__fedbn__fold_15__seed_47",
+    "method": "fedbn",
+    "representation": "raw",
+    "rows": [
+      {
+        "selected_replay": true,
+        "macro_f1": 0.11701970112031089,
+        "prediction_count": 1759
+      }
+    ],
+    "target_evaluations": 0,
+    "initial_state_sha256": "b79d7ed983c2b22f55ec519cfb73355c80af5c36ad359fa243cedcbfe724f5de",
+    "best_checkpoint_count": 1,
+    "latest_checkpoint_count": 1,
+    "expected_checkpoint_pairs": 1
+  },
+  "augmentation": {
+    "name": "raw_axis_so3_per_window_sensor",
+    "raw_channels": {
+      "acceleration": [
+        0,
+        1,
+        2
+      ],
+      "gyroscope": [
+        3,
+        4,
+        5
+      ]
+    },
+    "rotation": "same proper SO(3) matrix for acceleration and gyroscope at each sensor/window",
+    "sampling": "independent Haar-uniform quaternion per sampled window and sensor",
+    "placement": "rotate raw axes before persisted source-training normalization",
+    "validation": "no augmentation",
+    "rng": "torch global CPU/CUDA RNG persisted in latest checkpoint"
+  }
+}

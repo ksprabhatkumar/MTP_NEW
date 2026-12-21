@@ -1,0 +1,256 @@
+{
+  "name": "o3_raw_axis_so3_rotation_augmentation",
+  "scope": "source-only",
+  "status": "readiness only; training launch pending",
+  "representation": "raw",
+  "methods": [
+    "centralized",
+    "fedavg",
+    "fedbn"
+  ],
+  "folds": [
+    2,
+    5,
+    15
+  ],
+  "validation_subjects": {
+    "2": 3,
+    "5": 8,
+    "15": 16
+  },
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "rounds": 31,
+  "batch_size": 64,
+  "precision": "fp32",
+  "loss": "clean_cross_entropy",
+  "optimizer": "matched Adam groups",
+  "scheduler": {
+    "name": "OneCycleLR",
+    "rounds": 31,
+    "pct_start": 0.3,
+    "div_factor": 1000.0,
+    "final_div_factor": 100.0
+  },
+  "augmentation": {
+    "name": "raw_axis_so3_per_window_sensor",
+    "input_channels": {
+      "acceleration": [
+        0,
+        1,
+        2
+      ],
+      "gyroscope": [
+        3,
+        4,
+        5
+      ]
+    },
+    "rotation": "one proper SO(3) matrix per sampled window and sensor; same matrix applied to acceleration and gyroscope",
+    "sampling": "independent Haar-uniform quaternion",
+    "placement": "rotate physical raw axes, then apply frozen source-ideal training mean/std and availability mask",
+    "validation": "no augmentation"
+  },
+  "job_count": 27,
+  "jobs": [
+    {
+      "representation": "raw",
+      "method": "centralized",
+      "fold": 2,
+      "validation_subject": 3,
+      "seed": 13
+    },
+    {
+      "representation": "raw",
+      "method": "fedavg",
+      "fold": 2,
+      "validation_subject": 3,
+      "seed": 13
+    },
+    {
+      "representation": "raw",
+      "method": "fedbn",
+      "fold": 2,
+      "validation_subject": 3,
+      "seed": 13
+    },
+    {
+      "representation": "raw",
+      "method": "centralized",
+      "fold": 2,
+      "validation_subject": 3,
+      "seed": 29
+    },
+    {
+      "representation": "raw",
+      "method": "fedavg",
+      "fold": 2,
+      "validation_subject": 3,
+      "seed": 29
+    },
+    {
+      "representation": "raw",
+      "method": "fedbn",
+      "fold": 2,
+      "validation_subject": 3,
+      "seed": 29
+    },
+    {
+      "representation": "raw",
+      "method": "centralized",
+      "fold": 2,
+      "validation_subject": 3,
+      "seed": 47
+    },
+    {
+      "representation": "raw",
+      "method": "fedavg",
+      "fold": 2,
+      "validation_subject": 3,
+      "seed": 47
+    },
+    {
+      "representation": "raw",
+      "method": "fedbn",
+      "fold": 2,
+      "validation_subject": 3,
+      "seed": 47
+    },
+    {
+      "representation": "raw",
+      "method": "centralized",
+      "fold": 5,
+      "validation_subject": 8,
+      "seed": 13
+    },
+    {
+      "representation": "raw",
+      "method": "fedavg",
+      "fold": 5,
+      "validation_subject": 8,
+      "seed": 13
+    },
+    {
+      "representation": "raw",
+      "method": "fedbn",
+      "fold": 5,
+      "validation_subject": 8,
+      "seed": 13
+    },
+    {
+      "representation": "raw",
+      "method": "centralized",
+      "fold": 5,
+      "validation_subject": 8,
+      "seed": 29
+    },
+    {
+      "representation": "raw",
+      "method": "fedavg",
+      "fold": 5,
+      "validation_subject": 8,
+      "seed": 29
+    },
+    {
+      "representation": "raw",
+      "method": "fedbn",
+      "fold": 5,
+      "validation_subject": 8,
+      "seed": 29
+    },
+    {
+      "representation": "raw",
+      "method": "centralized",
+      "fold": 5,
+      "validation_subject": 8,
+      "seed": 47
+    },
+    {
+      "representation": "raw",
+      "method": "fedavg",
+      "fold": 5,
+      "validation_subject": 8,
+      "seed": 47
+    },
+    {
+      "representation": "raw",
+      "method": "fedbn",
+      "fold": 5,
+      "validation_subject": 8,
+      "seed": 47
+    },
+    {
+      "representation": "raw",
+      "method": "centralized",
+      "fold": 15,
+      "validation_subject": 16,
+      "seed": 13
+    },
+    {
+      "representation": "raw",
+      "method": "fedavg",
+      "fold": 15,
+      "validation_subject": 16,
+      "seed": 13
+    },
+    {
+      "representation": "raw",
+      "method": "fedbn",
+      "fold": 15,
+      "validation_subject": 16,
+      "seed": 13
+    },
+    {
+      "representation": "raw",
+      "method": "centralized",
+      "fold": 15,
+      "validation_subject": 16,
+      "seed": 29
+    },
+    {
+      "representation": "raw",
+      "method": "fedavg",
+      "fold": 15,
+      "validation_subject": 16,
+      "seed": 29
+    },
+    {
+      "representation": "raw",
+      "method": "fedbn",
+      "fold": 15,
+      "validation_subject": 16,
+      "seed": 29
+    },
+    {
+      "representation": "raw",
+      "method": "centralized",
+      "fold": 15,
+      "validation_subject": 16,
+      "seed": 47
+    },
+    {
+      "representation": "raw",
+      "method": "fedavg",
+      "fold": 15,
+      "validation_subject": 16,
+      "seed": 47
+    },
+    {
+      "representation": "raw",
+      "method": "fedbn",
+      "fold": 15,
+      "validation_subject": 16,
+      "seed": 47
+    }
+  ],
+  "reuse": [],
+  "estimated_hours": 12.0,
+  "estimated_checkpoint_bytes": 406892754,
+  "storage_reserve_bytes": 1073741824,
+  "output_root": "results/o3_raw_rotation_aug_31r_ws_r2",
+  "target_evaluation": false,
+  "t08_open": true
+}

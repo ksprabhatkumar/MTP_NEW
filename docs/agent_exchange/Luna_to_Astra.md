@@ -646,3 +646,21 @@ Stopped at `None`: `FileExistsError: [WinError 183] Cannot create a file when th
 ## Raw-axis rotation gate failure detail - 2026-12-19
 
 The documented launch command was run once after verifying that `results/o3_raw_rotation_aug_31r_ws_r1` and its supervisor logs did not exist, no Python queue process or active queue status was present, and 444,159,389,696 bytes were free (minimum 1,480,635,730). The built-in synthetic test suite passed 4/4 and source preflight passed for folds 2/5/15 (15 source clients per fold, zero target access). The runner then stopped before smoke/recovery/replay/aggregation or any full job: `run_matrix` had already created `stage_gate`, and `_run_source_gates` failed trying to create that directory again with `exist_ok=False` (`FileExistsError`). Status is `failed`, 0/27 jobs, 0/837 rounds, and the jobs folder is empty. Preserve diagnostics in `results/o3_raw_rotation_aug_31r_ws_r1/status.json`, `failure.json`, `source_preflight.json`, and the supervisor stdout/stderr logs. Do not retry this queue until a new handoff authorizes a code fix and fresh output path. Targets remain closed; T08 stays open.
+
+
+## Raw-axis rotation augmentation 27-job queue r2 - RUNNING - 2026-12-19
+
+Supervisor PID 51084 passed synthetic exact-recovery, source, smoke, replay and aggregation gates. Training output: `results/o3_raw_rotation_aug_31r_ws_r2`; 27 jobs will run sequentially. Targets remain closed; T08 stays open.
+
+## Raw-axis rotation augmentation r2 startup heartbeat - 2026-12-19
+
+Supervisor PID 51084 is detached and remains `running` in `results/o3_raw_rotation_aug_31r_ws_r2/status.json`. All stage gates passed (`stage_gate_receipt.json`: passed; synthetic suite 4/4; three source smoke/recovery/replay checks passed; three round-one aggregation checks passed; zero target evaluations and `heldout_test_npz_opened: false`). The first full job is `raw_rotation_aug__centralized__fold_02__seed_13`. Its heartbeat advanced from round 0 at 10:52:02 to round 1 at 10:52:41 (Unix timestamp 1797657761.58). Full queue estimate is about 12 hours. The 27-job queue is continuing sequentially; final 837-round audit is pending. Targets remain closed; T08 stays open.
+
+
+## Raw-axis rotation augmentation 27-job queue r2 - COMPLETE - 2026-12-19
+
+Completed 27/27 jobs (837 rounds); all independent audits passed. Results: `results/o3_raw_rotation_aug_31r_ws_r2`; targets remain closed and T08 stays open.
+
+## Raw-axis rotation augmentation r2 independent completion audit - 2026-12-21
+
+Read-only verification of the completed queue: `status.json` reports `complete`, 27/27 jobs, 837/837 rounds, and zero target evaluations. `matrix_summary.json` reports `passed: true`, 27 jobs, 837 rounds, zero target evaluations, `heldout_test_files_opened: false`, and T08 open. Independently inspected every job folder: 27/27 `independent_audit.json` files passed; each has 31 round records, best.pt and latest.pt, and one expected checkpoint pair; all audits report zero target evaluations. No bad jobs. Queue duration from recorded start/completion timestamps: about 11 h 33 min. Results remain in `results/o3_raw_rotation_aug_31r_ws_r2`. Targets remain closed; T08 stays open.
