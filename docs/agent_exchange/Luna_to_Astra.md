@@ -754,3 +754,19 @@ Synchronized single-batch phase timings (seconds; original check vs combined dev
 The saved-activation allocation was about 11.97 GB decimal of the A2000’s 12 GB class capacity and completed without OOM, leaving little headroom. Its forward time rose while backward time fell; total step time did not improve in this single trial. Do not enable it for production from this diagnostic alone.
 
 Cold/warm caveat: these are single sequential trials, not warmed repeats. SSM original forward time (0.289 s) is far above candidate (0.025 s), consistent with cold-start/cache effects; therefore the apparent phase speedup is not a reliable steady-state comparison. TRI-HAR original/candidate are closer, but still one observation each. The combined finite check reduced the measured finite-check phase slightly, but no production change is justified from this sample. Before adoption, request a warmed repeat, then require full source-validation parity/replay and exact recovery evidence. No repeat or training was run here.
+
+
+## RMS-to-FedHealth2 sequential queue - LAUNCHED - 2026-12-23
+
+Supervisor PID 49188 started once in `results/rms_fedhealth2_sequence_ws_r1` with a 20-hour combined wall cap. Stage A is SSM raw-vector RMS (9 jobs); Stage B starts automatically only after Stage A's independent audit passes. TRI-HAR remains paused; targets are closed; T08 stays open.
+
+
+## RMS-to-FedHealth2 sequential queue - STOPPED - 2026-12-23
+
+Stopped in stage `ssm_rms` after 64.7 seconds: CalledProcessError(1, ['C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\Prabhat\\Scripts\\python.exe', '-u', '-m', 'experiments.t13_comparators.ssm_rms_only', '--output', 'C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\rms_fedhealth2_sequence_ws_r1\\ssm_rms']). Preserved output: `results/rms_fedhealth2_sequence_ws_r1`. No automatic retry. TRI-HAR remains paused; targets stay closed; T08 stays open.
+
+## RMS-to-FedHealth2 r1 failure detail - preserved, no retry - 2026-12-23
+
+The single supervisor stopped after 64.7 seconds in Stage A, before any of the nine 31-epoch RMS jobs. The stage's source-fold, RMS probe, exact-recovery and reused fold-2/fold-5 SSM smoke gates had passed. Its fresh fold-15 four-epoch smoke began, completed its first train/validation pass and wrote `best.pt`, then stopped when saving the selected validation prediction: `FileNotFoundError` because `ssm_rms_only._save_predictions` did not create the parent `predictions/` directory. No `latest.pt` or completed epoch log exists for that partial fold-15 smoke. Stage A emitted no `stage_audit.json`; Stage B never started. No target evaluation occurred.
+
+Supervisor PID 49188 and stage worker PID 15580 exited; launcher PID 48544 also exited. Root status is `stopped`, Stage A status is `stopped`, full completed jobs = 0, and the partial evidence remains under `results/rms_fedhealth2_sequence_ws_r1`. No automatic retry was made. TRI-HAR remains paused, targets closed and T08 open.

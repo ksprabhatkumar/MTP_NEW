@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\t13_comparators\ssm_rms_only.py", line 479, in <module>
+    run(parser.parse_args().output)
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\t13_comparators\ssm_rms_only.py", line 401, in run
+    _run_smoke(smoke_job, folds[15], smoke_dir, smoke_cfg)
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\t13_comparators\ssm_rms_only.py", line 467, in _run_smoke
+    _save_predictions(job_dir / 'predictions' / 'source_validation_ideal.npz', fold['validation_ideal'], logits, fold['validation_ideal']['y'].numpy())
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\t13_comparators\ssm_rms_only.py", line 136, in _save_predictions
+    np.savez_compressed(path, logits=logits, labels=labels, predictions=logits.argmax(-1),
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\Prabhat\Lib\site-packages\numpy\lib\npyio.py", line 710, in savez_compressed
+    _savez(file, args, kwds, True)
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\Prabhat\Lib\site-packages\numpy\lib\npyio.py", line 736, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\Prabhat\Lib\site-packages\numpy\lib\npyio.py", line 103, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Test\AppData\Local\Programs\Python\Python311\Lib\zipfile.py", line 1294, in __init__
+    self.fp = io.open(file, filemode)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\rms_fedhealth2_sequence_ws_r1\\ssm_rms\\smoke\\fold_15_seed_13\\predictions\\source_validation_ideal.npz'
