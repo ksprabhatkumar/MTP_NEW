@@ -1,3 +1,14 @@
+# Active authorization: bounded TRI-HAR performance diagnostic on the workstation
+
+The 18-job queue and remaining smoke jobs are paused. Run only the command below from the project root, using updated tri_har_rms.py and tri_har_batch_profile.py:
+
+    .\Prabhat\Scripts\python.exe -m experiments.t13_comparators.tri_har_batch_profile results/tri_har_batch_profile_ws_r1 --test-activation-memory
+
+Use a fresh folder. The diagnostic uses the same fold-2 source batch of 64 and disposable models. For SSM and TRI-HAR it compares the original parameter finiteness check with a device-side combined check, records synchronized phase timings and peak allocation, and requires exact logits, final model including buffers, Adam state and RNG. For TRI-HAR alone, a diagnostic-only third pass retains activations at the same nine chunk boundaries instead of recomputing them in backward. It can consume more memory and change stateful normalization buffers. Preserve any OOM or exact-parity failure and report differing keys. Never enable that variant in scientific training on the strength of timing alone.
+
+Report forward, backward, transfer, optimizer and finite-check time separately. State cold/warm limitations, memory use, exact comparisons and whether the candidate is viable. If needed propose a warmed repeat and source validation/recovery requirements before production adoption. Update and read back Luna_to_Astra.md. Do not resume smoke or launch full training. Preserve r2 and keep targets closed and T08 open.
+
+## Previous handoff
 # Active workstation handoff: TRI-HAR and raw-vector RMS control
 
 Execute docs/agent_exchange/tri_har_rms_source_matrix.json. The 27 rotation jobs are complete. Their source-only paired results are in docs/reviews/o3_rotation_r2_paired.csv. All 27 selected scores decreased relative to unaugmented raw inputs. The completed augmentation shared the global RNG with stochastic model operations, so the two recipes do not guarantee identical dropout draws. Preserve these runs.
@@ -148,6 +159,7 @@ No new smoke/full training authorized. T08 OPEN: graph superiority unsupported.
 Next Astra work: source-only comparator fidelity review and separate TRI-HAR
 normalization/control protocol, followed by remaining objective scope review.
 Wait for an explicit new implementation/smoke handoff. No Git operations.
+
 
 
 

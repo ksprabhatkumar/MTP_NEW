@@ -1,0 +1,32 @@
+{
+  "original": {
+    "seconds": {
+      "copy_and_cast": 0.0008832999956212007,
+      "forward_and_loss": 0.7588553000023239,
+      "backward_and_clip": 0.2735527000040747,
+      "adam": 0.03724119999969844,
+      "parameter_finiteness": 0.006311700002697762
+    },
+    "peak_bytes": 396190720
+  },
+  "candidate": {
+    "seconds": {
+      "copy_and_cast": 0.0006434999959310517,
+      "forward_and_loss": 0.024553499999456108,
+      "backward_and_clip": 0.08388830000330927,
+      "adam": 0.004452399996807799,
+      "parameter_finiteness": 0.004637799996999092
+    },
+    "peak_bytes": 403301376
+  },
+  "exact": {
+    "model": true,
+    "optimizer": true,
+    "logits": true,
+    "rng": true
+  },
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "batch_size": 64,
+  "target_evaluations": 0,
+  "scope": "single batch per implementation; cold/warm effects possible"
+}

@@ -283,9 +283,15 @@ def _train_batch(model, model_name, opt, x, a, y, device):
     loss.backward()
     grad = torch.nn.utils.clip_grad_norm_(model.parameters(), CLIP, error_if_nonfinite=True)
     opt.step()
-    if not all(torch.isfinite(p).all() for p in model.parameters()):
+    if not _parameters_finite(model):
         raise FloatingPointError(f'Nonfinite {model_name} parameters after optimizer step')
     return float(loss.detach()), float(grad.detach())
+
+
+def _parameters_finite(model):
+    # Keep the per-parameter checks on device until a single host read.
+    return bool(torch.stack([torch.isfinite(p.detach()).all()
+                             for p in model.parameters()]).all())
 
 
 def _state_cpu(model):
