@@ -770,3 +770,8 @@ Stopped in stage `ssm_rms` after 64.7 seconds: CalledProcessError(1, ['C:\\Users
 The single supervisor stopped after 64.7 seconds in Stage A, before any of the nine 31-epoch RMS jobs. The stage's source-fold, RMS probe, exact-recovery and reused fold-2/fold-5 SSM smoke gates had passed. Its fresh fold-15 four-epoch smoke began, completed its first train/validation pass and wrote `best.pt`, then stopped when saving the selected validation prediction: `FileNotFoundError` because `ssm_rms_only._save_predictions` did not create the parent `predictions/` directory. No `latest.pt` or completed epoch log exists for that partial fold-15 smoke. Stage A emitted no `stage_audit.json`; Stage B never started. No target evaluation occurred.
 
 Supervisor PID 49188 and stage worker PID 15580 exited; launcher PID 48544 also exited. Root status is `stopped`, Stage A status is `stopped`, full completed jobs = 0, and the partial evidence remains under `results/rms_fedhealth2_sequence_ws_r1`. No automatic retry was made. TRI-HAR remains paused, targets closed and T08 open.
+
+
+## RMS-to-FedHealth2 sequential queue - LAUNCHED - 2026-12-23
+
+Supervisor PID 58984 started once in `results/rms_fedhealth2_sequence_ws_r2` with a 20-hour combined wall cap. Stage A is SSM raw-vector RMS (9 jobs); Stage B starts automatically only after Stage A's independent audit passes. TRI-HAR remains paused; targets are closed; T08 stays open.
