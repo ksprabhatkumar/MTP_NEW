@@ -1,0 +1,114 @@
+{
+  "stages": [
+    {
+      "name": "ssm_rms",
+      "mode": "centralized",
+      "representation": "raw_vector_rms",
+      "jobs": [
+        {
+          "fold": 2,
+          "validation_subject": 3,
+          "seed": 13
+        },
+        {
+          "fold": 2,
+          "validation_subject": 3,
+          "seed": 29
+        },
+        {
+          "fold": 2,
+          "validation_subject": 3,
+          "seed": 47
+        },
+        {
+          "fold": 5,
+          "validation_subject": 8,
+          "seed": 13
+        },
+        {
+          "fold": 5,
+          "validation_subject": 8,
+          "seed": 29
+        },
+        {
+          "fold": 5,
+          "validation_subject": 8,
+          "seed": 47
+        },
+        {
+          "fold": 15,
+          "validation_subject": 16,
+          "seed": 13
+        },
+        {
+          "fold": 15,
+          "validation_subject": 16,
+          "seed": 29
+        },
+        {
+          "fold": 15,
+          "validation_subject": 16,
+          "seed": 47
+        }
+      ]
+    },
+    {
+      "name": "personalized",
+      "mode": "f_fedhealth2_adaptation",
+      "representation": "mag_dot",
+      "fedbn_warmup_rounds": 3,
+      "self_weight": 0.5,
+      "jobs": [
+        {
+          "fold": 2,
+          "validation_subject": 3,
+          "seed": 13
+        },
+        {
+          "fold": 2,
+          "validation_subject": 3,
+          "seed": 29
+        },
+        {
+          "fold": 2,
+          "validation_subject": 3,
+          "seed": 47
+        },
+        {
+          "fold": 5,
+          "validation_subject": 8,
+          "seed": 13
+        },
+        {
+          "fold": 5,
+          "validation_subject": 8,
+          "seed": 29
+        },
+        {
+          "fold": 5,
+          "validation_subject": 8,
+          "seed": 47
+        },
+        {
+          "fold": 15,
+          "validation_subject": 16,
+          "seed": 13
+        },
+        {
+          "fold": 15,
+          "validation_subject": 16,
+          "seed": 29
+        },
+        {
+          "fold": 15,
+          "validation_subject": 16,
+          "seed": 47
+        }
+      ]
+    }
+  ],
+  "epochs_or_rounds": 31,
+  "batch_size": 64,
+  "total_hours_limit": 20,
+  "target_evaluations": 0
+}

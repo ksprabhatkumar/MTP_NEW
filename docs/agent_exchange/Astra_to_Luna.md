@@ -1,3 +1,24 @@
+# Active workstation authorization: RMS SSM followed immediately by personalized federation
+
+Use rms_fedhealth2_queue.json and the sequential supervisor experiments/o3_source_smoke/rms_personalized_queue.py. Before starting the long run, implement and test BOTH missing synchronous adapters: experiments.t13_comparators.ssm_rms_only and experiments.o3_source_smoke.fedhealth2_personalized. Each accepts --output DIR, runs its own gates, trains nine jobs and writes stage_audit.json with passed, target_evaluations and nine jobs containing fold, seed, audit_passed and epochs_or_rounds. Audit actual checkpoints/predictions before emitting the receipt. Do not detach child trainers. Use the shared GPU lock per stage. On the workstation run the following once in a durable session after implementation:
+
+    .\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.rms_personalized_queue --output results/rms_fedhealth2_sequence_ws_r1
+
+Stage A follows the previous SSM-only RMS handoff below. Reuse compatible smoke evidence, finish the missing fold, and keep all TRI-HAR paths disabled. Stage B has no dependency on Stage A data, scores or weights. Start it automatically after Stage A's audit passes.
+
+Stage B tests a REALDISP adaptation of f-FedHealth 2 (Chen et al., sections 3.2–3.4, https://arxiv.org/pdf/2106.01009). Reuse the accepted mag_dot none_clean SSM, 15 source clients, FP32, fold moments, seed-specific common initialization, data order, one local pass, Adam groups and 31-round schedule. Begin with three ordinary FedBN rounds counted within the 31. After round three, compute a fixed personalized weight matrix from the single encoder BN running means and variances for training clients only, using fedhealth2_weights.client_weights. Use client subject IDs in sorted order. Retain self-weight 0.5 as a fixed study setting. Keep BN affine and running state local. After each subsequent local pass compute each receiver's shared floating trainable weights from the SAME snapshot of all senders using its own row. Keep fixed architecture buffers intact. Never aggregate in place across recipients. Preserve each client's personalized weights, optimizer, scheduler, BN, RNG/order and the frozen matrix on checkpoint/recovery.
+
+Primary endpoint: fixed round-31 known-client self macro-F1, equal weight per source client with an available self recording. Compute paired differences against existing same-fold/seed FedBN at round 31 using each method's actual local BN. Re-evaluate saved FedBN latest checkpoints on source-only known-client self windows where needed; no repeat baseline training. Match window IDs and report missing clients, per-client support, accuracy, fixed-33 F1, communication including personalized downlinks and statistics exchange. Average seeds within fold; clients recur across folds. No personal checkpoint exists for a never-trained client. Do not invent an unseen-subject comparison. Record this as an adaptation with a prespecified three-round warm-up, not a reproduction of the paper dataset/protocol.
+
+Before full training verify independent row-weight calculation, identical-client ties, row sums, shared-vs-local state, real aggregation parity, deterministic post-warmup recovery and replay of final personalized predictions. Include at least one five-round smoke that crosses the transition. Reuse valid gates/receipts. Stage workers must honor MTP_QUEUE_DEADLINE_UTC and checkpoint before the total deadline. Check actual rate and disk per stage. The supervisor reserves one minute and fails closed if a stage fails, times out or returns an invalid audit. Save fresh artifacts, record both stage timings and update/read back Luna_to_Astra.md at launch and completion/failure. Targets closed; T08 open.
+
+# Current plan: SSM-only RMS scaling study under 20 elapsed hours
+
+Keep the TRI-HAR queue paused. Use its paper for related work only. The replacement study measures the effect of rotation-preserving input scaling on the existing raw no-graph SSM. Use the nine SSM jobs from the frozen RMS matrix (folds 2, 5, 15 and seeds 13, 29, 47). Retain 31 epochs, FP32, batch 64, clean CE, source-only fold definitions and earliest best ideal-validation macro-F1. Use the nine completed axis-standardized raw centralized SSM jobs as paired references. Verify windows, labels, initialization, order, optimizer and schedule before attributing differences to normalization.
+
+On receipt of the user's launch instruction, implement a dedicated allowlisted SSM-only entry point, fresh output, and independent nine-job audit. Do not call the mixed-model launcher, its gate loop, or write progress to its paused output root. Preserve compatible SSM smoke receipts for folds 2 and 5 after checking source and protocol compatibility. Complete the missing SSM fold-15 smoke and verify recovery and checkpoint replay. Record setup, smoke and audit in the 20-hour wall budget. Use a deadline-aware supervisor with a safety margin; stop with checkpoints before 20 hours even if incomplete. Refresh the ETA after fold 15 and each job. Run only nine new SSM full jobs if gates and budget pass. Report best/final differences by seed within validation subject, save artifacts, and update Luna_to_Astra.md. No target evaluation; T08 open.
+
+## Historical handoffs
 # Active authorization: bounded TRI-HAR performance diagnostic on the workstation
 
 The 18-job queue and remaining smoke jobs are paused. Run only the command below from the project root, using updated tri_har_rms.py and tri_har_batch_profile.py:
@@ -159,6 +180,7 @@ No new smoke/full training authorized. T08 OPEN: graph superiority unsupported.
 Next Astra work: source-only comparator fidelity review and separate TRI-HAR
 normalization/control protocol, followed by remaining objective scope review.
 Wait for an explicit new implementation/smoke handoff. No Git operations.
+
 
 
 
