@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "device": "cuda",
+  "author_adapter_logits_atol": 1e-06,
+  "author_adapter_max_abs_logit_error": 0.0,
+  "author_adapter_max_abs_gradient_error": 0.0,
+  "models": [
+    "ssm_none_clean",
+    "trihar_locwise"
+  ],
+  "finite_logits": true,
+  "mask_perturbation_atol": 1e-06,
+  "trihar_independent_location_rotation_atol": 1e-06,
+  "rotation_generator_seed": 130047,
+  "rotation_matrix_dtype": "float64",
+  "scale_rotation_commutation_atol": 1e-10,
+  "scalar_ssm_rotation_invariance_asserted": false,
+  "target_evaluations": 0
+}

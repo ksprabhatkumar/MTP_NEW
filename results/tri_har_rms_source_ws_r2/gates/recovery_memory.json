@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "device": "cuda",
+  "rows": [
+    {
+      "model": "ssm_none_clean",
+      "passed": true,
+      "comparisons": {
+        "model": true,
+        "optimizer": true,
+        "scheduler": true,
+        "order_rng": true,
+        "rng": true
+      },
+      "first_batch_loss": 3.540045738220215,
+      "first_batch_grad_norm": 2.244102954864502,
+      "resumed_batch_loss": 3.6404974460601807,
+      "resumed_batch_grad_norm": 2.459728479385376,
+      "batch_size": 64,
+      "peak_cuda_allocated_bytes": 395569664,
+      "peak_cuda_allocated_mb": 377.24462890625,
+      "checkpoint": "recovery_ssm_none_clean.pt"
+    },
+    {
+      "model": "trihar_locwise",
+      "passed": true,
+      "comparisons": {
+        "model": true,
+        "optimizer": true,
+        "scheduler": true,
+        "order_rng": true,
+        "rng": true
+      },
+      "first_batch_loss": 3.7142512717293834,
+      "first_batch_grad_norm": 42.03219155219184,
+      "resumed_batch_loss": 3.747839923244688,
+      "resumed_batch_grad_norm": 46.58146322659044,
+      "batch_size": 64,
+      "peak_cuda_allocated_bytes": 1864547328,
+      "peak_cuda_allocated_mb": 1778.1708984375,
+      "checkpoint": "recovery_trihar_locwise.pt"
+    }
+  ],
+  "exact_equality": true,
+  "target_evaluations": 0
+}

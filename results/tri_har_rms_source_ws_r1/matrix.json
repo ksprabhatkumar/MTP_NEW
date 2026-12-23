@@ -1,0 +1,142 @@
+{
+  "source": {
+    "stage": "source_only_centralized",
+    "representation": "raw_vector_rms",
+    "augmentation": "none",
+    "epochs": 31,
+    "batch_size": 64,
+    "selection": "ideal source-validation fixed-33 macro-F1; earliest maximum",
+    "target_evaluations": 0,
+    "jobs": [
+      {
+        "fold": 2,
+        "validation_subject": 3,
+        "seed": 13,
+        "model": "ssm_none_clean",
+        "precision": "float32"
+      },
+      {
+        "fold": 2,
+        "validation_subject": 3,
+        "seed": 13,
+        "model": "trihar_locwise",
+        "precision": "float64"
+      },
+      {
+        "fold": 2,
+        "validation_subject": 3,
+        "seed": 29,
+        "model": "ssm_none_clean",
+        "precision": "float32"
+      },
+      {
+        "fold": 2,
+        "validation_subject": 3,
+        "seed": 29,
+        "model": "trihar_locwise",
+        "precision": "float64"
+      },
+      {
+        "fold": 2,
+        "validation_subject": 3,
+        "seed": 47,
+        "model": "ssm_none_clean",
+        "precision": "float32"
+      },
+      {
+        "fold": 2,
+        "validation_subject": 3,
+        "seed": 47,
+        "model": "trihar_locwise",
+        "precision": "float64"
+      },
+      {
+        "fold": 5,
+        "validation_subject": 8,
+        "seed": 13,
+        "model": "ssm_none_clean",
+        "precision": "float32"
+      },
+      {
+        "fold": 5,
+        "validation_subject": 8,
+        "seed": 13,
+        "model": "trihar_locwise",
+        "precision": "float64"
+      },
+      {
+        "fold": 5,
+        "validation_subject": 8,
+        "seed": 29,
+        "model": "ssm_none_clean",
+        "precision": "float32"
+      },
+      {
+        "fold": 5,
+        "validation_subject": 8,
+        "seed": 29,
+        "model": "trihar_locwise",
+        "precision": "float64"
+      },
+      {
+        "fold": 5,
+        "validation_subject": 8,
+        "seed": 47,
+        "model": "ssm_none_clean",
+        "precision": "float32"
+      },
+      {
+        "fold": 5,
+        "validation_subject": 8,
+        "seed": 47,
+        "model": "trihar_locwise",
+        "precision": "float64"
+      },
+      {
+        "fold": 15,
+        "validation_subject": 16,
+        "seed": 13,
+        "model": "ssm_none_clean",
+        "precision": "float32"
+      },
+      {
+        "fold": 15,
+        "validation_subject": 16,
+        "seed": 13,
+        "model": "trihar_locwise",
+        "precision": "float64"
+      },
+      {
+        "fold": 15,
+        "validation_subject": 16,
+        "seed": 29,
+        "model": "ssm_none_clean",
+        "precision": "float32"
+      },
+      {
+        "fold": 15,
+        "validation_subject": 16,
+        "seed": 29,
+        "model": "trihar_locwise",
+        "precision": "float64"
+      },
+      {
+        "fold": 15,
+        "validation_subject": 16,
+        "seed": 47,
+        "model": "ssm_none_clean",
+        "precision": "float32"
+      },
+      {
+        "fold": 15,
+        "validation_subject": 16,
+        "seed": 47,
+        "model": "trihar_locwise",
+        "precision": "float64"
+      }
+    ]
+  },
+  "smoke_epochs": 4,
+  "full_epochs": 31,
+  "output": "results\\tri_har_rms_source_ws_r1"
+}

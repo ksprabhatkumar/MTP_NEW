@@ -1,0 +1,34 @@
+{
+  "experiment": "tri_har_raw_vector_rms_source_r2",
+  "stage": "smoke",
+  "model": "ssm_none_clean",
+  "representation": "raw_vector_rms",
+  "fold": 5,
+  "validation_subject": 8,
+  "seed": 13,
+  "epochs": 4,
+  "batch_size": 64,
+  "precision": "float32",
+  "loss": "clean_cross_entropy",
+  "optimizer": "Adam",
+  "optimizer_groups": "T10 model-aware decay groups",
+  "lr": 0.0001,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "eps": 1e-08,
+  "clip_norm": 1.0,
+  "scheduler": {
+    "name": "OneCycleLR",
+    "steps_per_epoch": 1,
+    "epochs": 4,
+    "pct_start": 0.3,
+    "div_factor": 1000.0,
+    "final_div_factor": 100.0
+  },
+  "sample_order_seed": 10013,
+  "selection": "ideal source-validation fixed-33 macro-F1; strict improvement; earliest maximum",
+  "target_evaluations": 0,
+  "heldout_test_npz_opened": false
+}
