@@ -1,0 +1,32 @@
+{
+  "original": {
+    "seconds": {
+      "copy_and_cast": 0.0014772999566048384,
+      "forward_and_loss": 1.6040774000575766,
+      "backward_and_clip": 3.5761422999203205,
+      "adam": 0.01858100004028529,
+      "parameter_finiteness": 0.009178999927826226
+    },
+    "peak_bytes": 1862493184
+  },
+  "candidate": {
+    "seconds": {
+      "copy_and_cast": 0.0028969000559300184,
+      "forward_and_loss": 1.541211299947463,
+      "backward_and_clip": 3.564611900015734,
+      "adam": 0.018391399993561208,
+      "parameter_finiteness": 0.007082099909894168
+    },
+    "peak_bytes": 1863224320
+  },
+  "exact": {
+    "model": true,
+    "optimizer": true,
+    "logits": true,
+    "rng": true
+  },
+  "gpu": "NVIDIA RTX A2000 12GB",
+  "batch_size": 64,
+  "target_evaluations": 0,
+  "scope": "single batch per implementation; cold/warm effects possible"
+}

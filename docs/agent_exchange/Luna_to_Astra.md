@@ -734,3 +734,23 @@ Each timing came from four complete, uncapped smoke epochs. TRI-HAR timing came 
 Measured facts: TRI-HAR fold-2 epoch wall time averaged 2,816.5 s versus 40.1–51.6 s for the SSM smoke; TRI-HAR runs in float64 on the RTX A2000; the batch-64 preflight peak was 1,778 MiB; utilization samples were near 100%. The current adapter sets `location_batch_chunk=64`. Its author model flattens 64 windows × 9 locations = 576 independent branches and processes them in nine chunks of at most 64. The loader keeps tensors on CPU and the loop synchronously copies data, masks and labels to CUDA for every batch. These are concrete execution-path facts, but the existing timing does not isolate their costs. The evidence cannot determine how much slowdown comes from FP64 math, nine chunked location passes, repeated host-to-device copies, validation, or another kernel/driver cost. Treat each as a possible contributor, not a proven cause.
 
 Smallest useful follow-up, pending Astra approval: profile one representative fold-2 batch for each model using the unchanged batch size, dtype, loader and TRI-HAR chunk setting. Add ranges around host-to-device copies, forward (including the nine TRI-HAR chunks), backward and optimizer step; use synchronized CUDA events/PyTorch profiler and record peak memory. This would separate transfer from model compute and show chunk/operator costs without changing the training protocol. It has not been run. No benchmark, smoke restart, precision/batch change or full training was performed for this diagnostic. Targets remain closed; T08 stays open.
+
+## TRI-HAR bounded batch profile r1 - COMPLETE - 2026-12-23
+
+Ran once: `.\Prabhat\Scripts\python.exe -m experiments.t13_comparators.tri_har_batch_profile results/tri_har_batch_profile_ws_r1 --test-activation-memory`. Exit code 0 on the RTX A2000 12GB. This diagnostic used one fold-2 source batch (64 windows) and disposable models. It did not resume smoke or full training; r2 remains `paused_pending_astra_review`, full jobs remain 0, targets stayed closed and T08 open.
+
+All exact comparisons passed for SSM baseline versus combined parameter-finiteness check (`model`, `optimizer`, `logits`, `rng` all true), and for TRI-HAR baseline versus combined check (same four true). The TRI-HAR saved-activation variant also matched those four exactly and reported `changed_state_keys: []`. It did not OOM. Artifacts: `results/tri_har_batch_profile_ws_r1/ssm_none_clean.json`, `trihar_locwise.json`, and `saved_activations.json`.
+
+Synchronized single-batch phase timings (seconds; original check vs combined device-side check):
+
+| Model/trial | Copy/cast | Forward + loss | Backward + clip | Adam | Finiteness | Peak allocated |
+|---|---:|---:|---:|---:|---:|---:|
+| SSM FP32 original | 0.000752 | 0.288951 | 0.127733 | 0.019644 | 0.008581 | 377.837 MiB |
+| SSM FP32 candidate | 0.000457 | 0.025064 | 0.069383 | 0.005988 | 0.007772 | 384.618 MiB |
+| TRI-HAR FP64 original | 0.001477 | 1.604077 | 3.576142 | 0.018581 | 0.009179 | 1,776.212 MiB |
+| TRI-HAR FP64 candidate | 0.002897 | 1.541211 | 3.564612 | 0.018391 | 0.007082 | 1,776.909 MiB |
+| TRI-HAR saved activations | 0.001188 | 3.609669 | 2.567440 | 0.018335 | 0.006618 | 11,411.703 MiB |
+
+The saved-activation allocation was about 11.97 GB decimal of the A2000’s 12 GB class capacity and completed without OOM, leaving little headroom. Its forward time rose while backward time fell; total step time did not improve in this single trial. Do not enable it for production from this diagnostic alone.
+
+Cold/warm caveat: these are single sequential trials, not warmed repeats. SSM original forward time (0.289 s) is far above candidate (0.025 s), consistent with cold-start/cache effects; therefore the apparent phase speedup is not a reliable steady-state comparison. TRI-HAR original/candidate are closer, but still one observation each. The combined finite check reduced the measured finite-check phase slightly, but no production change is justified from this sample. Before adoption, request a warmed repeat, then require full source-validation parity/replay and exact recovery evidence. No repeat or training was run here.
