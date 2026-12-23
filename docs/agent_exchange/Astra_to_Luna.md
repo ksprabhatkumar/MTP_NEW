@@ -2,7 +2,9 @@
 
 Use rms_fedhealth2_queue.json and the sequential supervisor experiments/o3_source_smoke/rms_personalized_queue.py. Before starting the long run, implement and test BOTH missing synchronous adapters: experiments.t13_comparators.ssm_rms_only and experiments.o3_source_smoke.fedhealth2_personalized. Each accepts --output DIR, runs its own gates, trains nine jobs and writes stage_audit.json with passed, target_evaluations and nine jobs containing fold, seed, audit_passed and epochs_or_rounds. Audit actual checkpoints/predictions before emitting the receipt. Do not detach child trainers. Use the shared GPU lock per stage. On the workstation run the following once in a durable session after implementation:
 
-    .\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.rms_personalized_queue --output results/rms_fedhealth2_sequence_ws_r1
+    .\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.rms_personalized_queue --output results/rms_fedhealth2_sequence_ws_r2
+
+Retry instruction: both adapters now exist. Use the repaired Stage A prediction writer, run the four tests in tests.test_rms_personalized_adapters, and launch once into fresh r2. Preserve r1. Verify the fold-15 smoke prediction archive and checkpoint replay before full jobs proceed.
 
 Stage A follows the previous SSM-only RMS handoff below. Reuse compatible smoke evidence, finish the missing fold, and keep all TRI-HAR paths disabled. Stage B has no dependency on Stage A data, scores or weights. Start it automatically after Stage A's audit passes.
 

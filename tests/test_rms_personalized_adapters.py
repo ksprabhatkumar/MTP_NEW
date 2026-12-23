@@ -1,15 +1,28 @@
 import unittest
+import tempfile
+from pathlib import Path
 
 import numpy as np
 import torch
 
-from experiments.t13_comparators.ssm_rms_only import fit_scales
+from experiments.t13_comparators.ssm_rms_only import fit_scales, _save_predictions
 from experiments.o3_source_smoke.fedhealth2_personalized import (
     derive_personal_weights, personalize_snapshot,
 )
 
 
 class RmsStageAdapterTests(unittest.TestCase):
+    def test_first_and_subsequent_best_predictions(self):
+        part = dict(subjects=[16], recordings=['ideal'], window_starts=[0], scenarios=['ideal'])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'predictions' / 'source_validation_ideal.npz'
+            for logits in (np.array([[1., 0.]]), np.array([[0., 2.]])):
+                _save_predictions(path, part, logits, np.array([1]))
+                with np.load(path, allow_pickle=False) as saved:
+                    for key, expected in dict(part, labels=[1], logits=logits,
+                                              predictions=logits.argmax(-1)).items():
+                        np.testing.assert_array_equal(saved[key], expected)
+
     def test_rms_is_uncentered_and_masked_per_location_and_modality(self):
         raw = torch.zeros((2, 2, 9, 6), dtype=torch.float32)
         raw[..., 0:3] = 3

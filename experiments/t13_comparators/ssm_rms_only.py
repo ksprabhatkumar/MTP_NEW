@@ -133,6 +133,8 @@ def _config(fold, seed, epochs=ROUNDS, stage='full'):
 
 
 def _save_predictions(path, part, logits, labels):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(path, logits=logits, labels=labels, predictions=logits.argmax(-1),
                         subjects=part['subjects'], recordings=part['recordings'],
                         window_starts=part['window_starts'], scenarios=part['scenarios'])
