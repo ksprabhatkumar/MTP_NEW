@@ -842,3 +842,7 @@ Preserved failed r1. All 11 tests passed. Ran only `python -u -m experiments.o3_
 ## Uniform-peer full queue r1 - LAUNCHED - 2026-12-24
 
 All 13 tests passed. Started `python -u -m experiments.o3_source_smoke.uniform_peer_full` once in fresh `results/fedhealth2_uniform_peer_full_ws_r1`. Runner PID 57416; first job fold 2 seed 13, heartbeat round 1/31. Reuses the passed uniform smoke and archived similarity/FedBN controls. Queue is sequential and source-only; target evaluations remain zero. TRI-HAR paused, targets closed, T08 open.
+
+## Permuted-peer smoke r1 - COMPLETE - 2026-12-24
+
+All 17 tests passed. The output folder was absent, so ran the authorized python -u -m experiments.o3_source_smoke.permuted_peer_smoke once. Receipt esults/fedhealth2_permuted_peer_smoke_ws_r1/smoke_audit.json passed: 5 rounds, 15/15 round-four receivers, 13 known-client replay checks, 0 full jobs and 0 target evaluations. Elapsed 376.93700000003446 seconds; current folder artifacts: 37 files, 63378184 bytes. Preserved all output. Stop for full-run approval; no full queue launched. Targets closed, TRI-HAR paused and T08 open.
