@@ -794,3 +794,39 @@ Stage B stopped without retry: CalledProcessError(1, ['C:\\Users\\Test\\Desktop\
 ## FedHealth2 personalized Stage B - failure details - 2026-12-24
 
 All six adapter tests passed before launch. The Stage A r2 receipt and Stage B reference preflight passed. The 5-round fold-2/seed-13 smoke wrote `smoke/fold_02_seed_13/latest.pt`, `recovery_round4.pt`, `recovery_round5.pt`, and `rounds.jsonl`. Smoke replay then failed while writing `smoke/fold_02_seed_13/predictions/client_01.npz`: `FileNotFoundError` because the `predictions/` parent directory was absent when `_audit_personalized_smoke` called `common.evaluate_part`. The smoke/replay gate therefore did not pass; no smoke audit or recovery receipt was produced, and **0 of 9 full personalized jobs started**. Root `status.json` is `stopped`, `completed_jobs: 0`, `target_evaluations: 0`. Supervisor PID 47272 and stage PID 40424 were confirmed exited. Partial smoke and preflight evidence is preserved in `results/fedhealth2_personalized_ws_r3`; r1 and r2 remain preserved. No retry or code change was made. TRI-HAR remains paused, targets closed, T08 open.
+
+## FedHealth2 personalized Stage B r4 - launch - 2026-12-24
+
+The full seven-test adapter suite and the fresh-directory replay regression both passed. The r2 Stage A receipt passed validation; r2 is stopped with only `ssm_rms` complete. r3 is stopped with zero full jobs and zero target evaluations. r4 was confirmed absent. No Python trainer process was active. The RTX A2000 reported 5% utilization and 747 MiB/12282 MiB allocated (desktop/system GPU contexts visible; no Python trainer). Starting the authorized Stage B-only wrapper once. It reuses Stage A and will stop unless the reference, source checks, five-round GPU recovery and prediction replay pass. TRI-HAR remains paused; targets closed; T08 open.
+
+r4 live update: runner PID 13836 is in `preflight` in `results/fedhealth2_personalized_ws_r4/status.json`; expected jobs = 9, completed jobs = 0, target evaluations = 0. Source checks and five-round recovery/replay are still in progress. No full personalized job is reported as started yet.
+
+r4 gate transition: `results/fedhealth2_personalized_ws_r4/status.json` now reports `state: running`, `gates_passed: true`, `current_job: fold_02_seed_13`, `completed_jobs: 0`, and `target_evaluations: 0`. `smoke_audit.json` and the smoke independent replay audit are present. The runner is now proceeding with the nine personalized jobs under the remaining shared deadline; this is the first full-job startup.
+
+r4 startup verification: full job `fold_02_seed_13` is training. `heartbeat.json` advanced to round 2/31 at 1798084655.86 under PID 13836; `latest.pt` was written/updated (28,731,305 bytes at 09:27:35). Root status remains `running`, jobs completed = 0, target evaluations = 0. GPU was active (50%, 1470 MiB, 89 C) during the sampled step.
+
+r4 progress: `fold_02_seed_13` completed all 31 rounds. Its `best.pt`, `latest.pt`, `metrics.json`, `job_summary.json`, and `independent_audit.json` are present; root status advanced to `completed_jobs: 1` and `current_job: fold_02_seed_29`. Target evaluations remain zero. The sequential queue continues under PID 13836.
+
+r4 progress: `fold_02_seed_29` completed 31 rounds and has `best.pt`, `latest.pt`, and `independent_audit.json`. Root status advanced to 2/9 completed and `current_job: fold_02_seed_47`. Target evaluations remain zero; queue PID 13836 continues sequentially.
+
+Session note: this is a foreground long-running runner in the durable PowerShell command session, not a detached Windows process. Leave PID 13836 running. Current heartbeat for `fold_02_seed_47` is round 10/31; root status is 2/9 complete and target evaluations = 0.
+
+r4 progress: `fold_02_seed_47` completed all 31 rounds and passed its independent audit; best/latest checkpoints are present. Root status advanced to 3/9 completed and `current_job: fold_05_seed_13`, whose heartbeat started at round 1/31. Target evaluations remain zero; queue PID 13836 continues.
+
+r4 progress: `fold_05_seed_13` completed 31 rounds and passed its independent audit; best/latest checkpoints are present. Root status advanced to 4/9 completed and `current_job: fold_05_seed_29`, heartbeat round 1/31. Target evaluations remain zero; PID 13836 continues sequentially.
+
+r4 progress: `fold_05_seed_29` completed 31 rounds and passed its independent audit; best/latest checkpoints are present. Root status advanced to 5/9 completed and `current_job: fold_05_seed_47`, heartbeat round 1/31. Target evaluations remain zero; PID 13836 continues.
+
+r4 progress: `fold_05_seed_47` completed 31 rounds and passed its independent audit; best/latest checkpoints are present. Root status advanced to 6/9 completed and `current_job: fold_15_seed_13`, heartbeat round 1/31. Target evaluations remain zero; PID 13836 continues sequentially.
+
+r4 progress: `fold_15_seed_13` completed 31 rounds and passed its independent audit; best/latest checkpoints are present. Root status advanced to 7/9 completed and `current_job: fold_15_seed_29`, heartbeat round 1/31. Target evaluations remain zero; PID 13836 continues sequentially.
+
+r4 progress: `fold_15_seed_29` completed 31 rounds and passed its independent audit; best/latest checkpoints are present. Root status advanced to 8/9 completed and `current_job: fold_15_seed_47`, heartbeat round 2/31. Target evaluations remain zero; PID 13836 continues.
+
+## FedHealth2 personalized Stage B r4 - COMPLETE - 2026-12-24
+
+All seven tests in `tests.test_rms_personalized_adapters` passed; the fresh-directory prediction replay regression also passed individually. The Stage A receipt was reused and revalidated from `results/rms_fedhealth2_sequence_ws_r2/ssm_rms/stage_audit.json`. The r3 failure was preserved; r4 was fresh. The Stage B source reference preflight, five-round GPU recovery, smoke prediction replay and independent smoke audit passed before full training began.
+
+The Stage B-only wrapper was run once from the project root. It invoked `python -u -m experiments.o3_source_smoke.fedhealth2_personalized --output results/fedhealth2_personalized_ws_r4`, under runner PID 13836, and completed with exit code 0. All nine personalized jobs ran sequentially for 31 rounds each and passed their independent audits. Final `status.json` says `state: complete`, `completed_jobs: 9`, `expected_jobs: 9`, `gates_passed: true`, and `target_evaluations: 0`. Final read-only verification confirmed nine independent audit files, nine best/latest checkpoint pairs, 31 round records per job, the passing stage receipt, and passing smoke audit. The wrapper reported 58,315.25 seconds remaining at completion. Runner PID 13836 exited after completion.
+
+Outputs are preserved under `results/fedhealth2_personalized_ws_r4`; Stage A remains reused from r2; r1, r2 and failed r3 evidence remain preserved. TRI-HAR remains paused, targets closed and T08 open.
