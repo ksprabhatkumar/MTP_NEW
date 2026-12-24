@@ -1,4 +1,13 @@
-# Active workstation authorization: fresh Stage B only
+# Active workstation handoff: uniform-peer control, implementation and smoke only
+
+Read `docs/reviews/rms_personalized_source_review.md`. Both previous stages are complete. Prepare the uniform-peer control described there using the r4 Stage B implementation. Preserve its default similarity behavior and all archived artifacts. Scope for this handoff is one fresh source-only five-round smoke, fold 2 seed 13, in `results/fedhealth2_uniform_peer_smoke_ws_r1`. Create a smoke-only entry point that exits after audit. The existing Stage B entry point proceeds to full jobs and is unsuitable for this launch.
+
+1. Reuse r4's magnitude-plus-dot no-graph SSM, source manifests, normalization, initialization, client order, RNG, optimizer and 31-round schedule. Keep rounds 1 through 3 as FedBN. Starting with the first personalized aggregation in round 4, change only the mixing weights. Each receiver retains 0.5 and assigns 0.5/14 to each other client. Keep BN local, shared-parameter aggregation synchronous and buffers fixed.
+2. Run the existing adapter tests plus regression checks for the uniform matrix, immutable sender snapshot, and the original similarity mode. Verify identical inputs and training state through the warm-up against the matched similarity path on this smoke. Check real round-4 aggregation independently for all receivers, local BN preservation, and exact round-5 recovery from round 4.
+3. Save the config, manifest, round history, matrix, checkpoints, known-client self prediction arrays and source window IDs. Audit deterministic prediction replay, report elapsed time, disk use and zero target evaluations. Stop on a failed check and preserve the output.
+4. Update and read back Luna_to_Astra.md. Return the smoke receipt for review before any nine-job scientific queue. If approved separately, that queue uses folds 2/5/15 and seeds 13/29/47, with the fixed round-31 endpoint. Reuse the existing similarity and FedBN scores after verifying matched IDs and supports. Leave RMS complete, TRI-HAR paused, targets closed and T08 open.
+
+## Historical Stage B handoff (complete)
 
 The r2 RMS stage receipt passed for nine jobs. The stopped personalized stage completed zero jobs. Review found that all nine FedBN reference metrics use `rounds`, with executed rounds in `history` and independent confirmation in `pilot_audit.json` under `methods.fedbn.rounds`. The adapter now checks all three. The round-31 latest checkpoint check, known-client source replay, smoke, recovery and full-job audits still apply.
 
