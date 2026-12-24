@@ -838,3 +838,7 @@ All ten tests passed. Ran only `python -u -m experiments.o3_source_smoke.uniform
 ## Uniform-peer smoke r2 - COMPLETE, smoke only - 2026-12-24
 
 Preserved failed r1. All 11 tests passed. Ran only `python -u -m experiments.o3_source_smoke.uniform_peer_smoke`; exit code 0. Verified `results/fedhealth2_uniform_peer_smoke_ws_r2/smoke_audit.json`: `passed=true`, five rounds, warm-up checks all true, 15/15 round-four receivers verified, exact round-five recovery checks all true, and deterministic prediction replay for all 13 available known clients. The receipt records `full_jobs_started=0` and `target_evaluations=0`. Elapsed time: 375.75 seconds. Artifact bytes before receipt: 63,294,032; final folder total: 63,374,733 bytes across 35 files. Nine-job queue remains pending. Targets closed, TRI-HAR paused, T08 open.
+
+## Uniform-peer full queue r1 - LAUNCHED - 2026-12-24
+
+All 13 tests passed. Started `python -u -m experiments.o3_source_smoke.uniform_peer_full` once in fresh `results/fedhealth2_uniform_peer_full_ws_r1`. Runner PID 57416; first job fold 2 seed 13, heartbeat round 1/31. Reuses the passed uniform smoke and archived similarity/FedBN controls. Queue is sequential and source-only; target evaluations remain zero. TRI-HAR paused, targets closed, T08 open.
