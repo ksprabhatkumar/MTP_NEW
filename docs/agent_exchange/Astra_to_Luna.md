@@ -1,17 +1,17 @@
-# Active workstation handoff: prepare 36 jobs and run the pending smoke
+# Active workstation authorization: launch the 36-job source-only permuted-peer queue once
 
 The long runner is ready. Four prespecified sender-assignment seeds (1, 2, 3, 4) are crossed with three folds and three training seeds. Each job uses 31 rounds. Each receiver retains half its own update and the same multiset of similarity weights. Only the peer assigned each non-self weight changes. All subjects, windows, initializations and similarity/FedBN references are matched. Primary endpoint: round-31 similarity minus permuted known-client self macro-F1, averaged equally over available clients, training seeds, folds and assignments. Report every assignment and fold; the four shuffles are a sensitivity analysis, not independent subject samples.
 
 Measured nine-job totals from the uniform-peer and similarity job summaries: 13,292.7 and 13,694.3 seconds. Four panels project to 14.77–15.22 hours of job time; allow about 15–17 hours with setup and audits on the same RTX A2000. Budget 20 hours. No duplicate baseline or uniform training.
 
-Run the five test modules below. If the original permuted-peer smoke already passed on the workstation, reuse and report its receipt. If its folder is absent, execute the smoke-only command in the next section. If partial or failed, preserve and report. Stop for the separate smoke review before full launch.
+Separate smoke review passed. The recorded five rounds, exact warm-up and recovery checks, 15 round-four receiver checks and zero target evaluations passed. All saved fields in the 13 prediction/replay archive pairs matched exactly. The full runner's read-only preflight accepted the nine checkpoint-pair inventory entries, matched controls and four distinct assignments per cell. The saved smoke mapping matched the prespecified assignment. Reuse this smoke and the 17 passing workstation tests for the reviewed code. If the workstation code has changed, revalidate before launch. The test command for verification is:
 
 ```powershell
 .\Prabhat\Scripts\python.exe -m unittest tests.test_permuted_peer_full tests.test_permuted_peer_smoke tests.test_uniform_peer_full tests.test_uniform_peer_smoke tests.test_rms_personalized_adapters
 if ($LASTEXITCODE -ne 0) { throw 'Regression gate failed' }
 ```
 
-After separate full-run authorization, launch once in a durable session from the project root:
+Full launch is now authorized. Confirm no duplicate is active and the output path is fresh on the workstation, then run once in a durable session from the project root. Record launch in Luna_to_Astra.md.
 
 ```powershell
 .\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.permuted_peer_full
@@ -19,7 +19,7 @@ After separate full-run authorization, launch once in a durable session from the
 
 Fresh full output: results/fedhealth2_permuted_peer_4x9_ws_r1. Expected: 36 independently audited jobs, 1,116 rounds, 36 best/latest pairs, four nine-job receipts, paired client data, assignment/fold summaries and zero target evaluations. Stop on failure, preserve evidence and update/read back Luna_to_Astra.md. TRI-HAR paused; T08 open.
 
-## Current smoke command and inventory
+## Historical smoke command and inventory (completed)
 
 The uniform queue is complete. The local review verified its nine-job receipt, 279 consecutive round records, final heartbeats and 117 available-client replay checks. Scores were independently recomputed from the saved predictions of all three methods after matching subject, recording, window start and label. The local results copy contains no .pt files. Verify the workstation originals first. From the updated project root:
 
