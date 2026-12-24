@@ -368,7 +368,7 @@ def _baseline_compare(fold, seed, output):
             'scores': scores, 'target_evaluations': 0}
 
 
-def _run_job(job, fold, output, baseline, *, uniform_reference=None):
+def _run_job(job, fold, output, baseline, *, uniform_reference=None, permutation_seed=None):
     job_started = time.time()
     job_dir = output / 'jobs' / f'fold_{job["fold"]:02d}_seed_{job["seed"]}'
     job_dir.mkdir(parents=True, exist_ok=False)
@@ -382,6 +382,12 @@ def _run_job(job, fold, output, baseline, *, uniform_reference=None):
     if uniform_reference is not None:
         from .uniform_peer_smoke import audit_round_four, uniform_weights
         cfg.update(experiment='uniform_peer_control', method='uniform_peer')
+    if permutation_seed is not None:
+        if uniform_reference is None:
+            raise ValueError('Permuted control requires a matched similarity reference')
+        from .permuted_peer_smoke import audit_receivers, reassign
+        audit_round_four = audit_receivers
+        cfg.update(experiment='permuted_peer_control', method='permuted_peer', permutation_seed=permutation_seed)
     ctx = _new_context(fold, job['seed'])
     initial_digest = common.state_digest(ctx['initial'])
     atomic_json(job_dir / 'config.json', cfg)
@@ -398,7 +404,8 @@ def _run_job(job, fold, output, baseline, *, uniform_reference=None):
         if read_manifest(job_dir) != read_manifest(uniform_reference):
             raise ValueError(f'Source manifest differs at {job_dir}')
     atomic_json(job_dir / 'personalization.json', {
-        'rule': ('half self and equal peer weights after three FedBN rounds' if uniform_reference is not None
+        'rule': ('half self and permuted BN-similarity peer weights' if permutation_seed is not None
+                 else 'half self and equal peer weights after three FedBN rounds' if uniform_reference is not None
                  else 'fixed matrix from encoder BN running means and variances after three ordinary FedBN rounds'),
         'self_weight': SELF_WEIGHT, 'client_order': ctx['subjects'], 'warmup_rounds': WARMUP})
     history = []
@@ -412,7 +419,7 @@ def _run_job(job, fold, output, baseline, *, uniform_reference=None):
         round_times.append(elapsed)
         row = {'round': round_number, 'client_train': stats, 'seconds': elapsed,
                'aggregation': 'FedBN' if round_number <= WARMUP else (
-                   'uniform_peer' if uniform_reference is not None else 'personalized_fedhealth2'),
+                   cfg['method'] if uniform_reference is not None else 'personalized_fedhealth2'),
                'target_evaluations': 0}
         if round_number == WARMUP:
             if uniform_reference is not None:
@@ -420,7 +427,11 @@ def _run_job(job, fold, output, baseline, *, uniform_reference=None):
                 if reference['subjects'] != ctx['subjects'] or len(ctx['subjects']) != 15:
                     raise ValueError('Warm-up client order differs')
                 np.testing.assert_array_equal(ctx['weights'], reference['weights'])
-                ctx['weights'] = uniform_weights(15)
+                if permutation_seed is None:
+                    ctx['weights'] = uniform_weights(15)
+                else:
+                    ctx['weights'], mapping = reassign(ctx['weights'], ctx['subjects'], permutation_seed)
+                    atomic_json(job_dir / 'peer_assignment.json', mapping)
                 ctx['distances'] = None
             atomic_json(job_dir / 'client_weights.json', {
                 'subjects': ctx['subjects'], 'self_weight': SELF_WEIGHT,

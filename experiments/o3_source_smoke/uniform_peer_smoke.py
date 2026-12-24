@@ -46,7 +46,7 @@ def audit_round_four(ctx, senders):
                 raise ValueError(f'Client {subject} changed local state {key}')
 
 
-def _smoke(output):
+def _smoke(output, *, peer_mapping=None, receiver_audit=audit_round_four):
     fold = load_fold(2, 'mag_dot')
     reference = _new_context(fold, 13)
     manifest = dict(fold=2, seed=13, validation_subject=fold['validation_subject'],
@@ -68,7 +68,7 @@ def _smoke(output):
     if len(ctx['subjects']) != 15 or ctx['subjects'] != archived['subjects']:
         raise ValueError('Client identities differ')
     for r in (1, 2, 3, 4, 5):
-        stats = _round_step(ctx, r, aggregation_audit=audit_round_four if r == 4 else None)
+        stats = _round_step(ctx, r, aggregation_audit=receiver_audit if r == 4 else None)
         common.save_jsonl(output / 'rounds.jsonl', dict(round=r, client_train=stats))
         if r == 3:
             checks = _ctx_exact(warm, _snapshot_context(ctx))
@@ -76,7 +76,11 @@ def _smoke(output):
                 raise RuntimeError(f'Warm-up parity failed: {checks}')
             atomic_json(output / 'warmup_audit.json', dict(passed=True, comparisons=checks))
             del warm
-            ctx['weights'] = uniform_weights(15)
+            if peer_mapping is None:
+                ctx['weights'] = uniform_weights(15)
+            else:
+                ctx['weights'], mapping = peer_mapping(ctx['weights'], ctx['subjects'])
+                atomic_json(output / 'peer_assignment.json', mapping)
             ctx['distances'] = None
             atomic_json(output / 'weights.json', dict(subjects=ctx['subjects'], weights=ctx['weights'].tolist()))
         if r == 4:

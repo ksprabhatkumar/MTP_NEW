@@ -1,4 +1,40 @@
-# Active workstation authorization: full uniform-peer source-only ablation
+# Active workstation handoff: prepare 36 jobs and run the pending smoke
+
+The long runner is ready. Four prespecified sender-assignment seeds (1, 2, 3, 4) are crossed with three folds and three training seeds. Each job uses 31 rounds. Each receiver retains half its own update and the same multiset of similarity weights. Only the peer assigned each non-self weight changes. All subjects, windows, initializations and similarity/FedBN references are matched. Primary endpoint: round-31 similarity minus permuted known-client self macro-F1, averaged equally over available clients, training seeds, folds and assignments. Report every assignment and fold; the four shuffles are a sensitivity analysis, not independent subject samples.
+
+Measured nine-job totals from the uniform-peer and similarity job summaries: 13,292.7 and 13,694.3 seconds. Four panels project to 14.77–15.22 hours of job time; allow about 15–17 hours with setup and audits on the same RTX A2000. Budget 20 hours. No duplicate baseline or uniform training.
+
+Run the five test modules below. If the original permuted-peer smoke already passed on the workstation, reuse and report its receipt. If its folder is absent, execute the smoke-only command in the next section. If partial or failed, preserve and report. Stop for the separate smoke review before full launch.
+
+```powershell
+.\Prabhat\Scripts\python.exe -m unittest tests.test_permuted_peer_full tests.test_permuted_peer_smoke tests.test_uniform_peer_full tests.test_uniform_peer_smoke tests.test_rms_personalized_adapters
+if ($LASTEXITCODE -ne 0) { throw 'Regression gate failed' }
+```
+
+After separate full-run authorization, launch once in a durable session from the project root:
+
+```powershell
+.\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.permuted_peer_full
+```
+
+Fresh full output: results/fedhealth2_permuted_peer_4x9_ws_r1. Expected: 36 independently audited jobs, 1,116 rounds, 36 best/latest pairs, four nine-job receipts, paired client data, assignment/fold summaries and zero target evaluations. Stop on failure, preserve evidence and update/read back Luna_to_Astra.md. TRI-HAR paused; T08 open.
+
+## Current smoke command and inventory
+
+The uniform queue is complete. The local review verified its nine-job receipt, 279 consecutive round records, final heartbeats and 117 available-client replay checks. Scores were independently recomputed from the saved predictions of all three methods after matching subject, recording, window start and label. The local results copy contains no .pt files. Verify the workstation originals first. From the updated project root:
+
+```powershell
+.\Prabhat\Scripts\python.exe -m unittest tests.test_permuted_peer_smoke tests.test_uniform_peer_full tests.test_uniform_peer_smoke tests.test_rms_personalized_adapters
+if ($LASTEXITCODE -ne 0) { throw 'Regression gate failed' }
+.\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.permuted_peer_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Preserve failure evidence and stop' }
+```
+
+Expect 15 tests. Launch once in fresh results/fedhealth2_permuted_peer_smoke_ws_r1. The entry point first loads all nine original best/latest pairs and checks identity and round history. A missing or invalid pair stops execution before training. Use only the five-round fold-2 seed-13 smoke. Verify warm-up against r4, record the frozen peer assignment, check 15 receiver updates, exact recovery and replay for 13 known clients. Update and read back Luna_to_Astra.md. No new full queue authorization. Keep targets closed, TRI-HAR paused and T08 open.
+
+The control preserves each receiver's weight distribution and self-weight but reassigns the peer weights using a fixed single-cycle shuffle per receiver, with PCG64 seed inputs [1, receiver ID]. No mapping is selected using outcomes. A future matched full contrast would be similarity minus reassigned weights at round 31. One mapping tests sensitivity to that assignment and is not a permutation significance test.
+
+## Completed uniform-peer full queue
 
 The r2 smoke passed. Execute only the new uniform-peer queue in a durable workstation session after syncing the code and confirming no trainer is active. Preserve all previous results. From the project root:
 
