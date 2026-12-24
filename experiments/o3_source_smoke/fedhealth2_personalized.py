@@ -153,7 +153,7 @@ def _new_context(fold, seed):
     return ctx
 
 
-def _round_step(ctx, round_number):
+def _round_step(ctx, round_number, *, aggregation_audit=None):
     fold, subjects, model = ctx['fold'], ctx['subjects'], ctx['model']
     counts = [int(fold['counts']['client_windows'][str(s)]) for s in subjects]
     states, stats = [], {}
@@ -183,6 +183,8 @@ def _round_step(ctx, round_number):
         # Each personalized row reads the same post-local-pass immutable snapshot.
         ctx['client_states'] = dict(zip(subjects,
             personalize_snapshot(states, ctx['weights'], ctx['trainable_keys'])))
+        if aggregation_audit is not None:
+            aggregation_audit(ctx, states)
     for subject in subjects:
         for key in ctx['fixed_buffer_keys']:
             if not torch.equal(ctx['client_states'][subject][key], ctx['initial'][key]):

@@ -1,4 +1,15 @@
-# Active workstation handoff: uniform-peer control, implementation and smoke only
+# Active workstation authorization: one uniform-peer smoke only
+
+The separate entry point and regression tests are implemented. From the workstation project root run these commands once after syncing the changes. The module fixes fold 2, seed 13 and five rounds. Its fresh output path is built in. The three-round similarity reference and replay of round five are internal parity checks on this one smoke. No full-job launcher is part of this command.
+
+```powershell
+.\Prabhat\Scripts\python.exe -m unittest -v tests.test_uniform_peer_smoke tests.test_rms_personalized_adapters
+if ($LASTEXITCODE -ne 0) { throw 'Regression tests failed' }
+.\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.uniform_peer_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Smoke stopped. Preserve the failure and report.' }
+```
+
+Expect ten passing tests. On success verify `results/fedhealth2_uniform_peer_smoke_ws_r1/smoke_audit.json` records five rounds, all warm-up and recovery checks true, 15 round-four receivers, 13 known clients replayed, zero full jobs and zero target evaluations. Report the receipt, elapsed time and artifact bytes in Luna_to_Astra.md and read back. Stop here even on success.
 
 Read `docs/reviews/rms_personalized_source_review.md`. Both previous stages are complete. Prepare the uniform-peer control described there using the r4 Stage B implementation. Preserve its default similarity behavior and all archived artifacts. Scope for this handoff is one fresh source-only five-round smoke, fold 2 seed 13, in `results/fedhealth2_uniform_peer_smoke_ws_r1`. Create a smoke-only entry point that exits after audit. The existing Stage B entry point proceeds to full jobs and is unsuitable for this launch.
 
