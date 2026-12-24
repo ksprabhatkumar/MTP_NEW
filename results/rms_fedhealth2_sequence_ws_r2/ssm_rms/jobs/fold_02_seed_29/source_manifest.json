@@ -1,0 +1,393 @@
+{
+  "fold": 2,
+  "validation_subject": 3,
+  "client_subjects": [
+    1,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "training_windows": 25038,
+  "validation_windows": 1607,
+  "training_window_ids_sha256_by_client": {
+    "1": "2d783a4067d06284b1be8c8fd8081b3cb12cc82fcb31c81c107e6696b73a4b11",
+    "4": "66775ad8f02c1e86edd5a322fddd07acb974a9499914d3e20b16ee65d39e3500",
+    "5": "9f0f129ed68daa8293b27af0ce9f3ad03f1d177c245cae672166e7a69283bdce",
+    "6": "ed4429689b67d3327c60fd49de93b2f98b798d829a3f33ce88bd57b885c655e8",
+    "7": "91b8d3684b6ace336bab7287747a4294ac8c4c51a0244ba23cf73253cf4be0b1",
+    "8": "7b00e442e99b1e7020d4eccbafdd8489ab1c15a2a0cfda841bd4b688d4bcc561",
+    "9": "5976ce39171f5553f8b45351f656473978f6f573c9bde079259761f30d7adb55",
+    "10": "c63c62751e22e61e6e8b415c411e8ca094cf6971543bdb4ae9733ea9bc931709",
+    "11": "4a4f39cf2c34d8c562116a06446f34b99120c931e8efc8e23da2242c6827e1ea",
+    "12": "8d89f8083978c0267b324cb327a65a971d740611351f2cb95f689b2c816fead1",
+    "13": "ec6e50de82daa81175a1066cd5b98c5018bec625c9b91b549da701e144a3c231",
+    "14": "979d703b3095c4babc336a50f276ca0a24b5dc8c0792539c728d70d004f30359",
+    "15": "8c19d12631c1851e069fa64c5ccf5ddc32926f9f3fd98dc162d0dcf6a5b6e9ee",
+    "16": "dd9b71b52464a0c4ea59df3ebb62a18769fc77d2bf2c40d77bcdf610209e3a9d",
+    "17": "ee0b3ec91efbbcd5e0a46a6e3414553736e27c5327363642572dfb4123e4bb34"
+  },
+  "validation_window_ids_sha256": "c7dd8c7f92456ec27fe78a3509fb7dfd063b1329cf97e523d9c4982ab8d1be15",
+  "source_access": [
+    {
+      "recording": "subject10_ideal.log",
+      "subject": 10,
+      "scenario": "ideal",
+      "role": "source_ideal_train",
+      "windows": 1879,
+      "sha256": "f5934b139ea8f782785ae8a75f36c59afe594622ff7df13d2b34cf2133b249a9"
+    },
+    {
+      "recording": "subject10_self.log",
+      "subject": 10,
+      "scenario": "self",
+      "role": "source_client_self",
+      "windows": 1862,
+      "sha256": "8ef3c516a752152c821bdd6e475ccd6bf787e2017899e8d79b48fa6edee29e3c"
+    },
+    {
+      "recording": "subject11_ideal.log",
+      "subject": 11,
+      "scenario": "ideal",
+      "role": "source_ideal_train",
+      "windows": 2053,
+      "sha256": "8239abfceaa4d5b204f022b7fba6a9daf6cc31832a81cd68150591940e5da01b"
+    },
+    {
+      "recording": "subject11_self.log",
+      "subject": 11,
+      "scenario": "self",
+      "role": "source_client_self",
+      "windows": 1716,
+      "sha256": "a71d873b3cddb7074615f783b7b08382225dca46d575f60e04b5a24899d44663"
+    },
+    {
+      "recording": "subject12_ideal.log",
+      "subject": 12,
+      "scenario": "ideal",
+      "role": "source_ideal_train",
+      "windows": 2043,
+      "sha256": "7f470549791d70b6d9b4c179b702a4d36329716e40c9552a8e81e7e46a1478fd"
+    },
+    {
+      "recording": "subject12_self.log",
+      "subject": 12,
+      "scenario": "self",
+      "role": "source_client_self",
+      "windows": 1631,
+      "sha256": "f9993825ead666beb6b271027484bdc9cdb16eb9506090718f9d4a70b3b069d7"
+    },
+    {
+      "recording": "subject13_ideal.log",
+      "subject": 13,
+      "scenario": "ideal",
+      "role": "source_ideal_train",
+      "windows": 2268,
+      "sha256": "8f387f4c362e891d787aebc461ec1d561e2021c9bee836acd077082dc6fd4b0a"
+    },
+    {
+      "recording": "subject14_ideal.log",
+      "subject": 14,
+      "scenario": "ideal",
+      "role": "source_ideal_train",
+      "windows": 1819,
+      "sha256": "2fe5fd1a0e0b5bbff80b4d889135fdb88c426c8ca760f8d2bacc70f7a7311458"
+    },
+    {
+      "recording": "subject14_self.log",
+      "subject": 14,
+      "scenario": "self",
+      "role": "source_client_self",
+      "windows": 1718,
+      "sha256": "5492fb74f7592ee21c1905345bf1eee940269522fc1442e656d33649246560da"
+    },
+    {
+      "recording": "subject15_ideal.log",
+      "subject": 15,
+      "scenario": "ideal",
+      "role": "source_ideal_train",
+      "windows": 1485,
+      "sha256": "9896ab937cf3adc784ef1eacd946d56bd9177f29a471d4ffa935e27fa5d73fc5"
+    },
+    {
+      "recording": "subject15_self.log",
+      "subject": 15,
+      "scenario": "self",
+      "role": "source_client_self",
+      "windows": 1737,
+      "sha256": "525751d6eb497cf3d8c03897fa80981d4547465ddc974a704f2fe903495e0be8"
+    },
+    {
+      "recording": "subject16_ideal.log",
+      "subject": 16,
+      "scenario": "ideal",
+      "role": "source_ideal_train",
+      "windows": 1759,
+      "sha256": "832ce94baf02ea1c695fa9353e61b15dfc47334368481bba61be59f5d85592dd"
+    },
+    {
+      "recording": "subject16_self.log",
+      "subject": 16,
+      "scenario": "self",
+      "role": "source_client_self",
+      "windows": 2055,
+      "sha256": "9273dc0cb68ca9fe666fd36228e8149a36afd3c7bb5db19454296656a42c3bae"
+    },
+    {
+      "recording": "subject17_ideal.log",
+      "subject": 17,
+      "scenario": "ideal",
+      "role": "source_ideal_train",
+      "windows": 1692,
+      "sha256": "c17d22fded9ab582baaeb7a095e25ea1389a5cd574047120502404ba08eb7d0c"
+    },
+    {
+      "recording": "subject17_self.log",
+      "subject": 17,
+      "scenario": "self",
+      "role": "source_client_self",
+      "windows": 1006,
+      "sha256": "5eafc6a3fa18394e7662912b435d8b5c4149e9d8e8fe447828cb03c0ea4eae38"
+    },
+    {
+      "recording": "subject1_ideal.log",
+      "subject": 1,
+      "scenario": "ideal",
+      "role": "source_ideal_train",
+      "windows": 1833,
+      "sha256": "f16690b5810f7df144b57c8c0803beb1fd9e062a4690bb4df1be27b0c21e4e9b"
+    },
+    {
+      "recording": "subject1_self.log",
+      "subject": 1,
+      "scenario": "self",
+      "role": "source_client_self",
+      "windows": 2005,
+      "sha256": "bcd0e4b135a37d903a8c1697aba72b16ad0f9d1db597c084c70c2030e5757e2c"
+    },
+    {
+      "recording": "subject3_ideal.log",
+      "subject": 3,
+      "scenario": "ideal",
+      "role": "source_validation_ideal",
+      "windows": 1607,
+      "sha256": "e2a366dc742ebd91cf0a7839f6fb7ebf048db486c70039e6af242851cb765dbf"
+    },
+    {
+      "recording": "subject4_ideal.log",
+      "subject": 4,
+      "scenario": "ideal",
+      "role": "source_ideal_train",
+      "windows": 1400,
+      "sha256": "4e174b109a4e319fcc3d72c49f8b71125d1094ffc2d6ccd28afd4fc6190d9af4"
+    },
+    {
+      "recording": "subject4_self.log",
+      "subject": 4,
+      "scenario": "self",
+      "role": "source_client_self",
+      "windows": 1823,
+      "sha256": "61027a92fd3408e166a94a9842207385ccf67eda89ac442466a383cf14093444"
+    },
+    {
+      "recording": "subject5_ideal.log",
+      "subject": 5,
+      "scenario": "ideal",
+      "role": "source_ideal_train",
+      "windows": 1859,
+      "sha256": "2b4e4d84dd7348cd5022abcb29dc0e1b5ef3bff94a4cd64a1bafad31740920e8"
+    },
+    {
+      "recording": "subject5_self.log",
+      "subject": 5,
+      "scenario": "self",
+      "role": "source_client_self",
+      "windows": 1891,
+      "sha256": "0b76fb1bdce07ee18d50f12690e02903a0bf33c99f0045a79dd24dce2f7921b0"
+    },
+    {
+      "recording": "subject6_ideal.log",
+      "subject": 6,
+      "scenario": "ideal",
+      "role": "source_ideal_train",
+      "windows": 1157,
+      "sha256": "da617ea43e471094c594826e3bdd6defef6352f19578d757b64e91c9fbdaf750"
+    },
+    {
+      "recording": "subject7_ideal.log",
+      "subject": 7,
+      "scenario": "ideal",
+      "role": "source_ideal_train",
+      "windows": 238,
+      "sha256": "4cc8c0f0cc60fc6f282f468f0adee4b838f12fea3ba0a0e017a5c257a4b42768"
+    },
+    {
+      "recording": "subject7_self.log",
+      "subject": 7,
+      "scenario": "self",
+      "role": "source_client_self",
+      "windows": 1696,
+      "sha256": "4201b4c89433453f38e3b8841a8200132ef03ba929ed09ddd292003479278e11"
+    },
+    {
+      "recording": "subject8_ideal.log",
+      "subject": 8,
+      "scenario": "ideal",
+      "role": "source_ideal_train",
+      "windows": 1674,
+      "sha256": "3f0e4923cf79b4fff597fe5d0e9937d5bfec201d03e4d2874c23152bd150342a"
+    },
+    {
+      "recording": "subject8_self.log",
+      "subject": 8,
+      "scenario": "self",
+      "role": "source_client_self",
+      "windows": 1688,
+      "sha256": "1686cf5119a5f1a9944f654506d6c4fb37311c04d54a9cef3cda97115bd6fb1c"
+    },
+    {
+      "recording": "subject9_ideal.log",
+      "subject": 9,
+      "scenario": "ideal",
+      "role": "source_ideal_train",
+      "windows": 1879,
+      "sha256": "c23c8c7f50a565b0bb1417735c16cce8da598754725f14168a72ca6f4ba26ec1"
+    },
+    {
+      "recording": "subject9_self.log",
+      "subject": 9,
+      "scenario": "self",
+      "role": "source_client_self",
+      "windows": 1901,
+      "sha256": "e22a4d955ee6e75bb323a40f40a22a34f1f1ef12032ccec15bb04ad875c20cea"
+    }
+  ],
+  "scales": [
+    [
+      6.695071048152414,
+      6.695071048152414,
+      6.695071048152414,
+      0.862433596177145,
+      0.862433596177145,
+      0.862433596177145
+    ],
+    [
+      7.389715404826919,
+      7.389715404826919,
+      7.389715404826919,
+      1.5701133563059977,
+      1.5701133563059977,
+      1.5701133563059977
+    ],
+    [
+      7.410432802365239,
+      7.410432802365239,
+      7.410432802365239,
+      1.5936766231501855,
+      1.5936766231501855,
+      1.5936766231501855
+    ],
+    [
+      8.92835716203394,
+      8.92835716203394,
+      8.92835716203394,
+      1.9123315642167038,
+      1.9123315642167038,
+      1.9123315642167038
+    ],
+    [
+      9.024327502499505,
+      9.024327502499505,
+      9.024327502499505,
+      1.9259105584308325,
+      1.9259105584308325,
+      1.9259105584308325
+    ],
+    [
+      7.573679968546205,
+      7.573679968546205,
+      7.573679968546205,
+      1.1559517212073025,
+      1.1559517212073025,
+      1.1559517212073025
+    ],
+    [
+      7.592867193301212,
+      7.592867193301212,
+      7.592867193301212,
+      1.1603364808175376,
+      1.1603364808175376,
+      1.1603364808175376
+    ],
+    [
+      7.974155378839871,
+      7.974155378839871,
+      7.974155378839871,
+      1.4066877476943516,
+      1.4066877476943516,
+      1.4066877476943516
+    ],
+    [
+      8.09881402968649,
+      8.09881402968649,
+      8.09881402968649,
+      1.4487582028961234,
+      1.4487582028961234,
+      1.4487582028961234
+    ]
+  ],
+  "scale_counts_available_instants": [
+    [
+      1251900,
+      1251900
+    ],
+    [
+      1251900,
+      1251900
+    ],
+    [
+      1251900,
+      1251900
+    ],
+    [
+      1251900,
+      1251900
+    ],
+    [
+      1251900,
+      1251900
+    ],
+    [
+      1251900,
+      1251900
+    ],
+    [
+      1251900,
+      1251900
+    ],
+    [
+      1251900,
+      1251900
+    ],
+    [
+      1251900,
+      1251900
+    ]
+  ],
+  "scale_formula": "sqrt(sum(x^2 over available ideal training instants and 3 axes)/(3 * available instants)); no centering",
+  "known_probe_max_abs_error": 8.881784197001252e-16,
+  "target_evaluations": 0,
+  "heldout_test_npz_opened": false,
+  "seed": 29,
+  "initial_state_sha256": "8f054c23ef51285bdb57a8a047e5dd1e75f6166a98ccbf859179bf53d3b092d6"
+}

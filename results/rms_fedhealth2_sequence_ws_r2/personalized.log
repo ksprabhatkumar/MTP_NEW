@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\o3_source_smoke\fedhealth2_personalized.py", line 603, in <module>
+    run(parser.parse_args().output)
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\o3_source_smoke\fedhealth2_personalized.py", line 508, in run
+    references[f'{f}:{seed}'] = _baseline_compare(
+                                ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\o3_source_smoke\fedhealth2_personalized.py", line 312, in _baseline_compare
+    raise RuntimeError(f'FedBN reference metrics are not an audited round-31 source run: {path}')
+RuntimeError: FedBN reference metrics are not an audited round-31 source run: C:\Users\Test\Desktop\prabhat\MTP_NEW\results\o3_ssm_source_pilot_31r_ws_r1\fold_02\fedbn

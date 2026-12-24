@@ -1,0 +1,122 @@
+{
+  "passed": true,
+  "target_evaluations": 0,
+  "jobs": [
+    {
+      "fold": 2,
+      "seed": 13,
+      "audit_passed": true,
+      "epochs_or_rounds": 31,
+      "best_macro_f1": 0.9387301766119357,
+      "final_macro_f1": 0.9325311165216896
+    },
+    {
+      "fold": 2,
+      "seed": 29,
+      "audit_passed": true,
+      "epochs_or_rounds": 31,
+      "best_macro_f1": 0.9348204323992635,
+      "final_macro_f1": 0.9289872392479096
+    },
+    {
+      "fold": 2,
+      "seed": 47,
+      "audit_passed": true,
+      "epochs_or_rounds": 31,
+      "best_macro_f1": 0.9237152252956683,
+      "final_macro_f1": 0.9200502297365378
+    },
+    {
+      "fold": 5,
+      "seed": 13,
+      "audit_passed": true,
+      "epochs_or_rounds": 31,
+      "best_macro_f1": 0.9849024518501908,
+      "final_macro_f1": 0.9773180145824307
+    },
+    {
+      "fold": 5,
+      "seed": 29,
+      "audit_passed": true,
+      "epochs_or_rounds": 31,
+      "best_macro_f1": 0.9869194635022932,
+      "final_macro_f1": 0.9765467380173263
+    },
+    {
+      "fold": 5,
+      "seed": 47,
+      "audit_passed": true,
+      "epochs_or_rounds": 31,
+      "best_macro_f1": 0.9852105790501203,
+      "final_macro_f1": 0.9734446441409528
+    },
+    {
+      "fold": 15,
+      "seed": 13,
+      "audit_passed": true,
+      "epochs_or_rounds": 31,
+      "best_macro_f1": 0.9658510996270304,
+      "final_macro_f1": 0.9648820222071489
+    },
+    {
+      "fold": 15,
+      "seed": 29,
+      "audit_passed": true,
+      "epochs_or_rounds": 31,
+      "best_macro_f1": 0.945426859049138,
+      "final_macro_f1": 0.933551870587834
+    },
+    {
+      "fold": 15,
+      "seed": 47,
+      "audit_passed": true,
+      "epochs_or_rounds": 31,
+      "best_macro_f1": 0.963923659267217,
+      "final_macro_f1": 0.9602739215554037
+    }
+  ],
+  "smoke": [
+    {
+      "fold": 2,
+      "seed": 13,
+      "reused": true,
+      "epochs_or_rounds": 4,
+      "audit_passed": true,
+      "audit_path": "results\\tri_har_rms_source_ws_r2\\smoke\\ssm_none_clean__fold_02__seed_13",
+      "target_evaluations": 0
+    },
+    {
+      "fold": 5,
+      "seed": 13,
+      "reused": true,
+      "epochs_or_rounds": 4,
+      "audit_passed": true,
+      "audit_path": "results\\tri_har_rms_source_ws_r2\\smoke\\ssm_none_clean__fold_05__seed_13",
+      "target_evaluations": 0
+    },
+    {
+      "fold": 15,
+      "seed": 13,
+      "reused": false,
+      "epochs_or_rounds": 4,
+      "audit_passed": true,
+      "target_evaluations": 0
+    }
+  ],
+  "recovery": {
+    "passed": true,
+    "comparisons": {
+      "model": true,
+      "optimizer": true,
+      "scheduler": true,
+      "generator": true,
+      "rng": true
+    },
+    "target_evaluations": 0
+  },
+  "paired_summary": "paired_summary.json",
+  "disk_space": {
+    "free_bytes_before": 459649835008,
+    "free_bytes_after": 459876196352
+  }
+}

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\o3_source_smoke\rms_personalized_queue.py", line 96, in <module>
+    run(parser.parse_args().output)
+  File "C:\Users\Test\Desktop\prabhat\MTP_NEW\experiments\o3_source_smoke\rms_personalized_queue.py", line 61, in run
+    subprocess.run([sys.executable, '-u', '-m', module, '--output', str(output/name)],
+  File "C:\Users\Test\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\Prabhat\\Scripts\\python.exe', '-u', '-m', 'experiments.o3_source_smoke.fedhealth2_personalized', '--output', 'C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\rms_fedhealth2_sequence_ws_r2\\personalized']' returned non-zero exit status 1.

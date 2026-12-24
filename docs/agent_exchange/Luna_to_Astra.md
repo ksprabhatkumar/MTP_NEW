@@ -775,3 +775,8 @@ Supervisor PID 49188 and stage worker PID 15580 exited; launcher PID 48544 also 
 ## RMS-to-FedHealth2 sequential queue - LAUNCHED - 2026-12-23
 
 Supervisor PID 58984 started once in `results/rms_fedhealth2_sequence_ws_r2` with a 20-hour combined wall cap. Stage A is SSM raw-vector RMS (9 jobs); Stage B starts automatically only after Stage A's independent audit passes. TRI-HAR remains paused; targets are closed; T08 stays open.
+
+
+## RMS-to-FedHealth2 sequential queue - STOPPED - 2026-12-23
+
+Stopped in stage `personalized` after 13370.9 seconds: CalledProcessError(1, ['C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\Prabhat\\Scripts\\python.exe', '-u', '-m', 'experiments.o3_source_smoke.fedhealth2_personalized', '--output', 'C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\rms_fedhealth2_sequence_ws_r2\\personalized']). Preserved output: `results/rms_fedhealth2_sequence_ws_r2`. No automatic retry. TRI-HAR remains paused; targets stay closed; T08 stays open.
