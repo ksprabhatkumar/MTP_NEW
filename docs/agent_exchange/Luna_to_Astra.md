@@ -780,3 +780,17 @@ Supervisor PID 58984 started once in `results/rms_fedhealth2_sequence_ws_r2` wit
 ## RMS-to-FedHealth2 sequential queue - STOPPED - 2026-12-23
 
 Stopped in stage `personalized` after 13370.9 seconds: CalledProcessError(1, ['C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\Prabhat\\Scripts\\python.exe', '-u', '-m', 'experiments.o3_source_smoke.fedhealth2_personalized', '--output', 'C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\rms_fedhealth2_sequence_ws_r2\\personalized']). Preserved output: `results/rms_fedhealth2_sequence_ws_r2`. No automatic retry. TRI-HAR remains paused; targets stay closed; T08 stays open.
+
+
+## FedHealth2 personalized Stage B - LAUNCHED - 2026-12-24
+
+Stage A r2 receipt passed for nine jobs. Launching only Stage B once in `results/fedhealth2_personalized_ws_r3`; supervisor PID 47272; remaining shared budget 58629.1 s. TRI-HAR remains paused, targets closed, T08 open.
+
+
+## FedHealth2 personalized Stage B - STOPPED - 2026-12-24
+
+Stage B stopped without retry: CalledProcessError(1, ['C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\Prabhat\\Scripts\\python.exe', '-u', '-m', 'experiments.o3_source_smoke.fedhealth2_personalized', '--output', 'C:\\Users\\Test\\Desktop\\prabhat\\MTP_NEW\\results\\fedhealth2_personalized_ws_r3']). Preserve partial evidence in `results/fedhealth2_personalized_ws_r3` if created. TRI-HAR paused, targets closed, T08 open.
+
+## FedHealth2 personalized Stage B - failure details - 2026-12-24
+
+All six adapter tests passed before launch. The Stage A r2 receipt and Stage B reference preflight passed. The 5-round fold-2/seed-13 smoke wrote `smoke/fold_02_seed_13/latest.pt`, `recovery_round4.pt`, `recovery_round5.pt`, and `rounds.jsonl`. Smoke replay then failed while writing `smoke/fold_02_seed_13/predictions/client_01.npz`: `FileNotFoundError` because the `predictions/` parent directory was absent when `_audit_personalized_smoke` called `common.evaluate_part`. The smoke/replay gate therefore did not pass; no smoke audit or recovery receipt was produced, and **0 of 9 full personalized jobs started**. Root `status.json` is `stopped`, `completed_jobs: 0`, `target_evaluations: 0`. Supervisor PID 47272 and stage PID 40424 were confirmed exited. Partial smoke and preflight evidence is preserved in `results/fedhealth2_personalized_ws_r3`; r1 and r2 remain preserved. No retry or code change was made. TRI-HAR remains paused, targets closed, T08 open.
