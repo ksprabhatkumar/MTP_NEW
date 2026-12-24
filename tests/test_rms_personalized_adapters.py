@@ -1,4 +1,5 @@
 import unittest
+import json
 import tempfile
 from pathlib import Path
 
@@ -7,7 +8,7 @@ import torch
 
 from experiments.t13_comparators.ssm_rms_only import fit_scales, _save_predictions
 from experiments.o3_source_smoke.fedhealth2_personalized import (
-    derive_personal_weights, personalize_snapshot,
+    _baseline_path, _check_reference_record, derive_personal_weights, personalize_snapshot,
 )
 
 
@@ -37,6 +38,28 @@ class RmsStageAdapterTests(unittest.TestCase):
 
 
 class PersonalizedStageAdapterTests(unittest.TestCase):
+    def test_archived_fedbn_round_records(self):
+        for fold in (2, 5, 15):
+            for seed in (13, 29, 47):
+                with self.subTest(fold=fold, seed=seed):
+                    path = _baseline_path(fold, seed)
+                    metrics = json.loads((path / 'metrics.json').read_text())
+                    audit = json.loads((path.parents[1] / 'pilot_audit.json').read_text())
+                    _check_reference_record(metrics, audit, fold, seed, path)
+
+    def test_invalid_fedbn_records_stop(self):
+        path = _baseline_path(2, 13)
+        metrics = json.loads((path / 'metrics.json').read_text())
+        audit = json.loads((path.parents[1] / 'pilot_audit.json').read_text())
+        for changes in (dict(rounds=30), dict(rounds_executed=30), dict(target_evaluations=1),
+                        dict(method='fedavg'), dict(history=metrics['history'][:-1]),
+                        dict(history=[metrics['history'][1]] + metrics['history'][1:])):
+            with self.subTest(fields=list(changes)), self.assertRaises(RuntimeError):
+                _check_reference_record(dict(metrics, **changes), audit, 2, 13, path)
+        for changes in (dict(passed=False), dict(methods={}), dict(heldout_test_files_opened=True)):
+            with self.subTest(fields=list(changes)), self.assertRaises(RuntimeError):
+                _check_reference_record(metrics, dict(audit, **changes), 2, 13, path)
+
     def test_personal_weights_have_fixed_self_and_tie_semantics(self):
         subjects = [2, 5, 7]
         local = {'encoder.bn.running_mean', 'encoder.bn.running_var', 'encoder.bn.weight'}

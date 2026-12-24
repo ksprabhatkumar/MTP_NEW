@@ -296,6 +296,33 @@ def _evaluate_personalized(ctx, prediction_root):
     return rows, None
 
 
+def _check_reference_record(metrics, audit, fold, seed, path):
+    def require(condition, field):
+        if not condition:
+            raise RuntimeError(f'Invalid FedBN reference {field} at {path}')
+
+    require(metrics.get('method') == 'fedbn', 'method')
+    require(audit.get('passed') is True and audit.get('errors') == [], 'audit verdict')
+    require(audit.get('heldout_test_files_opened') is False, 'source-only audit')
+    for record in (metrics, audit):
+        require(record.get('fold') == fold and record.get('validation_subject') == VAL[fold],
+                'fold identity')
+        require(type(record.get('target_evaluations')) is int and record['target_evaluations'] == 0,
+                'target evaluation count')
+    if (fold, seed) != (2, 13) or 'seed' in audit:
+        require(audit.get('seed') == seed, 'audit seed')
+    require(metrics.get('rounds') == ROUNDS, 'metrics round count')
+    if 'rounds_executed' in metrics:
+        require(metrics['rounds_executed'] == ROUNDS, 'conflicting round counts')
+    history = metrics.get('history')
+    require(isinstance(history, list) and all(isinstance(row, dict) for row in history)
+            and [row.get('round') for row in history] == list(range(1, ROUNDS + 1)),
+            'executed round history')
+    method = audit.get('methods', {}).get('fedbn', {})
+    require(method.get('rounds') == ROUNDS and method.get('source_validation_prediction_replay_exact') is True,
+            'method-specific audit')
+
+
 def _baseline_compare(fold, seed, output):
     path = _baseline_path(fold['test_subject'], seed)
     if not (path / 'latest.pt').is_file() or not (path / 'metrics.json').is_file():
@@ -304,12 +331,8 @@ def _baseline_compare(fold, seed, output):
                else BASE_REMAINING / 'jobs' / f"fold_{fold['test_subject']:02d}_seed_{seed}" / 'pilot_audit.json')
     if not receipt.is_file(): raise FileNotFoundError(f'Matching FedBN audit missing: {receipt}')
     audit = json.loads(receipt.read_text(encoding='utf-8'))
-    if audit.get('passed') is not True or audit.get('target_evaluations') != 0:
-        raise RuntimeError(f'FedBN reference audit failed: {receipt}')
     base_metrics = json.loads((path / 'metrics.json').read_text(encoding='utf-8'))
-    if (base_metrics.get('method') != 'fedbn' or base_metrics.get('target_evaluations') != 0
-            or int(base_metrics.get('rounds_executed', -1)) != ROUNDS):
-        raise RuntimeError(f'FedBN reference metrics are not an audited round-31 source run: {path}')
+    _check_reference_record(base_metrics, audit, fold['test_subject'], seed, path)
     if not (fold['test_subject'] == 2 and seed == 13):
         manifest_path = path.parents[1] / 'source_manifest.json'
         manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
