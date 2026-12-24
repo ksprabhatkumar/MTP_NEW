@@ -2,23 +2,33 @@
 
 The r2 RMS stage receipt passed for nine jobs. The stopped personalized stage completed zero jobs. Review found that all nine FedBN reference metrics use `rounds`, with executed rounds in `history` and independent confirmation in `pilot_audit.json` under `methods.fedbn.rounds`. The adapter now checks all three. The round-31 latest checkpoint check, known-client source replay, smoke, recovery and full-job audits still apply.
 
-From the workstation project root, use the corrected adapter and its tests. Confirm the previous sequence has exited, the GPU is free and the r3 output does not exist. Preserve r1 and r2. Run the following in one durable PowerShell session. The wrapper subtracts the elapsed r2 sequence from the shared 20-hour budget and enforces the remaining wall time. Its sole training child is Stage B.
+Stage B r3 stopped during its first smoke prediction write. The shared evaluation writer now creates the requested prediction directory. From the original workstation checkout, verify the GPU is free and run the following once in a durable PowerShell session. Use fresh r4, preserve r1 through r3, and reuse the completed Stage A receipt. Run the Stage B source gates and five-round recovery/replay smoke before the nine full jobs. The wrapper charges r2 elapsed time and the r3 attempt against the shared budget.
 
 ```powershell
 .\Prabhat\Scripts\python.exe -m unittest -v tests.test_rms_personalized_adapters
 if ($LASTEXITCODE -ne 0) { throw 'Adapter tests failed' }
+.\Prabhat\Scripts\python.exe -m unittest tests.test_rms_personalized_adapters.PersonalizedStageAdapterTests.test_smoke_replay_writes_first_client_in_fresh_directory
+if ($LASTEXITCODE -ne 0) { throw 'Prediction writer regression missing or failed' }
 @'
 import json, os, subprocess, sys, time
 from pathlib import Path
 from experiments.o3_source_smoke.rms_personalized_queue import check_receipt
 
 previous = Path('results/rms_fedhealth2_sequence_ws_r2')
-fresh = Path('results/fedhealth2_personalized_ws_r3')
+failed = Path('results/fedhealth2_personalized_ws_r3')
+fresh = Path('results/fedhealth2_personalized_ws_r4')
 status = json.loads((previous / 'status.json').read_text())
 check_receipt(json.loads((previous / 'ssm_rms/stage_audit.json').read_text()))
 if fresh.exists() or status['state'] != 'stopped' or status['completed'] != ['ssm_rms']:
     raise RuntimeError('Unexpected output or prior sequence state')
-remaining = status['deadline_utc'] - status['finished_at']
+prior = json.loads((failed / 'status.json').read_text())
+if prior['state'] != 'stopped' or prior['completed_jobs'] != 0 or prior['target_evaluations'] != 0:
+    raise RuntimeError('Unexpected r3 state')
+# The original Windows directory creation time precedes the first stage gate.
+started = failed.stat().st_ctime
+if not status['finished_at'] <= started < prior['failed_at']:
+    started = status['finished_at']  # Conservative bound if the directory was copied.
+remaining = status['deadline_utc'] - status['finished_at'] - (prior['failed_at'] - started)
 if not 120 < remaining <= 20 * 3600:
     raise RuntimeError('Invalid remaining time budget')
 env = dict(os.environ, MTP_QUEUE_DEADLINE_UTC=str(time.time() + remaining))
@@ -29,7 +39,7 @@ check_receipt(json.loads((fresh / 'stage_audit.json').read_text()))
 if ($LASTEXITCODE -ne 0) { throw 'Stage B stopped. Preserve evidence and report.' }
 ```
 
-Confirm six tests ran including the nine archived references and rejection cases. Stop on any failed check. Record launch and completion or failure in Luna_to_Astra.md and read back. Keep targets closed, TRI-HAR paused and T08 open.
+Confirm all seven tests passed. Stop on any failed check. Record launch and completion or failure in Luna_to_Astra.md and read back. Keep targets closed, TRI-HAR paused and T08 open.
 
 ## Historical r2 authorization (completed or superseded)
 

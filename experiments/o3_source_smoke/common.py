@@ -225,6 +225,7 @@ def evaluate_part(model, part, device='cuda', save_path=None):
     metrics['loss'] = float(torch.nn.functional.cross_entropy(
         torch.from_numpy(logits), torch.from_numpy(labels)))
     if save_path is not None:
+        Path(save_path).parent.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(
             save_path, logits=logits, labels=labels, predictions=predictions,
             subjects=part['subjects'], recordings=part['recordings'],

@@ -7,6 +7,7 @@ import numpy as np
 import torch
 
 from experiments.t13_comparators.ssm_rms_only import fit_scales, _save_predictions
+from experiments.o3_source_smoke.common import evaluate_part
 from experiments.o3_source_smoke.fedhealth2_personalized import (
     _baseline_path, _check_reference_record, derive_personal_weights, personalize_snapshot,
 )
@@ -38,6 +39,27 @@ class RmsStageAdapterTests(unittest.TestCase):
 
 
 class PersonalizedStageAdapterTests(unittest.TestCase):
+    def test_smoke_replay_writes_first_client_in_fresh_directory(self):
+        class ReplayModel(torch.nn.Module):
+            def forward(self, inputs, availability):
+                return inputs, None
+
+        logits = torch.eye(33)[:2]
+        part = dict(x=logits, a=torch.ones(2, 9), y=torch.tensor([0, 1]),
+                    subjects=[1, 1], recordings=['self', 'self'],
+                    scenarios=['self', 'self'], window_starts=[0, 32])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'smoke' / 'fold_02_seed_13' / 'predictions' / 'client_01.npz'
+            self.assertFalse(path.parent.exists())
+            _, replay = evaluate_part(ReplayModel(), part, 'cpu', str(path))
+            with np.load(path, allow_pickle=False) as saved:
+                np.testing.assert_array_equal(saved['logits'], replay)
+                np.testing.assert_array_equal(replay, logits.numpy())
+                for key in ('subjects', 'recordings', 'scenarios', 'window_starts'):
+                    np.testing.assert_array_equal(saved[key], part[key])
+                for key in ('labels', 'predictions'):
+                    np.testing.assert_array_equal(saved[key], part['y'].numpy())
+
     def test_archived_fedbn_round_records(self):
         for fold in (2, 5, 15):
             for seed in (13, 29, 47):
