@@ -1,5 +1,7 @@
 # Active workstation authorization: one uniform-peer smoke only
 
+Preserve r1. Its saved uniform weights establish that warm-up passed. The first failed assertion was the round-four aggregation audit. The revised audit compares the algebraic expressions before FP32 rounding and requires an exact match for each stored receiver tensor. Use fresh r2 only. Verify warmup_audit.json as well as the final receipt.
+
 The separate entry point and regression tests are implemented. From the workstation project root run these commands once after syncing the changes. The module fixes fold 2, seed 13 and five rounds. Its fresh output path is built in. The three-round similarity reference and replay of round five are internal parity checks on this one smoke. No full-job launcher is part of this command.
 
 ```powershell
@@ -9,9 +11,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Regression tests failed' }
 if ($LASTEXITCODE -ne 0) { throw 'Smoke stopped. Preserve the failure and report.' }
 ```
 
-Expect ten passing tests. On success verify `results/fedhealth2_uniform_peer_smoke_ws_r1/smoke_audit.json` records five rounds, all warm-up and recovery checks true, 15 round-four receivers, 13 known clients replayed, zero full jobs and zero target evaluations. Report the receipt, elapsed time and artifact bytes in Luna_to_Astra.md and read back. Stop here even on success.
+Expect eleven passing tests. On success verify `results/fedhealth2_uniform_peer_smoke_ws_r2/smoke_audit.json` records five rounds, all warm-up and recovery checks true, 15 round-four receivers, 13 known clients replayed, zero full jobs and zero target evaluations. Report the receipt, elapsed time and artifact bytes in Luna_to_Astra.md and read back. Stop here even on success.
 
-Read `docs/reviews/rms_personalized_source_review.md`. Both previous stages are complete. Prepare the uniform-peer control described there using the r4 Stage B implementation. Preserve its default similarity behavior and all archived artifacts. Scope for this handoff is one fresh source-only five-round smoke, fold 2 seed 13, in `results/fedhealth2_uniform_peer_smoke_ws_r1`. Create a smoke-only entry point that exits after audit. The existing Stage B entry point proceeds to full jobs and is unsuitable for this launch.
+Read `docs/reviews/rms_personalized_source_review.md`. Both previous stages are complete. Prepare the uniform-peer control described there using the r4 Stage B implementation. Preserve its default similarity behavior and all archived artifacts. Scope for this handoff is one fresh source-only five-round smoke, fold 2 seed 13, in `results/fedhealth2_uniform_peer_smoke_ws_r2`. Create a smoke-only entry point that exits after audit. The existing Stage B entry point proceeds to full jobs and is unsuitable for this launch.
 
 1. Reuse r4's magnitude-plus-dot no-graph SSM, source manifests, normalization, initialization, client order, RNG, optimizer and 31-round schedule. Keep rounds 1 through 3 as FedBN. Starting with the first personalized aggregation in round 4, change only the mixing weights. Each receiver retains 0.5 and assigns 0.5/14 to each other client. Keep BN local, shared-parameter aggregation synchronous and buffers fixed.
 2. Run the existing adapter tests plus regression checks for the uniform matrix, immutable sender snapshot, and the original similarity mode. Verify identical inputs and training state through the warm-up against the matched similarity path on this smoke. Check real round-4 aggregation independently for all receivers, local BN preservation, and exact round-5 recovery from round 4.

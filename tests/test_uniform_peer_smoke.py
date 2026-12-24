@@ -14,6 +14,21 @@ from experiments.o3_source_smoke.fedhealth2_personalized import personalize_snap
 
 
 class UniformSmokeTests(unittest.TestCase):
+    def test_peer_mean_rounding_boundary_and_one_ulp_corruption(self):
+        gen = torch.Generator().manual_seed(13)
+        states = [dict(w=2 + .01 * torch.randn(4608, generator=gen)) for _ in range(15)]
+        out = personalize_snapshot(states, smoke.uniform_weights(15), ['w'])
+        ctx = dict(subjects=list(range(15)), client_states=out, trainable_keys=['w'])
+        peers = torch.stack([s['w'].double() for s in states[1:]])
+        rounded_mean = (.5 * states[0]['w'].double() + .5 * peers.mean(0)).float()
+        mismatches = ~torch.isclose(out[0]['w'], rounded_mean, rtol=1e-7, atol=1e-12)
+        self.assertTrue(mismatches.any())
+        smoke.audit_round_four(ctx, states)
+        # Substituting the adjacent FP32 result must fail the stored-value audit.
+        out[0]['w'][mismatches] = rounded_mean[mismatches]
+        with self.assertRaises(AssertionError):
+            smoke.audit_round_four(ctx, states)
+
     def test_uniform_mixing_and_all_receiver_audit(self):
         weights = smoke.uniform_weights(15)
         np.testing.assert_array_equal(np.diag(weights), np.full(15, .5))

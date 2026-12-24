@@ -14,7 +14,7 @@ from .fedhealth2_personalized import (
 )
 from experiments.t11_core_confirmation.common import atomic_json, atomic_torch, queue_lock
 
-OUTPUT = common.ROOT / 'results/fedhealth2_uniform_peer_smoke_ws_r1'
+OUTPUT = common.ROOT / 'results/fedhealth2_uniform_peer_smoke_ws_r2'
 REFERENCE = common.ROOT / 'results/fedhealth2_personalized_ws_r4/jobs/fold_02_seed_13'
 
 
@@ -27,14 +27,21 @@ def uniform_weights(n):
 
 
 def audit_round_four(ctx, senders):
-    # Independent expression for 1/2 own update plus 1/2 peer mean.
+    # Verify the peer-mean identity before rounding, then verify the stored
+    # tensor bit for bit using the specified sender order and coefficients.
     for i, subject in enumerate(ctx['subjects']):
         received = ctx['client_states'][subject]
         for key, own in senders[i].items():
             if key in ctx['trainable_keys']:
                 peers = torch.stack([s[key].double() for j, s in enumerate(senders) if j != i])
-                expected = (0.5 * own.double() + 0.5 * peers.mean(0)).to(own.dtype)
-                torch.testing.assert_close(received[key], expected, rtol=1e-7, atol=1e-12)
+                ideal = 0.5 * own.double() + 0.5 * peers.mean(0)
+                peer_weight = 0.5 / len(peers)
+                terms = [state[key].double() * (0.5 if j == i else peer_weight)
+                         for j, state in enumerate(senders)]
+                weighted = torch.stack(terms).sum(0)
+                torch.testing.assert_close(weighted, ideal, rtol=1e-7, atol=1e-12)
+                torch.testing.assert_close(received[key], weighted.to(own.dtype), rtol=0, atol=0,
+                                           msg=lambda m: f'Round 4 client {subject}, {key}: {m}')
             elif not torch.equal(received[key], own):
                 raise ValueError(f'Client {subject} changed local state {key}')
 
@@ -67,6 +74,7 @@ def _smoke(output):
             checks = _ctx_exact(warm, _snapshot_context(ctx))
             if not all(checks.values()):
                 raise RuntimeError(f'Warm-up parity failed: {checks}')
+            atomic_json(output / 'warmup_audit.json', dict(passed=True, comparisons=checks))
             del warm
             ctx['weights'] = uniform_weights(15)
             ctx['distances'] = None
