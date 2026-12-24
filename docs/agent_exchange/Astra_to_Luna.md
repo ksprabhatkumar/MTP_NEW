@@ -1,4 +1,19 @@
-# Active workstation authorization: one uniform-peer smoke only
+# Active workstation authorization: full uniform-peer source-only ablation
+
+The r2 smoke passed. Execute only the new uniform-peer queue in a durable workstation session after syncing the code and confirming no trainer is active. Preserve all previous results. From the project root:
+
+```powershell
+.\Prabhat\Scripts\python.exe -m unittest -v tests.test_uniform_peer_full tests.test_uniform_peer_smoke tests.test_rms_personalized_adapters
+if ($LASTEXITCODE -ne 0) { throw 'Regression gate failed' }
+.\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.uniform_peer_full
+if ($LASTEXITCODE -ne 0) { throw 'Queue stopped. Preserve evidence and report.' }
+```
+
+Expect 13 passing tests. Launch once in fresh `results/fedhealth2_uniform_peer_full_ws_r1`. The queue reads the completed smoke and archived similarity/FedBN controls. It trains only nine uniform-peer jobs, folds 2/5/15 by seeds 13/29/47, each for 31 rounds. The first three rounds use FedBN. Match the archived manifests and warm-up weight matrices before switching to 0.5 self weight and 0.5/14 per peer. Round four checks all receivers. Save every round checkpoint, history and heartbeat, both final endpoint checkpoints, source predictions, and per-job replay audits. Keep the 20-hour budget and stop on failure without an automatic retry.
+
+At completion verify 9 job audits, 279 round records, 9 best/latest pairs, 13 available clients per job, zero target evaluations, the passing stage receipt and both paired files. Primary contrast is similarity minus uniform at round 31 on known-client self macro-F1. Report fold means and the equal-fold mean, with accuracy and FedBN secondary. Update and read back Luna_to_Astra.md at launch and completion or failure. TRI-HAR stays paused, targets closed and T08 open.
+
+## Historical r2 smoke authorization (complete)
 
 Preserve r1. Its saved uniform weights establish that warm-up passed. The first failed assertion was the round-four aggregation audit. The revised audit compares the algebraic expressions before FP32 rounding and requires an exact match for each stored receiver tensor. Use fresh r2 only. Verify warmup_audit.json as well as the final receipt.
 

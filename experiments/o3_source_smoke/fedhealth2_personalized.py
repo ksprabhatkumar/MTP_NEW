@@ -368,7 +368,7 @@ def _baseline_compare(fold, seed, output):
             'scores': scores, 'target_evaluations': 0}
 
 
-def _run_job(job, fold, output, baseline):
+def _run_job(job, fold, output, baseline, *, uniform_reference=None):
     job_started = time.time()
     job_dir = output / 'jobs' / f'fold_{job["fold"]:02d}_seed_{job["seed"]}'
     job_dir.mkdir(parents=True, exist_ok=False)
@@ -379,6 +379,9 @@ def _run_job(job, fold, output, baseline):
         'batch_size': 64, 'precision': 'fp32', 'one_local_pass_per_client_per_round': True,
         'selection': 'fixed round-31 known-client self; no unseen-client endpoint',
         'target_evaluations': 0}
+    if uniform_reference is not None:
+        from .uniform_peer_smoke import audit_round_four, uniform_weights
+        cfg.update(experiment='uniform_peer_control', method='uniform_peer')
     ctx = _new_context(fold, job['seed'])
     initial_digest = common.state_digest(ctx['initial'])
     atomic_json(job_dir / 'config.json', cfg)
@@ -389,24 +392,39 @@ def _run_job(job, fold, output, baseline):
         'normalization': fold['normalization'], 'target_evaluations': 0,
         'heldout_test_npz_opened': False})
     atomic_json(job_dir / 'baseline_fedbn.json', baseline)
+    if uniform_reference is not None:
+        def read_manifest(directory):
+            return json.loads((directory / 'source_manifest.json').read_text())
+        if read_manifest(job_dir) != read_manifest(uniform_reference):
+            raise ValueError(f'Source manifest differs at {job_dir}')
     atomic_json(job_dir / 'personalization.json', {
-        'rule': 'fixed matrix from encoder BN running means and variances after three ordinary FedBN rounds',
+        'rule': ('half self and equal peer weights after three FedBN rounds' if uniform_reference is not None
+                 else 'fixed matrix from encoder BN running means and variances after three ordinary FedBN rounds'),
         'self_weight': SELF_WEIGHT, 'client_order': ctx['subjects'], 'warmup_rounds': WARMUP})
     history = []
     round_times = []
     for round_number in range(1, ROUNDS + 1):
         _check_deadline(120)
         start = time.perf_counter()
-        stats = _round_step(ctx, round_number)
+        stats = _round_step(ctx, round_number, aggregation_audit=(
+            audit_round_four if uniform_reference is not None and round_number == 4 else None))
         elapsed = time.perf_counter() - start
         round_times.append(elapsed)
         row = {'round': round_number, 'client_train': stats, 'seconds': elapsed,
-               'aggregation': 'FedBN' if round_number <= WARMUP else 'personalized_fedhealth2',
+               'aggregation': 'FedBN' if round_number <= WARMUP else (
+                   'uniform_peer' if uniform_reference is not None else 'personalized_fedhealth2'),
                'target_evaluations': 0}
         if round_number == WARMUP:
+            if uniform_reference is not None:
+                reference = json.loads((uniform_reference / 'client_weights.json').read_text())
+                if reference['subjects'] != ctx['subjects'] or len(ctx['subjects']) != 15:
+                    raise ValueError('Warm-up client order differs')
+                np.testing.assert_array_equal(ctx['weights'], reference['weights'])
+                ctx['weights'] = uniform_weights(15)
+                ctx['distances'] = None
             atomic_json(job_dir / 'client_weights.json', {
                 'subjects': ctx['subjects'], 'self_weight': SELF_WEIGHT,
-                'distances': ctx['distances'].tolist(), 'weights': ctx['weights'].tolist(),
+                'distances': None if ctx['distances'] is None else ctx['distances'].tolist(), 'weights': ctx['weights'].tolist(),
                 'bn_running_mean_key': _bn_stat_keys(ctx['local_keys'])[0],
                 'bn_running_var_key': _bn_stat_keys(ctx['local_keys'])[1]})
         history.append(row)
@@ -418,7 +436,7 @@ def _run_job(job, fold, output, baseline):
         print(f"personalized fold{job['fold']} seed{job['seed']} round{round_number}/{ROUNDS}", flush=True)
     metrics, _ = _evaluate_personalized(ctx, job_dir / 'predictions' / 'known_self')
     comparison = _paired_scores(metrics, baseline['scores'])
-    atomic_json(job_dir / 'metrics.json', {'method': 'f_fedhealth2_adaptation',
+    atomic_json(job_dir / 'metrics.json', {'method': cfg['method'],
         'fold': job['fold'], 'seed': job['seed'], 'rounds': ROUNDS,
         'known_client_self_fixed_final': metrics, 'paired_fedbn': comparison,
         'communication': _communication(ctx, history), 'target_evaluations': 0})
