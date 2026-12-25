@@ -850,3 +850,9 @@ All 17 tests passed. The output folder was absent, so ran the authorized python 
 ## Permuted-peer 36-job full queue r1 - LAUNCHED - 2026-12-24
 
 All 17 prescribed tests passed. The passed permuted-peer five-round smoke receipt was reused; no duplicate runner was active and the full r1 output was fresh. Ran `python -u -m experiments.o3_source_smoke.permuted_peer_full` once. Runner PID 56776; status is `running`, expected jobs 36, completed 0, current job fold 2 / seed 13 / assignment 1, target evaluations 0. Output: `results/fedhealth2_permuted_peer_4x9_ws_r1`. Sequential source-only queue; TRI-HAR paused, targets closed, T08 open.
+
+## Masked reconstruction paired smoke - COMPLETE - 2026-12-25
+
+Both tests passed (`tests.test_reconstruction_smoke`). Ran only `python -u -m experiments.o3_source_smoke.reconstruction_smoke`; exit 0. Pre-GPU inventory verified all 36 permuted-peer jobs, each with best/latest fixed-final checkpoints, matching identity, 31-round history, and exact client-model equality. Inventory saved at `results/ssm_masked_reconstruction_smoke_ws_r1/checkpoint_inventory.json`.
+
+The fold-2, seed-13 source-only paired smoke receipt passed in 15.906 s. Starting classification losses matched exactly (3.6556110382); masks matched. Decoder gradient was zero for masked-CE control and nonzero (0.00426132046) for reconstruction arm. Both arms passed exact step-two recovery and deterministic source-validation logits. `target_evaluations=0`, `full_jobs=0`. Output contains 9 files totaling 7,931,498 bytes. Receipt: `results/ssm_masked_reconstruction_smoke_ws_r1/smoke_audit.json`. No full reconstruction queue launched; stop for review. Targets closed, TRI-HAR paused, T08 open.
