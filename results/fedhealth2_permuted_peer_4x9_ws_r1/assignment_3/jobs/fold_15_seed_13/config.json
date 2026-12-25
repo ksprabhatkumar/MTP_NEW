@@ -1,0 +1,17 @@
+{
+  "experiment": "permuted_peer_control",
+  "representation": "mag_dot",
+  "method": "permuted_peer",
+  "fold": 15,
+  "validation_subject": 16,
+  "seed": 13,
+  "rounds": 31,
+  "fedbn_warmup_rounds": 3,
+  "self_weight": 0.5,
+  "batch_size": 64,
+  "precision": "fp32",
+  "one_local_pass_per_client_per_round": true,
+  "selection": "fixed round-31 known-client self; no unseen-client endpoint",
+  "target_evaluations": 0,
+  "permutation_seed": 3
+}
