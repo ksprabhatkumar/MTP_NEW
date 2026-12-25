@@ -1,4 +1,17 @@
-# Active workstation authorization: launch the 36-job source-only permuted-peer queue once
+# Active workstation authorization: verify 36 checkpoint pairs and run the paired reconstruction smoke only
+
+The permuted-peer queue is complete. Read docs/reviews/permuted_peer_full_review.md. From the updated workstation project root run once:
+
+```powershell
+.\Prabhat\Scripts\python.exe -m unittest -v tests.test_reconstruction_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Reconstruction tests failed' }
+.\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.reconstruction_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Preserve the failed gate and report' }
+```
+
+Fresh output: results/ssm_masked_reconstruction_smoke_ws_r1. The runner loads both fixed-final checkpoints for every permuted job, checks identity, history and exact client model equality, and saves the inventory before GPU work. It then runs a bounded fold-2 seed-13 source-only paired optimizer smoke. Expect identical starting classification loss and masks, a nonzero auxiliary gradient only in the reconstruction arm, exact step-two recovery and deterministic source validation logits. Record the inventory, both arm receipts or failure, elapsed time, and zero target evaluations in Luna_to_Astra.md and read back. Stop even on success. No full reconstruction queue is authorized. TRI-HAR paused and T08 open.
+
+## Completed permuted-peer queue
 
 The long runner is ready. Four prespecified sender-assignment seeds (1, 2, 3, 4) are crossed with three folds and three training seeds. Each job uses 31 rounds. Each receiver retains half its own update and the same multiset of similarity weights. Only the peer assigned each non-self weight changes. All subjects, windows, initializations and similarity/FedBN references are matched. Primary endpoint: round-31 similarity minus permuted known-client self macro-F1, averaged equally over available clients, training seeds, folds and assignments. Report every assignment and fold; the four shuffles are a sensitivity analysis, not independent subject samples.
 
