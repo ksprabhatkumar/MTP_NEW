@@ -45,9 +45,9 @@ def verify_pairs():
 
 
 class ReconstructionProbe(nn.Module):
-    def __init__(self, device):
+    def __init__(self, device, seed=13):
         super().__init__()
-        self.backbone = common.make_model(common.initial_state(13), device)
+        self.backbone = common.make_model(common.initial_state(seed), device)
         self.decoder = nn.Linear(self.backbone.mamba.d_model, 9*5).to(device)
 
     def forward(self, x, visible):

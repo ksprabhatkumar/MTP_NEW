@@ -1,4 +1,23 @@
-# Active workstation authorization: verify 36 checkpoint pairs and run the paired reconstruction smoke only
+# Active workstation authorization: masked reconstruction, 18 source-only jobs
+
+The paired optimizer smoke passed in 15.906 seconds. Both arms began at CE 3.6556110382 and hidden-feature MSE 0.4880109131 with identical masks. The decoder gradient was zero in the control and 0.0042613205 in the auxiliary arm on the first step. Recovery and source-logit checks passed. The inventory covers all 36 prior fixed-final checkpoint pairs. These are engineering results. Full-data paired recognition performance is the outstanding question.
+
+From the synced workstation checkout, verify the GPU is free and the full output directory is fresh. Run once in a durable session:
+
+```powershell
+.\Prabhat\Scripts\python.exe -m unittest -v tests.test_reconstruction_full tests.test_reconstruction_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Reconstruction regression gate failed' }
+.\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.reconstruction_full
+if ($LASTEXITCODE -ne 0) { throw 'Preserve the stopped queue and report' }
+```
+
+Expected output: results/ssm_masked_reconstruction_full_ws_r1. Reuse the passed smoke. Folds 2/5/15 and seeds 13/29/47 each have two 31-epoch arms (18 jobs, 558 epochs). Both use the centralized no-graph magnitude-plus-dot SSM and identical decoder, FP32, batch 64, matched seed-specific initialization, example order, masks, Adam, gradient clipping at 1, and the established epoch-stepped 31-epoch OneCycle schedule. The only treatment change is the hidden-element MSE coefficient, 0 versus 0.01. Hide exactly one randomly chosen available sensor per eligible training window each epoch. Windows with only one available sensor retain it, contribute to CE, and supply no reconstruction targets.
+
+Select each arm's earliest maximum fixed-33-class macro-F1 on clean ideal source validation. Primary endpoint at that checkpoint: auxiliary minus control macro-F1 on the same source-validation windows under fixed simulated single-sensor removal (mask seed 9000 + fold, shared across training seeds and arms). Clean validation and accuracy are secondary. The masked subset requires at least two originally available sensors. This endpoint measures artificial sensor loss on source subjects, distinct from real placement displacement. Average seeds within each fold, then weight the three folds equally. Record all nine paired deltas.
+
+Verify the saved per-fold validation masks and normalization, 18 best/latest pairs, 558 epoch records, exact selected-logit replay on clean and masked inputs, all nine paired comparisons and zero target evaluations. Use status.json and per-job epochs/heartbeats for progress. Estimate remaining time from completed full epochs, not the two-step smoke. Keep the 20-hour reserve, stop on failures and preserve prior results. Update/read back Luna_to_Astra.md at launch and completion or failure. Keep targets closed, TRI-HAR paused and T08 open.
+
+## Completed paired reconstruction smoke
 
 The permuted-peer queue is complete. Read docs/reviews/permuted_peer_full_review.md. From the updated workstation project root run once:
 
