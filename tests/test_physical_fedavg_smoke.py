@@ -1,0 +1,30 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+import torch
+from experiments.o3_source_smoke import common
+from experiments.o3_source_smoke.physical_fedavg_smoke import physical_model, run, verify_edges
+
+
+class PhysicalFedAvgSmokeTests(unittest.TestCase):
+    def test_neighbor_path_and_common_initialization(self):
+        initial = common.initial_state(13)
+        model = physical_model(initial, 'cpu')
+        self.assertEqual(common.state_digest(initial),common.state_digest(model.state_dict()))
+        out = verify_edges(model, torch.randn(3,5,9,5))
+        self.assertGreater(out['active_delta'],0.)
+        self.assertEqual(out['masked_delta'],0.)
+
+    def test_two_client_checkpoint_and_prediction_replay(self):
+        def part(n,s):
+            return dict(x=torch.randn(n,5,9,5), a=torch.ones(n,9,dtype=torch.bool), y=torch.arange(n),
+                        subjects=np.full(n,s), recordings=np.full(n,'ideal'), scenarios=np.full(n,'ideal'),
+                        window_starts=np.arange(n))
+        fold = dict(client_subjects=[1,4],clients={s:{'train':part(n,s)} for s,n in [(1,3),(4,5)]},
+                    validation_ideal=part(3,3))
+        with tempfile.TemporaryDirectory() as folder:
+            result = run(fold,Path(folder),'cpu')
+            self.assertTrue(result['prediction_replay_exact'])
+            self.assertEqual(result['counts'],{1:3,4:5})

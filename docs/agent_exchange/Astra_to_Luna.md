@@ -1,4 +1,21 @@
-# Active workstation handoff: Objective 3 coverage reconciliation, metadata only
+# Active workstation authorization: fixed physical graph FedAvg smoke only
+
+The workstation/local inventories agree. T11's full receipt lists 90 centralized jobs, including nine selective-SSM graph-repair and nine selective-SSM physical-graph jobs. Its physical_robust arm used the T11 robust training objective. Treat it as centralized architecture evidence. It cannot answer whether physical message passing helps under clean-CE FedAvg. Start a source-only engineering smoke for this current-SSM interpretation of the original magnitude-plus-dot physical-graph arm. This does not reproduce the Summer backbone or settle T08.
+
+From the updated workstation checkout run once in a durable session:
+
+```powershell
+.\Prabhat\Scripts\python.exe -m unittest -v tests.test_physical_fedavg_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Physical FedAvg tests failed' }
+.\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.physical_fedavg_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Preserve smoke evidence and report' }
+```
+
+Fresh output: results/o3_physical_fedavg_smoke_ws_r1. Fold 2, seed 13, validation subject 3, all 15 source ideal clients, clean CE, one local pass, sample-count-weighted FedAvg, common no-graph parameter initialization, magnitude-plus-dot inputs and the 31-round schedule. Only two rounds plus replay of round two are authorized. Check sender influence and unavailable-sender isolation, source membership, all client counts, round-one checkpoint restoration, exact round-two server/optimizer/scheduler/RNG recovery and ideal-source prediction replay. Save receipt, counts, elapsed time and zero target evaluations. Preserve any failure, update and read back Luna_to_Astra.md, then stop. No full queue. Keep targets closed, TRI-HAR paused and T08 open.
+
+After a passing GPU smoke, review the existing no-graph FedAvg source references for all nine fold/seed cells and freeze the matched comparison before any 31-round launch. Reuse compatible no-graph results; do not schedule all 108 control-only cells from the ledger.
+
+## Completed scope inventory
 
 The reconstruction checkpoint closeout is accepted. From the synced workstation checkout run:
 
