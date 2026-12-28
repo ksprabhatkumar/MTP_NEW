@@ -17,7 +17,7 @@ from .training import run_federated
 from .uniform_peer_full import read
 from experiments.t11_core_confirmation.common import atomic_json, queue_lock
 
-OUTPUT = common.ROOT / 'results/o3_physical_fedavg_full_ws_r1'
+OUTPUT = common.ROOT / 'results/o3_physical_fedavg_full_ws_r2'
 SEEDS = (13, 29, 47)
 
 
@@ -61,16 +61,23 @@ def check_orders(history, baseline):
                 raise ValueError(f'Unmatched training order, count or LR: round {a["round"]}, client {subject}')
 
 
+def check_manifest(fold, manifest, ref):
+    fields = dict(training_clients=list(fold['client_subjects']), counts=fold['counts'],
+                  source_recording_window_access=fold['access_log'], normalization=fold['normalization'],
+                  fold=fold['test_subject'], validation_subject=fold['validation_subject'],
+                  target_evaluations=0, heldout_test_npz_opened=False)
+    for key, expected in fields.items():
+        if manifest[key] != expected:
+            raise ValueError(f'Source manifest mismatch in {key}: {ref}')
+
+
 def run_cell(fold, seed, ref, job, deadline):
     f = fold['test_subject']
     cfg = build_config(f,seed)
     cfg.update(experiment='physical_graph_clean_fedavg', methods=['fedavg'])
     cfg['model']['arm'] = 'physical_clean'
     manifest = read(ref.parents[1]/'source_manifest.json')
-    if (manifest['training_clients'] != fold['client_subjects'] or manifest['counts'] != fold['counts']
-            or manifest['source_recording_window_access'] != fold['access_log']
-            or manifest['normalization'] != fold['normalization'] or manifest['target_evaluations'] != 0):
-        raise ValueError(f'Source manifest mismatch: {ref}')
+    check_manifest(fold, manifest, ref)
     initial = common.initial_state(seed)
     if 'initial_state_sha256' in manifest:
         expected_digest = manifest['initial_state_sha256']

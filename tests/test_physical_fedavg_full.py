@@ -8,6 +8,19 @@ from experiments.o3_source_smoke import physical_fedavg_full as full
 
 
 class FullPhysicalTests(unittest.TestCase):
+    def test_real_source_manifests_and_client_order(self):
+        refs = full.references()
+        for f in full.common.FOLDS:
+            fold = full.load_fold(f,'mag_dot')
+            for seed in full.SEEDS:
+                ref = refs[f, seed]
+                manifest = full.read(ref.parents[1]/'source_manifest.json')
+                full.check_manifest(fold, manifest, ref)
+                wrong = dict(manifest, training_clients=manifest['training_clients'][::-1])
+                with self.assertRaisesRegex(ValueError,'training_clients'):
+                    full.check_manifest(fold, wrong, ref)
+            del fold
+
     def test_archive_preflight(self):
         self.assertEqual(len(full.references()),9)
 
