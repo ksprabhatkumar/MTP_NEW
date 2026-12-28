@@ -9,6 +9,7 @@ from . import common
 from .compare import exact_equal
 from .data import load_fold
 from .gpu_recovery import do_round, snapshot
+from summer_o3_federation import local_normalization_keys, weighted_state_average
 from .remaining_queue_utils import verify_source_isolation
 from experiments.t10_temporal.model import TemporalFactorial
 from experiments.t11_core_confirmation.common import atomic_json, atomic_torch, queue_lock
@@ -43,7 +44,7 @@ def verify_edges(model, x):
     return dict(receiver=receiver, sender=sender, active_delta=active, masked_delta=0)
 
 
-def run(fold, output, device='cuda'):
+def run(fold, output, device='cuda', *, local_bn=False):
     subjects = sorted(fold['client_subjects'])
     clients = {s:fold['clients'][s]['train'] for s in subjects}
     counts = [len(clients[s]['y']) for s in subjects]
@@ -54,15 +55,26 @@ def run(fold, output, device='cuda'):
     opts = {s:common.optimizer_for(model) for s in subjects}
     sched = {s:common.scheduler_for(opts[s],31) for s in subjects}
     gens = {s:common.order_generator(13,s) for s in subjects}
-    def advance(server):
-        updated, bn, ref = do_round(model, server, {}, clients, subjects, counts, opts, sched,
-                                    gens, frozenset(), device)
+    keys = local_normalization_keys(model) if local_bn else frozenset()
+    if local_bn and not keys:
+        raise RuntimeError('FedBN requires local normalization state')
+    bn_initial = {s:{k:initial[k].clone() for k in keys} for s in subjects} if local_bn else {}
+    def advance(server, client_bn):
+        updated, bn, ref = do_round(model, server, client_bn, clients, subjects, counts, opts, sched,
+                                    gens, keys, device)
+        if local_bn:
+            average = weighted_state_average([bn[s] for s in subjects], counts)
+            for k in keys:
+                if not torch.equal(updated[k],initial[k]) or not torch.equal(ref[k],average[k]):
+                    raise RuntimeError(f'FedBN local/reference check failed for {k}')
         return snapshot(updated, bn, ref, opts, sched, gens)
-    first = advance(initial)
+    def advance_saved(saved):
+        return advance(saved['server'], {int(s):v for s,v in saved['bn'].items()})
+    first = advance(initial, bn_initial)
     atomic_torch(output/'round1.pt', first)
-    second = advance(first['server'])
+    second = advance_saved(first)
     atomic_torch(output/'latest.pt', second)
-    model.load_state_dict(second['server'])
+    model.load_state_dict(second['reference'])
     scores, logits = common.evaluate_part(model, fold['validation_ideal'], device, output/'source_ideal.npz')
     first = torch.load(output/'round1.pt', map_location='cpu', weights_only=False)
     for s in subjects:
@@ -70,17 +82,18 @@ def run(fold, output, device='cuda'):
         sched[s].load_state_dict(first['scheds'][str(s)])
         gens[s].set_state(first['gens'][str(s)])
     common.restore_rng(first['rng'])
-    replay = advance(first['server'])
+    replay = advance_saved(first)
     expected = torch.load(output/'latest.pt', map_location='cpu', weights_only=False)
     # Deserialize replay to CPU as well so nested optimizer tensors are comparable.
     atomic_torch(output/'round2_replay.pt', replay)
     actual = torch.load(output/'round2_replay.pt', map_location='cpu', weights_only=False)
     if not exact_equal(expected, actual):
         raise ValueError('Round-two recovery state differs')
-    model.load_state_dict(actual['server'])
+    model.load_state_dict(actual['reference'])
     _, reproduced = common.evaluate_part(model, fold['validation_ideal'], device)
     np.testing.assert_array_equal(logits, reproduced)
     return dict(passed=True, rounds=2, counts=dict(zip(subjects,counts)), edge=edge,
+                method='fedbn' if local_bn else 'fedavg', local_bn_keys=sorted(keys),
                 recovered_exactly=True, prediction_replay_exact=True, source_ideal=scores,
                 initial_digest=common.state_digest(initial), full_jobs=0, target_evaluations=0)
 

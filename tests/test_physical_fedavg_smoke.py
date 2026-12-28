@@ -25,6 +25,15 @@ class PhysicalFedAvgSmokeTests(unittest.TestCase):
         fold = dict(client_subjects=[1,4],clients={s:{'train':part(n,s)} for s,n in [(1,3),(4,5)]},
                     validation_ideal=part(3,3))
         with tempfile.TemporaryDirectory() as folder:
-            result = run(fold,Path(folder),'cpu')
-            self.assertTrue(result['prediction_replay_exact'])
-            self.assertEqual(result['counts'],{1:3,4:5})
+            for local_bn in (False,True):
+                with self.subTest(local_bn=local_bn):
+                    out = Path(folder)/str(local_bn)
+                    out.mkdir()
+                    result = run(fold,out,'cpu',local_bn=local_bn)
+                    self.assertTrue(result['prediction_replay_exact'])
+                    self.assertEqual(result['counts'],{1:3,4:5})
+                    self.assertEqual(bool(result['local_bn_keys']),local_bn)
+                    if local_bn:
+                        saved = torch.load(out/'latest.pt', map_location='cpu', weights_only=False)
+                        key = next(k for k in result['local_bn_keys'] if k.endswith('running_mean'))
+                        self.assertFalse(torch.equal(saved['bn']['1'][key],saved['bn']['4'][key]))

@@ -1,4 +1,21 @@
-# Active workstation authorization: nine source-only physical graph FedAvg jobs
+# Active workstation authorization: physical-graph FedBN engineering smoke only
+
+Physical FedAvg r2 is complete. All nine paired audits, 279 round records and per-client training-order comparisons passed review. Recomputing fixed-33 macro-F1 and accuracy from physical-graph predictions reproduced the reported differences against the archived no-graph scores. At round 31 the graph scored 83.314% versus 86.478% macro-F1, down 3.164 points. Fold means were −0.892, −2.138 and −6.462 points. Eight of nine pairs favored no graph. At each arm's best ideal-source checkpoint the mean deficit remained 3.061 points. The workstation confirmed all nine checkpoint pairs. Retain no graph as the FedAvg reference. The data do not isolate a cause or establish performance under real displacement.
+
+Next planned federation comparison: keep the physical encoder and clean CE fixed, retain each client's BN state locally and use the source-window-weighted BN reference for source validation. A subsequent scientific comparison would pair physical FedBN against archived no-graph FedBN across the same folds and seeds, then compare that graph effect with the existing FedAvg effect. This is a follow-up to an inspected result. It does not authorize model selection on target data.
+
+From the updated workstation checkout run once in a durable session:
+
+```powershell
+.\Prabhat\Scripts\python.exe -m unittest -v tests.test_physical_fedavg_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Physical federation regression gate failed' }
+.\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.physical_fedbn_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Preserve evidence and report the failure' }
+```
+
+Fresh output: results/o3_physical_fedbn_smoke_ws_r1. Expect two passing tests including FedAvg and FedBN recovery subcases. Fold 2, seed 13, 15 source clients, two rounds on the 31-round schedule plus replay of round two. Review source isolation, client counts, sender masking, retained local BN state and weighted BN reference, exact restored state and source-logit replay. Record receipt, elapsed time and zero target evaluations in Luna_to_Astra.md and read back. Stop even on success. No full FedBN queue. Keep TRI-HAR paused, targets closed and T08 open.
+
+## Completed physical FedAvg full queue
 
 The two-round GPU smoke and all nine archived clean no-graph FedAvg reference records passed review. Reuse them. From the synced workstation project root verify the GPU is free and run once in a durable session:
 
