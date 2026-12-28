@@ -1,4 +1,19 @@
-# Active workstation authorization: fixed physical graph FedAvg smoke only
+# Active workstation authorization: nine source-only physical graph FedAvg jobs
+
+The two-round GPU smoke and all nine archived clean no-graph FedAvg reference records passed review. Reuse them. From the synced workstation project root verify the GPU is free and run once in a durable session:
+
+```powershell
+.\Prabhat\Scripts\python.exe -m unittest -v tests.test_physical_fedavg_full tests.test_physical_fedavg_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Physical FedAvg tests failed' }
+.\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.physical_fedavg_full
+if ($LASTEXITCODE -ne 0) { throw 'Preserve failed gate and artifacts and report' }
+```
+
+Fresh output: results/o3_physical_fedavg_full_ws_r1. Folds 2/5/15 by seeds 13/29/47, 31 rounds each, 15 source clients, physical adjacency, selective SSM, mag+dot inputs and clean cross-entropy. The fixed round-31 source ideal macro-F1 difference (physical minus no graph) is primary; accuracy and earliest-best source validation results are secondary. For each pair check the source manifest, shared initialization, stored no-graph normalization, source validation window identities, client order digests, counts and learning rates. The original fold-2/seed-13 pilot needs its workstation round1_aggregation_evidence.pt to verify initialization. The queue verifies first aggregation, saves best/latest checkpoints, per-client training logs, source predictions and paired audits. Do not train the archived no-graph arm again.
+
+Expect four passing tests. At completion verify nine checkpoint pairs, nine paired audits, 279 rounds, fold means and zero target evaluations. Update/read back Luna_to_Astra.md at launch and completion or failure. Stop on failure. Keep targets closed, TRI-HAR paused and T08 open. Source ideal validation cannot establish graph superiority under displacement.
+
+## Completed physical FedAvg smoke
 
 The workstation/local inventories agree. T11's full receipt lists 90 centralized jobs, including nine selective-SSM graph-repair and nine selective-SSM physical-graph jobs. Its physical_robust arm used the T11 robust training objective. Treat it as centralized architecture evidence. It cannot answer whether physical message passing helps under clean-CE FedAvg. Start a source-only engineering smoke for this current-SSM interpretation of the original magnitude-plus-dot physical-graph arm. This does not reproduce the Summer backbone or settle T08.
 

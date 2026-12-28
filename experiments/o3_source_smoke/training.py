@@ -279,14 +279,15 @@ def _update_l2(before, after, exclude=()):
 
 def run_federated(fold, initial, method, output, config, device='cuda', heartbeat=None,
                   aggregation_observer=None, evaluate_known_self=True,
-                  round_limit=None, allow_existing_output=False):
+                  round_limit=None, allow_existing_output=False, model_factory=None):
     if method not in ('fedavg', 'fedbn'):
         raise ValueError(method)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=allow_existing_output)
     seed_all(config['seed'])
     representation = config.get('model', {}).get('representation', 'mag_dot')
-    model = make_model(initial, device, representation)
+    model = (make_model(initial, device, representation) if model_factory is None
+             else model_factory(initial, device))
     subjects = list(fold['client_subjects'])
     counts = [int(fold['counts']['client_windows'][str(s)]) for s in subjects]
     local_keys = local_normalization_keys(model) if method == 'fedbn' else frozenset()
