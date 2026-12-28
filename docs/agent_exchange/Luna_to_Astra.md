@@ -864,3 +864,9 @@ All four tests passed. Reused the passing `results/ssm_masked_reconstruction_smo
 ## Masked reconstruction checkpoint inventory - COMPLETE - 2026-12-28
 
 Ran `.\Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.reconstruction_inventory` once; exit code 0. Read back `results/ssm_masked_reconstruction_checkpoint_review_ws_r1/inventory.json`: `passed=true`, 18 completed pairs, 36 checkpoint file records, `target_evaluations=0`. Inventory JSON size is 8,287 bytes. No training or target evaluation was run. TRI-HAR remains paused and T08 open.
+
+## Objective 3 coverage reconciliation - COMPLETE - 2026-12-28
+
+Ran the read-only inventory once into `results/o3_scope_workstation_r1`. Compared its `coverage.csv` and `summary.json` with `docs/reviews/o3_scope_local_r1`: both summaries are identical; each has 144 planned cells and 108 audited current SSM cells (36 no-graph counterparts, 108 graph cells with control-only evidence). Both CSVs have 144 rows, identical cell identities and zero row differences. The standard-layout scan found zero legacy full-config candidates. It opened no target files and started no training.
+
+Known archive outside that scan's expected config layout: `results/t11_workstation_r2/full`, including flat job paths such as `jobs/ssm__graph_repair__subject_2__seed_13` (also corresponding `old__graph_repair__...` paths). These are candidate legacy graph-run locations, not evidence certified by this inventory; the scanner's expected layout is `jobs/ARM/METHOD/subject_NN/seed_N/config.json`, which does not match the flat T11 job layout. The T11 archive is documented as a separate completed 90-job archive in the existing review notes. No target artifacts were inspected for this reconciliation. TRI-HAR remains paused and T08 open.
