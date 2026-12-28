@@ -890,3 +890,13 @@ The four tests passed and the launch command was run once. The runner stopped on
 ## Physical-graph FedAvg full queue r1 - STOPPED - 2026-12-28
 
 The updated active full handoff was present. All four tests passed; the passed smoke and archived controls were available; output path was fresh. Launched `python -u -m experiments.o3_source_smoke.physical_fedavg_full` once. It stopped before any training on fold 2, seed 13: `ValueError: Source manifest mismatch: results/o3_ssm_source_pilot_31r_ws_r1/fold_02/fedavg`. Root status is `stopped`, completed jobs 0, target evaluations 0. Preserved `results/o3_physical_fedavg_full_ws_r1/status.json`; no epoch records, job checkpoints or paired audits were created. No retry. The requested 279 rounds and nine pairs remain incomplete. TRI-HAR paused, targets closed, T08 open.
+
+## Physical-graph FedAvg full queue r2 - LAUNCHING - 2026-12-28
+
+All five prescribed tests passed, including `test_real_source_manifests_and_client_order` across all nine controls. The passed smoke receipt was reused; r1 remains preserved; r2 was fresh. No Python trainer was active. Starting the full queue once via `python -u -m experiments.o3_source_smoke.physical_fedavg_full`. Targets closed, TRI-HAR paused, T08 open.
+
+r2 launch update: Runner process PID 36716 is active. First cell `fold_02_seed_13` has entered round 1/31; `round1_aggregation_check.json`, `best.pt`, `latest.pt`, heartbeat, and aggregation evidence are present. Root status remains running, completed jobs 0, target evaluations 0. The archived source-manifest gate passed for this first cell.
+
+## Physical-graph FedAvg full queue r2 - COMPLETE - 2026-12-28
+
+The five-test gate passed, including the nine-control source-manifest/client-order check. The r2 full queue completed with exit 0. Final status: `complete`, 9/9 jobs, zero target evaluations. `stage_audit.json` passed with 279 rounds. Independent file check confirmed nine `best.pt`/`latest.pt` pairs, nine `paired_audit.json` files, 31 round records per job (279 total), and `paired_results.json`. Equal-fold mean physical-minus-no-graph latest source-ideal macro-F1 delta: -0.031639; fold deltas: fold 2 -0.008918, fold 5 -0.021377, fold 15 -0.064623. Outputs preserved in `results/o3_physical_fedavg_full_ws_r2`; failed r1 remains preserved. Targets closed, TRI-HAR paused, T08 open.
