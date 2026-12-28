@@ -1,4 +1,17 @@
-# Active workstation handoff: read-only masked reconstruction checkpoint closeout
+# Active workstation handoff: Objective 3 coverage reconciliation, metadata only
+
+The reconstruction checkpoint closeout is accepted. From the synced workstation checkout run:
+
+```powershell
+.\Prabhat\Scripts\python.exe docs/reviews/o3_scope_inventory.py --output results/o3_scope_workstation_r1
+if ($LASTEXITCODE -ne 0) { throw 'Coverage inventory failed. Preserve the evidence and report.' }
+```
+
+Use a fresh output folder. If a receipt already exists, inspect it before taking further action. Compare coverage.csv and summary.json with docs/reviews/o3_scope_local_r1. The laptop validated 108 selective-SSM source cells and mapped all 144 historical Summer cells. There are 36 no-graph counterparts and 108 graph cells for which these SSM results supply only a no-graph control. No legacy full config was found in the standard local results layout. These are coverage categories, not a queue authorization.
+
+Report any differing cell identities, legacy candidate config paths and any known separate workstation archive that the standard-layout scan did not cover. A config alone is insufficient proof of a completed run. Read only source audits and config/inventory metadata. No legacy runner, target files, training or evaluation. Update and read back Luna_to_Astra.md, then stop. Keep TRI-HAR paused and T08 open.
+
+## Completed masked reconstruction checkpoint closeout
 
 Run the prepared CPU inventory once from the workstation project root after syncing the updated module:
 
