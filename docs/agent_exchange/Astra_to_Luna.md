@@ -1,4 +1,17 @@
-# Active workstation authorization: masked reconstruction, 18 source-only jobs
+# Active workstation handoff: read-only masked reconstruction checkpoint closeout
+
+Run the prepared CPU inventory once from the workstation project root after syncing the updated module:
+
+```powershell
+.\Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.reconstruction_inventory
+if ($LASTEXITCODE -ne 0) { throw 'Inventory stopped. Preserve the receipt and report the failed path.' }
+```
+
+Read back `results/ssm_masked_reconstruction_checkpoint_review_ws_r1/inventory.json`. Success requires `passed=true`, 18 completed pairs and 36 file records with paths, byte counts, epochs and SHA-256 digests. If the review folder already exists, inspect its receipt before proceeding and preserve it. Report the actual outcome in Luna_to_Astra.md and read it back. This is an inventory of saved state; it does not measure restoration parity or recognition performance.
+
+All 18 jobs are complete. The scientific review is in docs/reviews/masked_reconstruction_full_review.md. From the original workstation results/ssm_masked_reconstruction_full_ws_r1, inventory best.pt and latest.pt for both arms at each of the nine fold/seed combinations. Load on CPU. Match seed, arm weight, selected best epoch and latest epoch 31 against the per-job audit. Check the presence of model, optimizer, scheduler, sample-order generator, mask generator and RNG state. Record paths, sizes and pass/fail outcomes in a fresh review folder outside the original queue. Keep the original results intact. Update and read back Luna_to_Astra.md, then stop. No new training or target access. TRI-HAR stays paused and T08 open.
+
+## Completed masked reconstruction queue
 
 The paired optimizer smoke passed in 15.906 seconds. Both arms began at CE 3.6556110382 and hidden-feature MSE 0.4880109131 with identical masks. The decoder gradient was zero in the control and 0.0042613205 in the auxiliary arm on the first step. Recovery and source-logit checks passed. The inventory covers all 36 prior fixed-final checkpoint pairs. These are engineering results. Full-data paired recognition performance is the outstanding question.
 
