@@ -21,18 +21,27 @@ OUTPUT = common.ROOT / 'results/o3_physical_fedavg_full_ws_r2'
 SEEDS = (13, 29, 47)
 
 
-def references():
-    smoke = read(SMOKE/'smoke_audit.json')
+def references(method='fedavg'):
+    if method not in ('fedavg','fedbn'):
+        raise ValueError(method)
+    smoke_dir = SMOKE if method == 'fedavg' else common.ROOT/'results/o3_physical_fedbn_smoke_ws_r1'
+    smoke = read(smoke_dir/'smoke_audit.json')
     if (smoke['passed'], smoke['rounds'], smoke['recovered_exactly'], smoke['prediction_replay_exact'],
             smoke['full_jobs'], smoke['target_evaluations']) != (True,2,True,True,0,0):
         raise ValueError('Physical FedAvg smoke incomplete')
     if (len(smoke['counts']) != 15 or smoke['edge']['active_delta'] <= 0
             or smoke['edge']['masked_delta'] != 0):
         raise ValueError('Physical smoke client/edge check incomplete')
+    if method == 'fedbn':
+        manifest = read(smoke_dir/'manifest.json')
+        keys = {f'encoder.gin_agg.nn.1.{k}' for k in ('bias','weight','running_mean','running_var','num_batches_tracked')}
+        if (smoke['method'] != method or set(smoke['local_bn_keys']) != keys
+                or smoke['counts'] != manifest['counts']['client_windows'] or not manifest['isolation']['passed']):
+            raise ValueError('FedBN smoke state or source counts differ')
     refs = {}
     for f in common.FOLDS:
         for s in SEEDS:
-            d = _baseline_path(f,s).with_name('fedavg')
+            d = _baseline_path(f,s).with_name(method)
             parent = d.parents[1]
             a, m, cfg = read(parent/'pilot_audit.json'), read(d/'metrics.json'), read(parent/'config.json')
             spec = build_config(f,s)
@@ -40,9 +49,9 @@ def references():
                     'loss','optimizer','optimizer_groups','lr','betas','eps','clip_norm','weight_decay','scheduler',
                     'client_participation','checkpoint_selection')):
                 raise ValueError(f'Unmatched recipe at {d}')
-            method = a['methods']['fedavg']
-            if (a['passed'], a['target_evaluations'], method['rounds'], method['source_validation_prediction_replay_exact'],
-                    m['fold'],m['method'],m['client_count'],m['target_evaluations']) != (True,0,31,True,f,'fedavg',15,0):
+            audited = a['methods'][method]
+            if (a['passed'], a['target_evaluations'], audited['rounds'], audited['source_validation_prediction_replay_exact'],
+                    m['fold'],m['method'],m['client_count'],m['target_evaluations']) != (True,0,31,True,f,method,15,0):
                 raise ValueError(f'Invalid no-graph audit at {d}')
             if [r['round'] for r in m['history']] != list(range(1,32)):
                 raise ValueError(f'Incomplete no-graph history at {d}')
@@ -71,10 +80,23 @@ def check_manifest(fold, manifest, ref):
             raise ValueError(f'Source manifest mismatch in {key}: {ref}')
 
 
+def checkpoint_state(cp, method):
+    if cp['method'] != method:
+        raise ValueError('Checkpoint method mismatch')
+    if method == 'fedbn':
+        from summer_o3_federation import apply_local_state
+        keys = set(next(iter(cp['client_bn'].values())))
+        if not keys or any(set(state) != keys for state in cp['client_bn'].values()):
+            raise ValueError('Checkpoint local BN keys differ across clients')
+        return apply_local_state(cp['server'], cp['source_reference'], keys)
+    return cp['server']
+
+
 def run_cell(fold, seed, ref, job, deadline):
     f = fold['test_subject']
     cfg = build_config(f,seed)
-    cfg.update(experiment='physical_graph_clean_fedavg', methods=['fedavg'])
+    method = ref.name
+    cfg.update(experiment=f'physical_graph_clean_{method}', methods=[method])
     cfg['model']['arm'] = 'physical_clean'
     manifest = read(ref.parents[1]/'source_manifest.json')
     check_manifest(fold, manifest, ref)
@@ -102,12 +124,12 @@ def run_cell(fold, seed, ref, job, deadline):
     job.mkdir()
     atomic_json(job/'source_manifest.json',dict(manifest, initial_state_sha256=expected_digest,
                 matched_control=ref.relative_to(common.ROOT).as_posix(), model=cfg['model']))
-    observer = _first_round_observer(job,fold,'fedavg')
+    observer = _first_round_observer(job,fold,method)
     def observe(**record):
         observer(**record)
         if time.time() >= deadline-120:
             raise TimeoutError('Workstation time reserve reached')
-    m = run_federated(fold, initial,'fedavg',job,cfg,heartbeat=job/'heartbeat.json',
+    m = run_federated(fold, initial,method,job,cfg,heartbeat=job/'heartbeat.json',
           aggregation_observer=observe, evaluate_known_self=False,allow_existing_output=True,model_factory=physical_model)
     base = read(ref/'metrics.json')
     check_orders(m['history'],base['history'])
@@ -116,7 +138,7 @@ def run_cell(fold, seed, ref, job, deadline):
         cp = torch.load(job/f'{name}.pt',map_location='cpu',weights_only=False)
         if cp['round'] != epoch or cp['config'] != cfg:
             raise ValueError('Checkpoint identity mismatch')
-        model = physical_model(cp['server'],'cuda')
+        model = physical_model(checkpoint_state(cp,method),'cuda')
         scores, logits = common.evaluate_part(model,v,'cuda',job/'predictions'/'round31.npz' if name=='latest' else None)
         if name=='best':
             if epoch != 1+int(np.argmax([r['source_validation_ideal']['macro_f1'] for r in m['history']])):
@@ -136,14 +158,17 @@ def run_cell(fold, seed, ref, job, deadline):
 
 
 def main(argv=None):
-    argparse.ArgumentParser(description=__doc__).parse_args(argv)
-    refs = references()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--method', choices=['fedavg','fedbn'], default='fedavg')
+    method = parser.parse_args(argv).method
+    output = OUTPUT if method == 'fedavg' else common.ROOT/'results/o3_physical_fedbn_full_ws_r1'
+    refs = references(method)
     with queue_lock(common.ROOT/'results/.t11_device.lock'):
-        OUTPUT.mkdir(exist_ok=False)
+        output.mkdir(exist_ok=False)
         status = dict(state='running',completed_jobs=0,target_evaluations=0)
         try:
             common.configure('cuda')
-            if shutil.disk_usage(OUTPUT).free < 5*1024**3:
+            if shutil.disk_usage(output).free < 5*1024**3:
                 raise RuntimeError('Less than 5 GiB free')
             deadline = time.time()+20*3600
             rows = []
@@ -154,21 +179,28 @@ def main(argv=None):
                 for seed in SEEDS:
                     name = f'fold_{f:02d}_seed_{seed}'
                     status.update(current_job=name)
-                    atomic_json(OUTPUT/'status.json',status)
-                    rows.append(run_cell(fold,seed,refs[f,seed],OUTPUT/name,deadline))
+                    atomic_json(output/'status.json',status)
+                    rows.append(run_cell(fold,seed,refs[f,seed],output/name,deadline))
                     status['completed_jobs'] = len(rows)
-                    atomic_json(OUTPUT/'paired_results.json',rows)
+                    atomic_json(output/'paired_results.json',rows)
                 del fold
             means = {f:mean(r['physical_minus_none']['latest']['macro_f1'] for r in rows if r['fold']==f)
                      for f in common.FOLDS}
-            atomic_json(OUTPUT/'stage_audit.json',dict(passed=True,jobs=len(rows),rounds=31*len(rows),
+            if method == 'fedbn':
+                prior = read(OUTPUT/'paired_results.json')
+                avg = {(r['fold'],r['seed']):r for r in prior if r['passed'] and r['target_evaluations']==0}
+                changes = [dict(fold=r['fold'],seed=r['seed'],delta=r['physical_minus_none']['latest']['macro_f1']
+                           - avg[r['fold'],r['seed']]['physical_minus_none']['latest']['macro_f1']) for r in rows]
+                atomic_json(output/'interaction.json',dict(contrast='FedBN graph effect minus FedAvg graph effect',
+                            rows=changes,equal_fold_mean=mean(r['delta'] for r in changes)))
+            atomic_json(output/'stage_audit.json',dict(passed=True,jobs=len(rows),rounds=31*len(rows),
                         final_f1_delta_by_fold=means,equal_fold_mean=mean(means.values()),target_evaluations=0))
             status.update(state='complete',current_job=None)
         except BaseException as exc:
             status.update(state='stopped',error=repr(exc))
             raise
         finally:
-            atomic_json(OUTPUT/'status.json',status)
+            atomic_json(output/'status.json',status)
 
 
 if __name__=='__main__':

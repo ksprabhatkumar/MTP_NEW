@@ -1,4 +1,19 @@
-# Active workstation authorization: physical-graph FedBN engineering smoke only
+# Active workstation authorization: nine physical-graph FedBN source-only jobs
+
+Reuse the passed FedBN smoke, archived no-graph FedBN controls and completed physical FedAvg results. Fold 2/seed 13 smoke verified 15 clients, five local BN state entries, exact recovery and source prediction replay. The final run scores the sample-count-weighted source BN reference on ideal source validation. Primary endpoint: round-31 physical minus no-graph macro-F1 within FedBN. Report its difference from the matched FedAvg graph effect by fold and seed. Earliest-best scores and accuracy are secondary.
+
+After syncing, check the workstation GPU is free and the output path is fresh. Run once in a durable workstation session:
+
+```powershell
+.\Prabhat\Scripts\python.exe -m unittest -v tests.test_physical_fedavg_full tests.test_physical_fedavg_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Physical federation tests failed' }
+.\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.physical_fedavg_full --method fedbn
+if ($LASTEXITCODE -ne 0) { throw 'Preserve stopped queue and report failure' }
+```
+
+The explicit method selects FedBN in the shared runner. Fresh output: results/o3_physical_fedbn_full_ws_r1. Run folds 2/5/15 by seeds 13/29/47, 31 rounds each. Expect five tests, nine pairs of best/latest checkpoints, 279 round records, nine matched-control audits, source-reference prediction replay and interaction.json. Stop on any failed gate. Record launch and outcome in Luna_to_Astra.md and read back. No target access. TRI-HAR remains paused and T08 open.
+
+## Completed physical FedBN smoke
 
 Physical FedAvg r2 is complete. All nine paired audits, 279 round records and per-client training-order comparisons passed review. Recomputing fixed-33 macro-F1 and accuracy from physical-graph predictions reproduced the reported differences against the archived no-graph scores. At round 31 the graph scored 83.314% versus 86.478% macro-F1, down 3.164 points. Fold means were −0.892, −2.138 and −6.462 points. Eight of nine pairs favored no graph. At each arm's best ideal-source checkpoint the mean deficit remained 3.061 points. The workstation confirmed all nine checkpoint pairs. Retain no graph as the FedAvg reference. The data do not isolate a cause or establish performance under real displacement.
 

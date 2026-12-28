@@ -23,6 +23,7 @@ class FullPhysicalTests(unittest.TestCase):
 
     def test_archive_preflight(self):
         self.assertEqual(len(full.references()),9)
+        self.assertEqual(len(full.references('fedbn')),9)
 
     def test_production_trainer_with_physical_factory(self):
         subjects = [s for s in range(1,18) if s not in (2,3)]
@@ -35,14 +36,17 @@ class FullPhysicalTests(unittest.TestCase):
                   counts={'client_windows':{str(s):3 for s in subjects}},mean=torch.zeros(5),std=torch.ones(5))
         cfg=full.build_config(2,13)
         with tempfile.TemporaryDirectory() as tmp:
-            d=Path(tmp)/'job'
-            result=full.run_federated(fold,full.common.initial_state(13),'fedavg',d,cfg,device='cpu',
-                aggregation_observer=full._first_round_observer(d,fold,'fedavg'), round_limit=2,
-                evaluate_known_self=False, model_factory=full.physical_model)
-            full.check_orders(result['history'],result['history'])
-            self.assertTrue(full.read(d/'round1_aggregation_check.json')['passed'])
-            saved=torch.load(d/'best.pt',map_location='cpu',weights_only=False)
-            model=full.physical_model(saved['server'],'cpu')
-            _, replay=full.common.evaluate_part(model,fold['validation_ideal'],'cpu')
-            with np.load(d/'predictions/source_validation_ideal.npz') as p:
-                np.testing.assert_array_equal(p['logits'],replay)
+            for method in ('fedavg','fedbn'):
+                d=Path(tmp)/method
+                result=full.run_federated(fold,full.common.initial_state(13),method,d,cfg,device='cpu',
+                    aggregation_observer=full._first_round_observer(d,fold,method), round_limit=2,
+                    evaluate_known_self=False, model_factory=full.physical_model)
+                full.check_orders(result['history'],result['history'])
+                self.assertTrue(full.read(d/'round1_aggregation_check.json')['passed'])
+                saved=torch.load(d/'best.pt',map_location='cpu',weights_only=False)
+                model=full.physical_model(full.checkpoint_state(saved,method),'cpu')
+                latest=torch.load(d/'latest.pt',map_location='cpu',weights_only=False)
+                full.checkpoint_state(latest,method)
+                _, replay=full.common.evaluate_part(model,fold['validation_ideal'],'cpu')
+                with np.load(d/'predictions/source_validation_ideal.npz') as p:
+                    np.testing.assert_array_equal(p['logits'],replay)
