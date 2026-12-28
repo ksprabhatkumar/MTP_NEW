@@ -860,3 +860,7 @@ The fold-2, seed-13 source-only paired smoke receipt passed in 15.906 s. Startin
 ## Masked reconstruction full queue r1 - LAUNCHED - 2026-12-25
 
 All four tests passed. Reused the passing `results/ssm_masked_reconstruction_smoke_ws_r1/smoke_audit.json`; full output path was fresh and no Python trainer was active before launch. Ran `python -u -m experiments.o3_source_smoke.reconstruction_full` once. Runner PID 31696. Status is running, 0/18 jobs completed, target evaluations 0; current cell fold 2, seed 13, masked-CE arm. Output: `results/ssm_masked_reconstruction_full_ws_r1`. The authorized 18-job queue is sequential under the 20-hour cap. TRI-HAR paused, targets closed, T08 open.
+
+## Masked reconstruction checkpoint inventory - COMPLETE - 2026-12-28
+
+Ran `.\Prabhat\Scripts\python.exe -m experiments.o3_source_smoke.reconstruction_inventory` once; exit code 0. Read back `results/ssm_masked_reconstruction_checkpoint_review_ws_r1/inventory.json`: `passed=true`, 18 completed pairs, 36 checkpoint file records, `target_evaluations=0`. Inventory JSON size is 8,287 bytes. No training or target evaluation was run. TRI-HAR remains paused and T08 open.
