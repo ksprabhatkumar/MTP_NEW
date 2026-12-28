@@ -874,3 +874,19 @@ Known archive outside that scan's expected config layout: `results/t11_workstati
 ## Physical-graph FedAvg smoke r1 - COMPLETE - 2026-12-28
 
 Both `tests.test_physical_fedavg_smoke` tests passed. Ran only `python -u -m experiments.o3_source_smoke.physical_fedavg_smoke`; exit 0. Receipt `results/o3_physical_fedavg_smoke_ws_r1/smoke_audit.json` passed for two rounds. It records all 15 source-client sample counts, active sender delta 0.4388235 and masked/unavailable sender delta 0, exact round-two recovery, and exact source-validation prediction replay. `full_jobs=0`, `target_evaluations=0`; elapsed 150.266 seconds. Saved manifest, round-one/latest/replay checkpoints, source-ideal predictions and receipt. Stop at smoke for review; no full queue. TRI-HAR paused and T08 open.
+
+## Physical-graph FedAvg full-queue request - BLOCKED - 2026-12-28
+
+The requested full launch could not proceed from the current synced handoff. `Astra_to_Luna.md` still has the active heading `fixed physical graph FedAvg smoke only` and explicitly requires review of all nine matched no-graph FedAvg source references and a frozen comparison before any 31-round launch. In this checkout, `experiments/o3_source_smoke/physical_fedavg_full.py` and full-queue tests are absent; only the passed smoke runner/test exist. The requested fresh output path remains absent. No full training was started. The passed smoke remains preserved at `results/o3_physical_fedavg_smoke_ws_r1`; target evaluations remain zero. No test command for a full runner was available to run. Need the updated authorized handoff, matched-control review, runner and four tests before launch. TRI-HAR paused, targets closed, T08 open.
+
+## Physical-graph FedAvg full queue r1 - LAUNCHING - 2026-12-28
+
+The active nine-job handoff is present. All four prescribed tests passed. The two-round smoke receipt at `results/o3_physical_fedavg_smoke_ws_r1/smoke_audit.json` passed with zero full jobs and zero target evaluations. The full output folder `results/o3_physical_fedavg_full_ws_r1` is fresh and no Python trainer process was active. RTX A2000 showed 9% utilization and 1669 MiB allocated by non-Python desktop/system processes. Starting the authorized queue once with `python -u -m experiments.o3_source_smoke.physical_fedavg_full`. TRI-HAR paused, targets closed, T08 open.
+
+## Physical-graph FedAvg full queue r1 - STOPPED - 2026-12-28
+
+The four tests passed and the launch command was run once. The runner stopped on its first cell before training: `ValueError: Source manifest mismatch` at archived reference `results/o3_ssm_source_pilot_31r_ws_r1/fold_02/fedavg`. Root status is `stopped`, `completed_jobs=0`, `target_evaluations=0`, current job fold 2 seed 13. Partial status is preserved in `results/o3_physical_fedavg_full_ws_r1/status.json`; no job checkpoints or epoch records were created. No retry was made. Requested 279 rounds, checkpoint pairs and paired audits were not produced. TRI-HAR paused, targets closed, T08 open.
+
+## Physical-graph FedAvg full queue r1 - STOPPED - 2026-12-28
+
+The updated active full handoff was present. All four tests passed; the passed smoke and archived controls were available; output path was fresh. Launched `python -u -m experiments.o3_source_smoke.physical_fedavg_full` once. It stopped before any training on fold 2, seed 13: `ValueError: Source manifest mismatch: results/o3_ssm_source_pilot_31r_ws_r1/fold_02/fedavg`. Root status is `stopped`, completed jobs 0, target evaluations 0. Preserved `results/o3_physical_fedavg_full_ws_r1/status.json`; no epoch records, job checkpoints or paired audits were created. No retry. The requested 279 rounds and nine pairs remain incomplete. TRI-HAR paused, targets closed, T08 open.
