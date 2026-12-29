@@ -1,0 +1,246 @@
+{
+  "manifest_id": "o3_residual_repair_proposed_evaluation_r1",
+  "status": "proposed_pending_separate_evaluation_approval",
+  "source_artifacts_only": true,
+  "target_data_accessed": false,
+  "target_evaluations_performed": 0,
+  "models": {
+    "primary_candidate": "local_repair",
+    "matched_comparator": "graph_repair",
+    "contrast": "graph_repair minus local_repair"
+  },
+  "folds": [
+    {
+      "fold": 2,
+      "heldout_subject": 2
+    },
+    {
+      "fold": 5,
+      "heldout_subject": 5
+    },
+    {
+      "fold": 15,
+      "heldout_subject": 15
+    }
+  ],
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "checkpoint_selection": {
+    "primary": "best.pt",
+    "rule": "highest source_validation_ideal fixed-33 macro-F1; earliest round on ties",
+    "selection_data": "source validation only",
+    "latest": "listed as a secondary endpoint; not selected using target data"
+  },
+  "planned_placement_conditions": [
+    {
+      "name": "ideal",
+      "planned": true
+    },
+    {
+      "name": "self",
+      "planned": true
+    },
+    {
+      "name": "induced",
+      "planned": true,
+      "confirmatory_eligible": false,
+      "prior_inspection_disclosed": true
+    }
+  ],
+  "previously_inspected_conditions": {
+    "induced": {
+      "status": "previously inspected; report descriptively only",
+      "evidence": [
+        "docs/reviews/t13_complete_20261203/decision.txt",
+        "docs/reviews/t11_complete_20261122/analysis.json"
+      ],
+      "scope_note": "The prior T13 review reports aggregate induced results and identifies subject/fold 15 as previously inspected; this proposed manifest does not open or recompute any target data."
+    }
+  },
+  "jobs": [
+    {
+      "arm": "local_repair",
+      "fold": 2,
+      "heldout_subject": 2,
+      "seed": 13,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_02_seed_13/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_02_seed_13/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 30
+    },
+    {
+      "arm": "local_repair",
+      "fold": 2,
+      "heldout_subject": 2,
+      "seed": 29,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_02_seed_29/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_02_seed_29/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 30
+    },
+    {
+      "arm": "local_repair",
+      "fold": 2,
+      "heldout_subject": 2,
+      "seed": 47,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_02_seed_47/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_02_seed_47/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 22
+    },
+    {
+      "arm": "local_repair",
+      "fold": 5,
+      "heldout_subject": 5,
+      "seed": 13,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_05_seed_13/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_05_seed_13/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 30
+    },
+    {
+      "arm": "local_repair",
+      "fold": 5,
+      "heldout_subject": 5,
+      "seed": 29,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_05_seed_29/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_05_seed_29/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 29
+    },
+    {
+      "arm": "local_repair",
+      "fold": 5,
+      "heldout_subject": 5,
+      "seed": 47,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_05_seed_47/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_05_seed_47/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 27
+    },
+    {
+      "arm": "local_repair",
+      "fold": 15,
+      "heldout_subject": 15,
+      "seed": 13,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_15_seed_13/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_15_seed_13/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 30
+    },
+    {
+      "arm": "local_repair",
+      "fold": 15,
+      "heldout_subject": 15,
+      "seed": 29,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_15_seed_29/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_15_seed_29/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 31
+    },
+    {
+      "arm": "local_repair",
+      "fold": 15,
+      "heldout_subject": 15,
+      "seed": 47,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_15_seed_47/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_15_seed_47/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 28
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 2,
+      "heldout_subject": 2,
+      "seed": 13,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_02_seed_13/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_02_seed_13/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 27
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 2,
+      "heldout_subject": 2,
+      "seed": 29,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_02_seed_29/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_02_seed_29/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 30
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 2,
+      "heldout_subject": 2,
+      "seed": 47,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_02_seed_47/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_02_seed_47/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 22
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 5,
+      "heldout_subject": 5,
+      "seed": 13,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_05_seed_13/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_05_seed_13/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 27
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 5,
+      "heldout_subject": 5,
+      "seed": 29,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_05_seed_29/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_05_seed_29/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 27
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 5,
+      "heldout_subject": 5,
+      "seed": 47,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_05_seed_47/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_05_seed_47/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 27
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 15,
+      "heldout_subject": 15,
+      "seed": 13,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_15_seed_13/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_15_seed_13/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 30
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 15,
+      "heldout_subject": 15,
+      "seed": 29,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_15_seed_29/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_15_seed_29/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 31
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 15,
+      "heldout_subject": 15,
+      "seed": 47,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_15_seed_47/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_15_seed_47/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 27
+    }
+  ],
+  "gate": "This is a proposal only. Do not access target files until separately approved."
+}
