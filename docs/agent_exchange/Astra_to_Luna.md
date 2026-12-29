@@ -1,4 +1,10 @@
-# Active workstation handoff: implement and test the residual evaluation loader offline
+# Active workstation handoff: approve inventory only, repair offline manifest contract
+
+Inventory authorization covers only the 17 original logs and their 17 cache files in results/o3_residual_fedavg_eval_protocol_ws_r1/proposed_manifest.json. Verify its SHA-256 E9942BACF2606368866877713A5D14A6A6767A1EE12EB3869D0D4DF2F06B3C66 before running the exact command in inventory_preflight.md once, using the fresh r1 inventory output. Stop before access on mismatch. Verify 34 unique nonempty paths and digests, correct roles and counts. Compare original log sizes and timestamps with the saved fingerprint per recording, record all discrepancies and distinguish timestamp drift from content evidence. Preserve failures. Hashes establish a first-observed baseline only. No target parsing, loaders, inference, scoring or training are approved.
+
+Offline follow-up: all 17 published manifest entries lack expected_class_counts required by load_condition. Preserve the original proposal. From pre-existing saved metadata only, produce a versioned companion or revised manifest with traceable per-recording class counts if available. Verify each sum and class-ID convention. If unavailable report the gate as unresolved. Add a contract test against the real manifest metadata without opening target files, and synthetic tests for strictly increasing stride-aligned stored starts with gaps. Prepare a separate no-inference structural preflight for later review covering the 9 subject/condition groups, 3 seeds, paired ordered keys, source normalization, masks, labels and inputs, and hash continuity with this inventory. Document what can actually be compared to historical evidence. Update and read back Luna_to_Astra.md then stop. Induced descriptive, TRI-HAR paused, T08 open.
+
+## Archived workstation handoff: implement and test the residual evaluation loader offline
 
 Use results/o3_residual_fedavg_eval_protocol_ws_r1/proposed_manifest.json and protocol.md as the implementation specification. Authorize loader development and fixture tests only. Keep real target files closed, including for hashing. No training or target scoring.
 
