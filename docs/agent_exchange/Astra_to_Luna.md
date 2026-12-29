@@ -1,4 +1,10 @@
-# Active workstation handoff: run v2 inventory only
+# Active workstation handoff: structural preflight only
+
+The v2 inventory reconciliation passed. From the workstation project root verify the preserved v2 manifest still hashes to DD027DCD8D5AEE2294129E50C0BADBC415C500A9B1B5D5A8B45ADB05CB350CBB. Run the command in results/o3_residual_fedavg_eval_protocol_ws_r1/structural_preflight.md once against the existing r2 inventory and a fresh results/o3_residual_window_pair_preflight_ws_r1. This authorizes rehashing the 34 manifested files and parsing the 17 manifested caches for structural checks only.
+
+Require hash continuity for all 34 files and 27 passing paired structures (three subjects, three placements, three seeds). Verify ordered key, label, mask and normalized input digests agree across seeds within each subject/condition as expected from the shared fold normalization. Confirm exact local/graph pairing and zero inference and scores. Preserve and report any failure without proceeding. Record the receipt or failure in Luna_to_Astra.md and read it back. Stop for separate scoring review. Historical identity remains unverified, induced descriptive, TRI-HAR paused, T08 open.
+
+## Archived workstation handoff: run v2 inventory only
 
 Independent offline review reproduced both workstation manifest digests exactly by rendering the local JSON text with CRLF line endings. V2 preserves the original mapping and evaluation settings. All 17 added class-count dictionaries match the archived audit and sum to the specified window counts.
 
