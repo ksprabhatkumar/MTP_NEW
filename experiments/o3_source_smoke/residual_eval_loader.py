@@ -112,6 +112,9 @@ def load_condition(manifest: dict, subject: int, condition: str, cache_root,
     """
     cache = _explicit_dir(cache_root, "cache_root")
     spec = _condition_spec(manifest, subject, condition)
+    stride=int(manifest.get("window_eligibility",{}).get("stride_samples",0))
+    if stride!=25:
+        raise ValueError("manifest must specify the frozen 25-sample window stride")
     mean = torch.as_tensor(mean, dtype=torch.float32)
     std = torch.as_tensor(std, dtype=torch.float32)
     if mean.shape != (1, 1, 9, 5) or std.shape != mean.shape:
@@ -140,8 +143,10 @@ def load_condition(manifest: dict, subject: int, condition: str, cache_root,
             raise ValueError(f"{path.name}: nonfinite input or class ID outside 0..32")
         if not available.any(axis=1).all():
             raise ValueError(f"{path.name}: window with no available sensor")
-        if len(np.unique(starts))!=n or (starts<0).any():
-            raise ValueError(f"{path.name}: duplicate or negative stored window start")
+        if len(np.unique(starts))!=n or (starts<0).any() or (np.diff(starts)<=0).any():
+            raise ValueError(f"{path.name}: stored window starts are duplicate, negative, or not increasing")
+        if (starts % stride != 0).any():
+            raise ValueError(f"{path.name}: stored window starts are not stride-aligned")
         if np.any(raw * (~available[:,None,:,None]) != 0):
             raise ValueError(f"{path.name}: unavailable sensor values are not zero-masked")
         counts=np.bincount(labels.astype(np.int64),minlength=33)

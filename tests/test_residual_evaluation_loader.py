@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import tempfile
 import unittest
 
@@ -43,7 +44,8 @@ class ResidualEvaluationLoaderTests(unittest.TestCase):
             'heldout_subject':2,'condition':'ideal','expected_windows':3,
             'recordings':[{'manifest_source':'subject2_ideal.log',
                 'cached_expected_path':'dataset/workstation_o1/subject2_ideal.npz',
-                'expected_windows':3,'expected_class_counts':counts}]}]}
+                'expected_windows':3,'expected_class_counts':counts}]}],
+            'window_eligibility':{'stride_samples':25}}
 
     def _write_source_manifests(self, mean, std):
         for arm in loader.ARMS:
@@ -96,20 +98,48 @@ class ResidualEvaluationLoaderTests(unittest.TestCase):
             records.append({'manifest_source':src,
                 'cached_expected_path':f'dataset/workstation_o1/{Path(src).stem}.npz',
                 'expected_windows':1,'expected_class_counts':{str(label):1}})
-        manifest={'target_data_accessed':False,'target_artifact_map':[{
+        manifest={'target_data_accessed':False,'window_eligibility':{'stride_samples':25},'target_artifact_map':[{
             'heldout_subject':2,'condition':'induced','expected_windows':2,'recordings':records}]}
         part=loader.load_condition(manifest,2,'induced',self.cache,self.mean,self.std)
         self.assertEqual(part['recordings'].tolist(),['subject2_mutual4.log','subject2_mutual5.log'])
         self.assertEqual(part['window_starts'].tolist(),[75,125])
 
     def test_subject15_mutual4_is_rejected(self):
-        manifest={'target_data_accessed':False,'target_artifact_map':[{
+        manifest={'target_data_accessed':False,'window_eligibility':{'stride_samples':25},'target_artifact_map':[{
             'heldout_subject':15,'condition':'induced','expected_windows':1,
             'recordings':[{'manifest_source':'subject15_mutual4.log',
                 'cached_expected_path':'dataset/workstation_o1/subject15_mutual4.npz',
                 'expected_windows':1,'expected_class_counts':{'0':1}}]}]}
         with self.assertRaisesRegex(ValueError,'mutual4 is excluded'):
             loader.load_condition(manifest,15,'induced',self.cache,self.mean,self.std)
+
+    def test_nonincreasing_or_misaligned_starts_rejected(self):
+        self._write_cache(starts=np.asarray([0,125,75],dtype=np.int64))
+        with self.assertRaisesRegex(ValueError,'not increasing'):
+            loader.load_condition(self.manifest,2,'ideal',self.cache,self.mean,self.std)
+        self._write_cache(starts=np.asarray([0,77,125],dtype=np.int64))
+        with self.assertRaisesRegex(ValueError,'stride-aligned'):
+            loader.load_condition(self.manifest,2,'ideal',self.cache,self.mean,self.std)
+
+    def test_real_manifest_class_count_contract_uses_metadata_only(self):
+        root=Path(__file__).resolve().parents[1]
+        v1=json.loads((root/'results/o3_residual_fedavg_eval_protocol_ws_r1/proposed_manifest.json').read_text(encoding='utf-8'))
+        v2=json.loads((root/'results/o3_residual_fedavg_eval_protocol_ws_r1/proposed_manifest_v2.json').read_text(encoding='utf-8'))
+        audit=json.loads((root/'dataset/workstation_o1/audit.json').read_text(encoding='utf-8'))
+        records={row['source']:row for row in audit['recordings']}
+        old_entries=[item for condition in v1['target_artifact_map'] for item in condition['recordings']]
+        new_entries=[item for condition in v2['target_artifact_map'] for item in condition['recordings']]
+        self.assertEqual(len(old_entries),17)
+        self.assertTrue(all('expected_class_counts' not in item for item in old_entries))
+        self.assertEqual(len(new_entries),17)
+        for item in new_entries:
+            saved=records[item['manifest_source']]
+            counts={str(k):int(v) for k,v in saved['class_counts'].items()}
+            self.assertEqual(item['expected_class_counts'],counts)
+            self.assertEqual(sum(counts.values()),item['expected_windows'])
+            self.assertEqual(sum(counts.values()),saved['windows'])
+            self.assertTrue(all(0<=int(k)<=32 for k in counts))
+            self.assertEqual(item['expected_class_counts_provenance']['source'],'dataset/workstation_o1/audit.json')
 
     def test_reordered_arm_is_rejected(self):
         paired=loader.load_paired_condition(self.manifest,self.project,self.cache,2,13,'ideal')
