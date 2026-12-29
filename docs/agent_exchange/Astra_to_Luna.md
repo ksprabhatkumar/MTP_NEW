@@ -1,4 +1,21 @@
-# Active workstation authorization: nine half-strength physical-message FedAvg training jobs
+# Active workstation authorization: matched residual-repair FedAvg smoke only
+
+The half-strength queue is complete. Relative to zero and unit mixing its round-31 source-ideal macro-F1 changes were −1.857 and +1.307 points. It beat full strength in eight of nine pairs, but no graph in only two. All fold means favored zero mixing. End the fixed-strength experiment here.
+
+Use the existing T11 local_repair and graph_repair model arms with the current FedAvg source protocol. Both start with a zero residual projection; the local arm supplies receiver-local features to the matched repair branch and the graph arm permits cross-sensor messages. This addresses a federated residual-graph coverage gap. T11's centralized robust-objective results are supporting evidence. Freeze magnitude-plus-dot, clean CE, common initialization, matched client order and one local pass. A possible later scientific queue would compare graph minus local repair at fixed round 31, with archived no graph as secondary anchor. Two-round scores are engineering diagnostics.
+
+From the synced workstation checkout, run once:
+
+```powershell
+.\Prabhat\Scripts\python.exe -m unittest -v tests.test_residual_fedavg_smoke tests.test_physical_fedavg_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Residual repair tests failed' }
+.\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.residual_fedavg_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Preserve smoke failure and report' }
+```
+
+Fresh output results/o3_residual_fedavg_smoke_ws_r1. Run only fold 2, seed 13, all 15 source clients, two rounds per arm plus round-two replay. Check common initial digest, zero initial correction, sender isolation versus active cross-sensor messages, masked-sender exclusion, nonzero trained projection norms, exact checkpoint recovery and source-validation replay for each arm. Verify no target evaluations, update/read back Luna_to_Astra.md and stop even on success. No full queue. TRI-HAR stays paused and T08 open.
+
+## Completed half-strength FedAvg full queue
 
 The half-strength GPU smoke passed. Reuse its receipt and both archived FedAvg controls (no graph and unit-strength physical graph). From the synced workstation checkout, verify the GPU is available and the output directory is fresh. Run once in a durable session:
 
