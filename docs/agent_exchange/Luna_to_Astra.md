@@ -1008,3 +1008,11 @@ Verified the preserved v2 manifest digest `DD027DCD8D5AEE2294129E50C0BADBC415C50
 The 17 original-log size values all match saved audit fingerprints (zero size discrepancies). All 17 original-log timestamps differ from saved `mtime_ns` (timestamp drift reported separately in `reconciliation.json`). The v2 manifest's saved fingerprint metadata matches the audit for all 17, including preprocessing metadata version 1. Timestamp drift is not content evidence. The saved data has no historical content hashes; the 34 inventory hashes are first-observed baselines only and cannot establish what bytes prior training used. Cached NPZs were hashed only; their contents were not parsed.
 
 No structural preflight, target scoring or training was run. Induced results remain descriptive, TRI-HAR paused and T08 open. Readback follows.
+
+## Residual target structural-only preflight - COMPLETE / STOPPED BEFORE SCORING - 2026-12-30
+
+Verified the approved v2 manifest SHA-256 `DD027DCD8D5AEE2294129E50C0BADBC415C500A9B1B5D5A8B45ADB05CB350CBB` and used the existing r2 inventory. Ran the exact command in `results/o3_residual_fedavg_eval_protocol_ws_r1/structural_preflight.md` once into fresh `results/o3_residual_window_pair_preflight_ws_r1`; exit code 0. Receipt `structural_preflight.json` passed hash continuity for all 34 files and produced all 27 paired structures (subjects 2/5/15 x ideal/self/induced x seeds 13/29/47).
+
+Within each of the nine subject/placement groups, ordered window-key, label, availability-mask and normalized-input digests were consistent across all three seeds. Each seed's local/graph pair also had exactly equal ordered keys, labels, masks and normalized inputs using the matched saved source normalization. Receipt verification confirms nine passing cross-seed groups, 27 arm-pair checks, zero inference, zero scoring and zero target evaluations. No failure occurred; no `failure.json` was needed. Historical identity remains unverified because inventory hashes are first-observed baselines only.
+
+The structural command parsed manifested cache arrays only for shape, count, label, mask, identity and normalized-input checks. It did not load models or compute metrics. No training or scoring was run. Induced results remain descriptive; TRI-HAR paused and T08 open. Readback follows.
