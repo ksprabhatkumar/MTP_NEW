@@ -1016,3 +1016,12 @@ Verified the approved v2 manifest SHA-256 `DD027DCD8D5AEE2294129E50C0BADBC415C50
 Within each of the nine subject/placement groups, ordered window-key, label, availability-mask and normalized-input digests were consistent across all three seeds. Each seed's local/graph pair also had exactly equal ordered keys, labels, masks and normalized inputs using the matched saved source normalization. Receipt verification confirms nine passing cross-seed groups, 27 arm-pair checks, zero inference, zero scoring and zero target evaluations. No failure occurred; no `failure.json` was needed. Historical identity remains unverified because inventory hashes are first-observed baselines only.
 
 The structural command parsed manifested cache arrays only for shape, count, label, mask, identity and normalized-input checks. It did not load models or compute metrics. No training or scoring was run. Induced results remain descriptive; TRI-HAR paused and T08 open. Readback follows.
+
+
+## Task 6 frozen residual checkpoint scoring ? STOPPED AT INPUT STRUCTURE GATE ? 2026-12-30
+
+Implemented `experiments/o3_source_smoke/residual_frozen_score.py` and added `tests/test_residual_frozen_score.py`. The four synthetic tests passed: fixed-33 scoring and ordered prediction output, paired-input mismatch detection and equal-subject aggregation, wrong checkpoint metadata rejection, and checkpoint hash mismatch rejection. `py_compile` also passed.
+
+Before target scoring, the scorer verified the approved v2 manifest SHA-256 `DD027DCD8D5AEE2294129E50C0BADBC415C500A9B1B5D5A8B45ADB05CB350CBB` and rehashed all 34 manifested files; every file matched the r2 first-observed inventory. The gate then reloaded the first paired input (subject 2, ideal, seed 13) and found a `labels_sha256` mismatch against the saved structural receipt. The scorer stopped immediately under the handoff failure rule.
+
+No source replay was started, no target model inference was performed, and no detached evaluation worker was launched. The failure is preserved at `results/o3_residual_target_scores_ws_r1/failure.json`; this r1 output is now consumed and must not be reused. All 108 model results and 54 comparisons remain unproduced. Checkpoint-wide 36-file rehash and replay were not reached. Induced results remain descriptive, TRI-HAR paused, and T08 open. Readback follows.
