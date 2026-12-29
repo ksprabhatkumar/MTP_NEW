@@ -1,4 +1,8 @@
-# Active workstation handoff: Task 6 frozen residual checkpoint scoring
+# Active workstation handoff: Task 6 corrected frozen scoring r2
+
+Use the updated scorer and preserve the failed r1 folder and original structural receipt. Run .\Prabhat\Scripts\python.exe -m unittest tests.test_residual_frozen_score -v (six tests). If they pass, verify no scorer is active and results/o3_residual_target_scores_ws_r2 is fresh. Run .\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.residual_frozen_score once from the workstation project root. The scorer uses the structural receipt's dtype/shape/byte hash, returns the already-normalized source validation part and checks its normalization, and launches its named worker module only after preflight succeeds. Confirm the gate receipt, worker PID and running or completed status before exit. Do not invoke --worker manually. On failure preserve evidence in r2, stop and report. Apply all matrix, audit, and reporting rules below. Update and read back Luna_to_Astra.md.
+
+## Frozen evaluation specification
 
 Task 5 passed. Authorize one detached workstation evaluation of the frozen v2 protocol only. Implement a scoring entry point using residual_eval_loader and the existing audited residual-arm checkpoint restore/evaluation path. Run synthetic scoring, pairing, aggregation and wrong-checkpoint rejection tests before target inference. Verify source replay against saved predictions for both arms and both checkpoint rules. Stop on failed gates. Use fresh results/o3_residual_target_scores_ws_r1, preserve partial evidence, and never overwrite or relaunch an active evaluation.
 

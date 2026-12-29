@@ -18,7 +18,8 @@ import numpy as np
 import torch
 
 from . import common
-from .data import load_fold, _normalize
+from .data import load_fold
+from .residual_eval_structure import _array_sha as array_sha
 from . import residual_eval_loader as loader
 from .residual_fedavg_smoke import ARMS, make
 from experiments.t11_core_confirmation.common import atomic_json, queue_lock
@@ -29,7 +30,7 @@ MANIFEST_SHA256 = 'dd027dcd8d5aee2294129e50c0badbc415c500a9b1b5d5a8b45adb05cb350
 INVENTORY = ROOT / 'results/o3_residual_target_inventory_ws_r2/inventory.json'
 STRUCTURE = ROOT / 'results/o3_residual_window_pair_preflight_ws_r1/structural_preflight.json'
 CHECKPOINTS = ROOT / 'results/o3_residual_fedavg_closeout_ws_r1/checkpoint_inventory.json'
-OUTPUT = ROOT / 'results/o3_residual_target_scores_ws_r1'
+OUTPUT = ROOT / 'results/o3_residual_target_scores_ws_r2'
 CONDITIONS = loader.CONDITIONS
 SUBJECTS = loader.SUBJECTS
 SEEDS = loader.SEEDS
@@ -45,11 +46,6 @@ def sha256(path):
         for block in iter(lambda: stream.read(8 * 1024 * 1024), b''):
             digest.update(block)
     return digest.hexdigest()
-
-
-def array_sha(value):
-    value = np.ascontiguousarray(value)
-    return hashlib.sha256(value.tobytes()).hexdigest()
 
 
 def _safe_path(rel):
@@ -150,9 +146,8 @@ def _source_validation(root, fold_id, arm, seed, saved_manifest):
     validation = fold['validation_ideal']
     mean = torch.tensor(saved_manifest['mean'], dtype=torch.float32)
     std = torch.tensor(saved_manifest['std'], dtype=torch.float32)
-    if not torch.equal(mean, torch.as_tensor(saved_manifest['mean'], dtype=torch.float32)):
-        raise ValueError('Invalid persisted source mean')
-    validation = _normalize(validation, mean, std)
+    if not torch.equal(mean, fold['mean']) or not torch.equal(std, fold['std']):
+        raise ValueError('Fold normalization differs from persisted source normalization')
     return validation
 
 
@@ -279,8 +274,8 @@ def _independent_metrics(labels, predictions):
 
 
 def run_evaluation():
-    if not (OUTPUT/'gate_receipt.json').is_file() or not (OUTPUT/'launch.json').is_file():
-        raise RuntimeError('Detached worker requires the parent gate and launch receipts')
+    if not (OUTPUT/'gate_receipt.json').is_file():
+        raise RuntimeError('Detached worker requires the passing parent gate receipt')
     status = {'state':'running','completed_results':0,'target_evaluations':0,
               'pid':os.getpid(),'started':time.time()}
     atomic_json(OUTPUT/'status.json', status)
@@ -391,10 +386,10 @@ def main(argv=None):
         # Launch one detached child after every gate is recorded.
         import subprocess
         log=(OUTPUT/'worker.log').open('x',encoding='utf-8')
-        child=subprocess.Popen([sys.executable,'-u','-m',__name__,'--worker'],cwd=ROOT,
+        child=subprocess.Popen([sys.executable,'-u','-m','experiments.o3_source_smoke.residual_frozen_score','--worker'],cwd=ROOT,
                                stdout=log,stderr=subprocess.STDOUT,close_fds=True,
                                creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-        atomic_json(OUTPUT/'launch.json',{'pid':child.pid,'command':[sys.executable,'-u','-m',__name__,'--worker'],
+        atomic_json(OUTPUT/'launch.json',{'pid':child.pid,'command':[sys.executable,'-u','-m','experiments.o3_source_smoke.residual_frozen_score','--worker'],
                                           'detached':True,'output':OUTPUT.relative_to(ROOT).as_posix()})
         log.close()
         print(json.dumps({'launched':True,'pid':child.pid,'output':str(OUTPUT)},indent=2))

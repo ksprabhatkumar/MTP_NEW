@@ -19,6 +19,19 @@ class TinyModel(torch.nn.Module):
 
 
 class FrozenScoreTests(unittest.TestCase):
+    def test_structure_digest_includes_dtype_shape_and_bytes(self):
+        for value in (np.array([0, 2], dtype=np.int64), np.array([True, False]),
+                      np.ones((1, 2), dtype=np.float32)):
+            expected = hashlib.sha256(str(value.dtype).encode() + str(value.shape).encode()
+                                      + value.tobytes()).hexdigest()
+            self.assertEqual(scorer.array_sha(torch.from_numpy(value)), expected)
+
+    def test_source_validation_is_already_normalized(self):
+        part = {'x': torch.tensor([1.0])}
+        fold = {'validation_ideal': part, 'mean': torch.tensor([2.0]), 'std': torch.tensor([3.0])}
+        with patch.object(scorer, 'load_fold', return_value=fold):
+            self.assertIs(scorer._source_validation(None, 2, 'local_repair', 13, fold), part)
+
     def test_synthetic_scoring_emits_fixed33_metrics_and_ordered_predictions(self):
         part = {'x': torch.zeros((3, 2, 1, 1)), 'a': torch.ones((3, 1), dtype=torch.bool),
                 'y': torch.tensor([2, 4, 2]), 'subjects': np.array([2, 2, 2]),
