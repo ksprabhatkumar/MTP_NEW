@@ -1,0 +1,654 @@
+{
+  "manifest_id": "o3_residual_repair_target_protocol_r1",
+  "status": "proposed_pending_approval",
+  "scope": "Evaluation protocol only; no trainer, target file, or target cache was opened.",
+  "target_data_accessed": false,
+  "target_evaluations_performed": 0,
+  "arms": {
+    "primary_candidate": "local_repair",
+    "matched_comparator": "graph_repair",
+    "paired_contrast": "graph_repair minus local_repair"
+  },
+  "folds_subjects": [
+    2,
+    5,
+    15
+  ],
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "checkpoints": [
+    {
+      "arm": "local_repair",
+      "fold": 2,
+      "heldout_subject": 2,
+      "seed": 13,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_02_seed_13/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_02_seed_13/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 30
+    },
+    {
+      "arm": "local_repair",
+      "fold": 2,
+      "heldout_subject": 2,
+      "seed": 29,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_02_seed_29/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_02_seed_29/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 30
+    },
+    {
+      "arm": "local_repair",
+      "fold": 2,
+      "heldout_subject": 2,
+      "seed": 47,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_02_seed_47/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_02_seed_47/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 22
+    },
+    {
+      "arm": "local_repair",
+      "fold": 5,
+      "heldout_subject": 5,
+      "seed": 13,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_05_seed_13/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_05_seed_13/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 30
+    },
+    {
+      "arm": "local_repair",
+      "fold": 5,
+      "heldout_subject": 5,
+      "seed": 29,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_05_seed_29/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_05_seed_29/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 29
+    },
+    {
+      "arm": "local_repair",
+      "fold": 5,
+      "heldout_subject": 5,
+      "seed": 47,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_05_seed_47/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_05_seed_47/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 27
+    },
+    {
+      "arm": "local_repair",
+      "fold": 15,
+      "heldout_subject": 15,
+      "seed": 13,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_15_seed_13/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_15_seed_13/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 30
+    },
+    {
+      "arm": "local_repair",
+      "fold": 15,
+      "heldout_subject": 15,
+      "seed": 29,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_15_seed_29/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_15_seed_29/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 31
+    },
+    {
+      "arm": "local_repair",
+      "fold": 15,
+      "heldout_subject": 15,
+      "seed": 47,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_15_seed_47/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/local_repair/fold_15_seed_47/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 28
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 2,
+      "heldout_subject": 2,
+      "seed": 13,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_02_seed_13/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_02_seed_13/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 27
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 2,
+      "heldout_subject": 2,
+      "seed": 29,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_02_seed_29/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_02_seed_29/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 30
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 2,
+      "heldout_subject": 2,
+      "seed": 47,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_02_seed_47/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_02_seed_47/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 22
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 5,
+      "heldout_subject": 5,
+      "seed": 13,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_05_seed_13/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_05_seed_13/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 27
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 5,
+      "heldout_subject": 5,
+      "seed": 29,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_05_seed_29/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_05_seed_29/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 27
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 5,
+      "heldout_subject": 5,
+      "seed": 47,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_05_seed_47/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_05_seed_47/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 27
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 15,
+      "heldout_subject": 15,
+      "seed": 13,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_15_seed_13/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_15_seed_13/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 30
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 15,
+      "heldout_subject": 15,
+      "seed": 29,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_15_seed_29/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_15_seed_29/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 31
+    },
+    {
+      "arm": "graph_repair",
+      "fold": 15,
+      "heldout_subject": 15,
+      "seed": 47,
+      "best_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_15_seed_47/best.pt",
+      "latest_checkpoint": "results/o3_residual_fedavg_full_ws_r1/graph_repair/fold_15_seed_47/latest.pt",
+      "primary_checkpoint": "best.pt",
+      "source_best_round": 27
+    }
+  ],
+  "checkpoint_rules": {
+    "primary": "best.pt",
+    "rule": "maximum source-validation ideal fixed-33 macro-F1, earliest round on ties",
+    "secondary_sensitivity": "latest.pt (round 31)",
+    "selection_uses_target": false
+  },
+  "normalization": {
+    "feature_mode": "mag_dot",
+    "rule": "use saved per-fold source-ideal-training mean/std; do not refit on any placement condition",
+    "availability": "apply the saved per-window sensor availability mask identically to both arms",
+    "manifest_alignment": {
+      "2": {
+        "passed": true,
+        "feature_mode": "mag_dot",
+        "train_windows": 25038,
+        "same_persisted_normalization_across_arms_and_seeds": true,
+        "normalization_sha256": "4b340622b21af77e39b760c86bc21e7b2750012a2a42dddb682948918c1a336e",
+        "normalization_source": "paired full-run source_manifest.json files"
+      },
+      "5": {
+        "passed": true,
+        "feature_mode": "mag_dot",
+        "train_windows": 24932,
+        "same_persisted_normalization_across_arms_and_seeds": true,
+        "normalization_sha256": "643836f1e3de1a9aa20f678197e7e974a0b6e61c44087ff0d2cdea87e575004b",
+        "normalization_source": "paired full-run source_manifest.json files"
+      },
+      "15": {
+        "passed": true,
+        "feature_mode": "mag_dot",
+        "train_windows": 25221,
+        "same_persisted_normalization_across_arms_and_seeds": true,
+        "normalization_sha256": "be7e11988431eda471f31c31ee443dbc7ce9bea74067d57767ce8dcb01a6e1f0",
+        "normalization_source": "paired full-run source_manifest.json files"
+      }
+    }
+  },
+  "target_artifact_map": [
+    {
+      "heldout_subject": 2,
+      "condition": "ideal",
+      "recordings": [
+        {
+          "manifest_source": "subject2_ideal.log",
+          "original_expected_path": "har_data/REALDISP/subject2_ideal.log",
+          "cached_expected_path": "dataset/workstation_o1/subject2_ideal.npz",
+          "expected_windows": 1820,
+          "manifest_fingerprint_only": {
+            "bytes": 182333852,
+            "mtime_ns": 1784043554527765300,
+            "version": 1
+          },
+          "content_sha256_available": false
+        }
+      ],
+      "expected_windows": 1820,
+      "excluded_recordings_for_fold": [
+        "subject13_self.log",
+        "subject15_mutual4.log",
+        "subject6_self.log"
+      ]
+    },
+    {
+      "heldout_subject": 2,
+      "condition": "self",
+      "recordings": [
+        {
+          "manifest_source": "subject2_self.log",
+          "original_expected_path": "har_data/REALDISP/subject2_self.log",
+          "cached_expected_path": "dataset/workstation_o1/subject2_self.npz",
+          "expected_windows": 1974,
+          "manifest_fingerprint_only": {
+            "bytes": 164333657,
+            "mtime_ns": 1784043560926880500,
+            "version": 1
+          },
+          "content_sha256_available": false
+        }
+      ],
+      "expected_windows": 1974,
+      "excluded_recordings_for_fold": [
+        "subject13_self.log",
+        "subject15_mutual4.log",
+        "subject6_self.log"
+      ]
+    },
+    {
+      "heldout_subject": 2,
+      "condition": "induced",
+      "recordings": [
+        {
+          "manifest_source": "subject2_mutual4.log",
+          "original_expected_path": "har_data/REALDISP/subject2_mutual4.log",
+          "cached_expected_path": "dataset/workstation_o1/subject2_mutual4.npz",
+          "expected_windows": 2274,
+          "manifest_fingerprint_only": {
+            "bytes": 189063050,
+            "mtime_ns": 1784043555906617800,
+            "version": 1
+          },
+          "content_sha256_available": false
+        },
+        {
+          "manifest_source": "subject2_mutual5.log",
+          "original_expected_path": "har_data/REALDISP/subject2_mutual5.log",
+          "cached_expected_path": "dataset/workstation_o1/subject2_mutual5.npz",
+          "expected_windows": 2237,
+          "manifest_fingerprint_only": {
+            "bytes": 161170447,
+            "mtime_ns": 1784043557188578100,
+            "version": 1
+          },
+          "content_sha256_available": false
+        },
+        {
+          "manifest_source": "subject2_mutual6.log",
+          "original_expected_path": "har_data/REALDISP/subject2_mutual6.log",
+          "cached_expected_path": "dataset/workstation_o1/subject2_mutual6.npz",
+          "expected_windows": 2157,
+          "manifest_fingerprint_only": {
+            "bytes": 193076548,
+            "mtime_ns": 1784043558825401500,
+            "version": 1
+          },
+          "content_sha256_available": false
+        },
+        {
+          "manifest_source": "subject2_mutual7.log",
+          "original_expected_path": "har_data/REALDISP/subject2_mutual7.log",
+          "cached_expected_path": "dataset/workstation_o1/subject2_mutual7.npz",
+          "expected_windows": 1863,
+          "manifest_fingerprint_only": {
+            "bytes": 87014933,
+            "mtime_ns": 1784043559528989900,
+            "version": 1
+          },
+          "content_sha256_available": false
+        }
+      ],
+      "expected_windows": 8531,
+      "excluded_recordings_for_fold": [
+        "subject13_self.log",
+        "subject15_mutual4.log",
+        "subject6_self.log"
+      ]
+    },
+    {
+      "heldout_subject": 5,
+      "condition": "ideal",
+      "recordings": [
+        {
+          "manifest_source": "subject5_ideal.log",
+          "original_expected_path": "har_data/REALDISP/subject5_ideal.log",
+          "cached_expected_path": "dataset/workstation_o1/subject5_ideal.npz",
+          "expected_windows": 1859,
+          "manifest_fingerprint_only": {
+            "bytes": 221269689,
+            "mtime_ns": 1784043567020009300,
+            "version": 1
+          },
+          "content_sha256_available": false
+        }
+      ],
+      "expected_windows": 1859,
+      "excluded_recordings_for_fold": [
+        "subject13_self.log",
+        "subject15_mutual4.log",
+        "subject6_self.log"
+      ]
+    },
+    {
+      "heldout_subject": 5,
+      "condition": "self",
+      "recordings": [
+        {
+          "manifest_source": "subject5_self.log",
+          "original_expected_path": "har_data/REALDISP/subject5_self.log",
+          "cached_expected_path": "dataset/workstation_o1/subject5_self.npz",
+          "expected_windows": 1891,
+          "manifest_fingerprint_only": {
+            "bytes": 153781561,
+            "mtime_ns": 1784043573760482300,
+            "version": 1
+          },
+          "content_sha256_available": false
+        }
+      ],
+      "expected_windows": 1891,
+      "excluded_recordings_for_fold": [
+        "subject13_self.log",
+        "subject15_mutual4.log",
+        "subject6_self.log"
+      ]
+    },
+    {
+      "heldout_subject": 5,
+      "condition": "induced",
+      "recordings": [
+        {
+          "manifest_source": "subject5_mutual4.log",
+          "original_expected_path": "har_data/REALDISP/subject5_mutual4.log",
+          "cached_expected_path": "dataset/workstation_o1/subject5_mutual4.npz",
+          "expected_windows": 2038,
+          "manifest_fingerprint_only": {
+            "bytes": 136491633,
+            "mtime_ns": 1784043568203533300,
+            "version": 1
+          },
+          "content_sha256_available": false
+        },
+        {
+          "manifest_source": "subject5_mutual5.log",
+          "original_expected_path": "har_data/REALDISP/subject5_mutual5.log",
+          "cached_expected_path": "dataset/workstation_o1/subject5_mutual5.npz",
+          "expected_windows": 1128,
+          "manifest_fingerprint_only": {
+            "bytes": 168421265,
+            "mtime_ns": 1784043569626680800,
+            "version": 1
+          },
+          "content_sha256_available": false
+        },
+        {
+          "manifest_source": "subject5_mutual6.log",
+          "original_expected_path": "har_data/REALDISP/subject5_mutual6.log",
+          "cached_expected_path": "dataset/workstation_o1/subject5_mutual6.npz",
+          "expected_windows": 2139,
+          "manifest_fingerprint_only": {
+            "bytes": 222077324,
+            "mtime_ns": 1784043571586857100,
+            "version": 1
+          },
+          "content_sha256_available": false
+        },
+        {
+          "manifest_source": "subject5_mutual7.log",
+          "original_expected_path": "har_data/REALDISP/subject5_mutual7.log",
+          "cached_expected_path": "dataset/workstation_o1/subject5_mutual7.npz",
+          "expected_windows": 1879,
+          "manifest_fingerprint_only": {
+            "bytes": 95400620,
+            "mtime_ns": 1784043572417312400,
+            "version": 1
+          },
+          "content_sha256_available": false
+        }
+      ],
+      "expected_windows": 7184,
+      "excluded_recordings_for_fold": [
+        "subject13_self.log",
+        "subject15_mutual4.log",
+        "subject6_self.log"
+      ]
+    },
+    {
+      "heldout_subject": 15,
+      "condition": "ideal",
+      "recordings": [
+        {
+          "manifest_source": "subject15_ideal.log",
+          "original_expected_path": "har_data/REALDISP/subject15_ideal.log",
+          "cached_expected_path": "dataset/workstation_o1/subject15_ideal.npz",
+          "expected_windows": 1485,
+          "manifest_fingerprint_only": {
+            "bytes": 181469554,
+            "mtime_ns": 1784043596367951000,
+            "version": 1
+          },
+          "content_sha256_available": false
+        }
+      ],
+      "expected_windows": 1485,
+      "excluded_recordings_for_fold": [
+        "subject13_self.log",
+        "subject15_mutual4.log",
+        "subject6_self.log"
+      ]
+    },
+    {
+      "heldout_subject": 15,
+      "condition": "self",
+      "recordings": [
+        {
+          "manifest_source": "subject15_self.log",
+          "original_expected_path": "har_data/REALDISP/subject15_self.log",
+          "cached_expected_path": "dataset/workstation_o1/subject15_self.npz",
+          "expected_windows": 1737,
+          "manifest_fingerprint_only": {
+            "bytes": 177481526,
+            "mtime_ns": 1784043546500253300,
+            "version": 1
+          },
+          "content_sha256_available": false
+        }
+      ],
+      "expected_windows": 1737,
+      "excluded_recordings_for_fold": [
+        "subject13_self.log",
+        "subject15_mutual4.log",
+        "subject6_self.log"
+      ]
+    },
+    {
+      "heldout_subject": 15,
+      "condition": "induced",
+      "recordings": [
+        {
+          "manifest_source": "subject15_mutual5.log",
+          "original_expected_path": "har_data/REALDISP/subject15_mutual5.log",
+          "cached_expected_path": "dataset/workstation_o1/subject15_mutual5.npz",
+          "expected_windows": 2081,
+          "manifest_fingerprint_only": {
+            "bytes": 245342738,
+            "mtime_ns": 1784043598499888700,
+            "version": 1
+          },
+          "content_sha256_available": false
+        },
+        {
+          "manifest_source": "subject15_mutual6.log",
+          "original_expected_path": "har_data/REALDISP/subject15_mutual6.log",
+          "cached_expected_path": "dataset/workstation_o1/subject15_mutual6.npz",
+          "expected_windows": 1870,
+          "manifest_fingerprint_only": {
+            "bytes": 104510911,
+            "mtime_ns": 1784043599342410300,
+            "version": 1
+          },
+          "content_sha256_available": false
+        },
+        {
+          "manifest_source": "subject15_mutual7.log",
+          "original_expected_path": "har_data/REALDISP/subject15_mutual7.log",
+          "cached_expected_path": "dataset/workstation_o1/subject15_mutual7.npz",
+          "expected_windows": 1578,
+          "manifest_fingerprint_only": {
+            "bytes": 161047816,
+            "mtime_ns": 1784043545077167300,
+            "version": 1
+          },
+          "content_sha256_available": false
+        }
+      ],
+      "expected_windows": 5529,
+      "excluded_recordings_for_fold": [
+        "subject13_self.log",
+        "subject15_mutual4.log",
+        "subject6_self.log"
+      ]
+    }
+  ],
+  "window_eligibility": {
+    "source": "prepare_workstation_data.py and saved workstation_o1 audit/fold manifests",
+    "window_length_samples": 50,
+    "stride_samples": 25,
+    "starts": "0,25,50,... through the last complete 50-sample window",
+    "label_per_window": "mode of the 50 raw activity labels; Counter.most_common(1) gives first encountered class on a tie",
+    "drop": "raw activity label 0 windows are omitted before caching",
+    "mapping": "raw activity labels 1..33 map to class IDs 0..32 by subtracting 1",
+    "sensor_availability": "per sensor available unless all selected sensor values across the 50 samples and six channels were missing; keep cached windows and pass availability mask; stop if a window has no available sensor",
+    "fold_file_exclusion": "follow each frozen fold_preflight recordings list exactly; subject15_mutual4.log is excluded from fold-15 induced scoring; never add it back"
+  },
+  "scoring": {
+    "unit": "all eligible windows pooled within one subject x condition x fold x seed x arm x checkpoint rule",
+    "fixed33_macro_f1": "mean of per-class F1 for class IDs 0..32 using zero_division=0, including classes absent from true labels",
+    "accuracy": "number of correct predictions divided by all eligible windows",
+    "support": "report true-label support for all 33 class IDs",
+    "confusion": "33x33 confusion matrix with rows/columns class IDs 0..32",
+    "selection": "target metrics never select checkpoints or alter normalization"
+  },
+  "identical_window_pairing": {
+    "pair_key": [
+      "heldout_subject",
+      "condition",
+      "recording",
+      "window_start"
+    ],
+    "procedure": "Build each fold/condition input and ordered window-ID/label array once, then score both arm checkpoints on that same tensor/order. Before score comparison assert exact equality of IDs, labels, availability masks and source normalization; record predictions separately. For induced concatenate the frozen recording list in manifest order.",
+    "planned_primary_scores": 54,
+    "latest_secondary_scores": 54,
+    "induced_comparison": "descriptive only"
+  },
+  "aggregation": {
+    "report": "all per-fold/seed/condition/arm/checkpoint metrics and supports",
+    "paired_delta": "within each fold, seed, condition and checkpoint rule compute graph_repair minus local_repair on identical windows",
+    "summary": "average the three seed-level paired deltas within each held-out subject, then report the three subject means and their equal-weight mean; do not pool windows or treat seeds as independent participants",
+    "independent_units": 3
+  },
+  "previously_inspected_conditions": {
+    "induced": {
+      "classification": "previously inspected; descriptive only; not untouched confirmatory evidence",
+      "references": [
+        "docs/reviews/t13_complete_20261203/decision.txt:32",
+        "docs/reviews/t11_complete_20261122/analysis.json"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "rule": "placement files, exclusions and expected counts",
+      "source": "results/summer_o1_session_20261017_232945/training/fold_preflight.json (recordings/counts/excluded_recordings for folds 2,5,15)"
+    },
+    {
+      "rule": "source label/condition identifiers and source-only policy; normalization procedure",
+      "source": "experiments/o3_source_smoke/data.py:16-18,24-35,87-106,145-184 (source loader intentionally excludes heldout/test files)"
+    },
+    {
+      "rule": "REALDISP artifact naming, 50/25 window construction, majority label, raw label mapping and availability construction",
+      "source": "prepare_workstation_data.py:16-20,24-32,47-55"
+    },
+    {
+      "rule": "scenario partitioning and training-fold normalization reference",
+      "source": "workstation_experiments.py:69-125"
+    },
+    {
+      "rule": "fixed-33 metrics and inference contract",
+      "source": "workstation_experiments.py:147-180; experiments/o3_source_smoke/common.py:207-234"
+    },
+    {
+      "rule": "source-best checkpoint selection, checkpoint paths and fixed rounds",
+      "source": "results/o3_residual_fedavg_closeout_ws_r1/evaluation_manifest_proposed.json and each saved job metrics.json/source_manifest.json"
+    },
+    {
+      "rule": "paired seeds within subject; ideal/self/induced separate; only three independent subjects",
+      "source": "docs/reviews/next_stage_source_review/decision.md:49-51"
+    },
+    {
+      "rule": "induced previously inspected, descriptive only",
+      "source": "docs/reviews/t13_complete_20261203/decision.txt:32"
+    }
+  ],
+  "unresolved_before_execution": [
+    {
+      "item": "Target file presence and content identity",
+      "detail": "The saved audit has byte count, modification time and preprocessing version metadata but no content SHA-256. Expected paths and counts are mapped; actual files and cached arrays remain unverified because target files were kept closed."
+    },
+    {
+      "item": "Dedicated current-model target loader",
+      "detail": "experiments/o3_source_smoke/data.py is explicitly source-only and rejects heldout subjects/induced data. common.evaluate_part can score a supplied normalized part, but no current residual-repair target loader enforces the proposed map, persisted normalization and shared-window assertions."
+    },
+    {
+      "item": "Class names",
+      "detail": "Numeric class mapping 0..32 is specified and sufficient for metrics. A readable activity-name mapping was not present in the inspected manifests/code; add only if named-class reporting is required."
+    },
+    {
+      "item": "Target access authorization",
+      "detail": "Separate approval is required before checking expected target file existence, reading any .npz/.log, computing actual window IDs or scores, or implementing/running the target loader."
+    }
+  ],
+  "gate": "This manifest is a proposal only. No target artifacts opened and no evaluation performed. Keep induced results descriptive; keep TRI-HAR paused and T08 open."
+}
