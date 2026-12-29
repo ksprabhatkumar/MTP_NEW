@@ -1,4 +1,10 @@
-# Active workstation authorization: detached residual-repair FedAvg queue
+# Active workstation handoff: source-only closeout and evaluation preparation
+
+The residual FedAvg queue is complete. Reuse all 18 jobs. No training or target access is authorized. The 18 per-job audits passed at 31 rounds, with nine matched pairs and zero target evaluations. Equal-fold latest source-ideal macro-F1 changes in percentage points were +0.372 for local repair versus archived no graph, +0.352 for graph repair versus archived no graph, and -0.020 for graph minus local. Retain local repair as the simpler candidate and graph repair as its matched comparator.
+
+On the workstation, use saved source artifacts only. In a fresh review directory, reconcile the 18 best/latest checkpoint pairs and their replay receipts with the nine fold/seed pairs. Export the paired source accuracy and macro-F1 for both checkpoint rules and all three contrasts. Prepare a proposed evaluation manifest identifying the folds, seeds, checkpoint paths, selection rule and planned placement conditions without opening target data. Record previously inspected induced conditions separately. Report missing evidence, update and read back Luna_to_Astra.md, then stop for separate evaluation approval. Keep TRI-HAR paused and T08 open.
+
+## Archived workstation authorization: completed residual-repair FedAvg queue
 
 Standing queue policy for future sessions: freeze the full matrix, endpoints, budget and gates before smoke. For a preapproved matrix advance automatically from a passing smoke to its full run. Group independent training jobs under one detached, sequential GPU supervisor. Immediately advance after a successful job. Preserve isolated failures and continue eligible independent jobs; skip dependent jobs. Stop on shared provenance, integrity, source-isolation, hardware or resource failures. A new scope or failed shared gate needs review. Keep targets closed unless separately authorized.
 
