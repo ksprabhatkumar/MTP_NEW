@@ -1,4 +1,12 @@
-# Active workstation handoff: approve inventory only, repair offline manifest contract
+# Active workstation handoff: run v2 inventory only
+
+Independent offline review reproduced both workstation manifest digests exactly by rendering the local JSON text with CRLF line endings. V2 preserves the original mapping and evaluation settings. All 17 added class-count dictionaries match the archived audit and sum to the specified window counts.
+
+From the workstation root run the exact command in results/o3_residual_fedavg_eval_protocol_ws_r1/inventory_preflight_v2.md once, using the preserved proposed_manifest_v2.json, expected raw-file SHA-256 DD027DCD8D5AEE2294129E50C0BADBC415C500A9B1B5D5A8B45ADB05CB350CBB and fresh results/o3_residual_target_inventory_ws_r2. Do not rewrite or normalize either file to pass the gate. Stop before target access on any digest mismatch. Only the 17 manifested logs and 17 cache files may be read for metadata and hashing.
+
+Inspect inventory.json even on a successful exit. Verify 34 unique nonempty paths and hashes and the 17/17 role split. Reconcile original sizes and preprocessing-version metadata, and report timestamp drift separately. Presence alone does not clear integrity discrepancies. Preserve output and report exceptions. First-observed hashes are the baseline for later checks. Update and read back Luna_to_Astra.md, then stop. Structural preflight, target parsing, inference and scoring are pending separate approval. No training. Induced descriptive, TRI-HAR paused, T08 open.
+
+## Archived workstation handoff: inventory only and offline manifest contract
 
 Inventory authorization covers only the 17 original logs and their 17 cache files in results/o3_residual_fedavg_eval_protocol_ws_r1/proposed_manifest.json. Verify its SHA-256 E9942BACF2606368866877713A5D14A6A6767A1EE12EB3869D0D4DF2F06B3C66 before running the exact command in inventory_preflight.md once, using the fresh r1 inventory output. Stop before access on mismatch. Verify 34 unique nonempty paths and digests, correct roles and counts. Compare original log sizes and timestamps with the saved fingerprint per recording, record all discrepancies and distinguish timestamp drift from content evidence. Preserve failures. Hashes establish a first-observed baseline only. No target parsing, loaders, inference, scoring or training are approved.
 
