@@ -1,4 +1,25 @@
-# Active workstation authorization: matched residual-repair FedAvg smoke only
+# Active workstation authorization: detached residual-repair FedAvg queue
+
+Standing queue policy for future sessions: freeze the full matrix, endpoints, budget and gates before smoke. For a preapproved matrix advance automatically from a passing smoke to its full run. Group independent training jobs under one detached, sequential GPU supervisor. Immediately advance after a successful job. Preserve isolated failures and continue eligible independent jobs; skip dependent jobs. Stop on shared provenance, integrity, source-isolation, hardware or resource failures. A new scope or failed shared gate needs review. Keep targets closed unless separately authorized.
+
+Both residual arms passed the two-round smoke. The 18-job full matrix is authorized now. Two arms (local_repair and graph_repair), three folds (2,5,15), three seeds (13,29,47), 31 FedAvg rounds each, clean CE and matched magnitude-plus-dot inputs. Primary contrast: round-31 source-ideal fixed-33 macro-F1, graph repair minus local repair. Secondary: accuracy, earliest-best checkpoint and each arm versus the archived no-graph control. No target evaluation. Preserve every job's checkpoints, history, paired audit and log. TRI-HAR paused; T08 open.
+
+From the updated workstation project root, run once:
+
+```powershell
+$python = (Resolve-Path '.\Prabhat\Scripts\python.exe').Path
+& $python -m unittest -v tests.test_residual_queue tests.test_residual_fedavg_smoke tests.test_physical_fedavg_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Regression gate failed' }
+$root = (Get-Location).Path
+$run = Join-Path $root 'results/o3_residual_fedavg_full_ws_r1'
+if ((Test-Path $run) -or (Test-Path "$run.stdout.log") -or (Test-Path "$run.stderr.log")) { throw 'Existing launch evidence: inspect before proceeding' }
+$runner = Start-Process -FilePath $python -ArgumentList '-u','-m','experiments.o3_source_smoke.residual_fedavg_full' -WorkingDirectory $root -RedirectStandardOutput "$run.stdout.log" -RedirectStandardError "$run.stderr.log" -WindowStyle Hidden -PassThru
+$runner.Id
+```
+
+Verify GPU availability before launch. Confirm supervisor PID, status file and first worker log before closing CLI. Reuse the smoke; do not launch a second supervisor. Both arms are independent. A single job failure preserves its log and allows the next independent job. Two failures within an arm skip its remaining jobs and advance to the other arm unless the failure affects the shared queue. Jobs have separate worker processes and exclusive fresh folders. A partial queue saves only available pairs and has no overall effect estimate. Respect the 20-hour cap. At completion verify 18 passing jobs, 558 rounds, 18 checkpoint pairs, nine paired comparisons and zero target evaluations. Update/read back Luna_to_Astra.md at launch and completion or failure.
+
+## Completed residual smoke
 
 The half-strength queue is complete. Relative to zero and unit mixing its round-31 source-ideal macro-F1 changes were −1.857 and +1.307 points. It beat full strength in eight of nine pairs, but no graph in only two. All fold means favored zero mixing. End the fixed-strength experiment here.
 

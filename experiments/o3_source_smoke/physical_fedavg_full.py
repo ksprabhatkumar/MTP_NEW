@@ -119,13 +119,21 @@ def half_controls(refs):
     return controls
 
 
-def run_cell(fold, seed, ref, job, deadline, *, full_delta=None):
+def run_cell(fold, seed, ref, job, deadline, *, full_delta=None, repair_arm=None):
     f = fold['test_subject']
     cfg = build_config(f,seed)
     method = ref.name
     cfg.update(experiment=f'physical_graph_clean_{method}', methods=[method])
     cfg['model']['arm'] = 'physical_clean'
     factory = physical_model
+    if repair_arm is not None:
+        from functools import partial
+        from .residual_fedavg_smoke import ARMS, make
+        if repair_arm not in ARMS or full_delta is not None or method != 'fedavg':
+            raise ValueError('Invalid residual training configuration')
+        factory = partial(make, arm=repair_arm)
+        cfg.update(experiment='residual_repair_clean_fedavg')
+        cfg['model']['arm'] = repair_arm
     if full_delta is not None:
         from .half_physical_smoke import half_model
         factory = half_model
@@ -186,6 +194,9 @@ def run_cell(fold, seed, ref, job, deadline, *, full_delta=None):
                 raise ValueError('Replayed score differs')
             deltas[name][metric] = scores[metric]-other[metric]
     result = dict(passed=True,fold=f,seed=seed,rounds=31,physical_minus_none=deltas,target_evaluations=0)
+    if repair_arm is not None:
+        result['arm'] = repair_arm
+        result['repair_minus_none'] = result.pop('physical_minus_none')
     if full_delta is not None:
         result.update(physical_message_scale=.5,half_minus_none=deltas,half_minus_full={
             epoch:{metric:value-full_delta[epoch][metric] for metric,value in scores.items()}
