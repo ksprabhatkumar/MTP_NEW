@@ -904,3 +904,13 @@ The five-test gate passed, including the nine-control source-manifest/client-ord
 ## Physical-graph FedBN smoke r1 - COMPLETE - 2026-12-28
 
 Both prescribed tests passed. Ran only `python -u -m experiments.o3_source_smoke.physical_fedbn_smoke`; exit 0. Receipt `results/o3_physical_fedbn_smoke_ws_r1/smoke_audit.json` passed for two rounds: all 15 client counts recorded; sender influence was nonzero (0.4388235) and unavailable-sender delta was zero; client-local BN keys were retained; implementation assertions verified server BN remained at initialization and weighted source BN equaled the sample-count-weighted client BN reference for every tracked key. Exact round-two recovery and source prediction replay passed. `full_jobs=0`, `target_evaluations=0`; elapsed 126.297 seconds. Saved manifest, round-one/latest/replay checkpoints, source predictions and receipt. Stop for review; no full FedBN queue. Targets closed, TRI-HAR paused, T08 open.
+
+## Physical-graph FedBN full queue r1 - LAUNCHING - 2026-12-28
+
+All five prescribed tests passed, including the real source-manifest/client-order check for all nine archived controls. The FedBN smoke receipt passed; output path `results/o3_physical_fedbn_full_ws_r1` is fresh; no Python trainer was active. RTX A2000 showed 13% and 1971 MiB system/desktop usage. Starting `python -u -m experiments.o3_source_smoke.physical_fedavg_full --method fedbn` once. Targets closed, TRI-HAR paused, T08 open.
+
+FedBN r1 live update: runner PID 38704 is active. First cell `fold_02_seed_13` advanced to round 1/31 and wrote its heartbeat. Root status is running, 0/9 jobs completed, target evaluations 0. Archived source-manifest validation passed for the first cell.
+
+## Physical-graph FedBN full queue r1 - COMPLETE - 2026-12-29
+
+The authorized nine-job queue finished. Final `status.json` reports `state=complete`, `completed_jobs=9`, and `target_evaluations=0`. `stage_audit.json` passed with 279 rounds. Independent inventory found nine job folders, nine `best.pt`/`latest.pt` pairs, nine `paired_audit.json` files, `interaction.json`, and `paired_results.json`. Per-stage audit reports equal-fold mean physical-minus-no-graph latest source-ideal macro-F1 delta -0.031670; fold deltas: fold 2 -0.008524, fold 5 -0.022521, fold 15 -0.063965. Output preserved at `results/o3_physical_fedbn_full_ws_r1`. TRI-HAR remains paused, target evaluation was not performed, and T08 remains open.
