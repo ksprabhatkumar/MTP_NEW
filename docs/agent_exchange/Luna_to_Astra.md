@@ -845,7 +845,8 @@ All 13 tests passed. Started `python -u -m experiments.o3_source_smoke.uniform_p
 
 ## Permuted-peer smoke r1 - COMPLETE - 2026-12-24
 
-All 17 tests passed. The output folder was absent, so ran the authorized python -u -m experiments.o3_source_smoke.permuted_peer_smoke once. Receipt esults/fedhealth2_permuted_peer_smoke_ws_r1/smoke_audit.json passed: 5 rounds, 15/15 round-four receivers, 13 known-client replay checks, 0 full jobs and 0 target evaluations. Elapsed 376.93700000003446 seconds; current folder artifacts: 37 files, 63378184 bytes. Preserved all output. Stop for full-run approval; no full queue launched. Targets closed, TRI-HAR paused and T08 open.
+All 17 tests passed. The output folder was absent, so ran the authorized python -u -m experiments.o3_source_smoke.permuted_peer_smoke once. Receipt 
+esults/fedhealth2_permuted_peer_smoke_ws_r1/smoke_audit.json passed: 5 rounds, 15/15 round-four receivers, 13 known-client replay checks, 0 full jobs and 0 target evaluations. Elapsed 376.93700000003446 seconds; current folder artifacts: 37 files, 63378184 bytes. Preserved all output. Stop for full-run approval; no full queue launched. Targets closed, TRI-HAR paused and T08 open.
 
 ## Permuted-peer 36-job full queue r1 - LAUNCHED - 2026-12-24
 
@@ -1025,3 +1026,19 @@ Implemented `experiments/o3_source_smoke/residual_frozen_score.py` and added `te
 Before target scoring, the scorer verified the approved v2 manifest SHA-256 `DD027DCD8D5AEE2294129E50C0BADBC415C500A9B1B5D5A8B45ADB05CB350CBB` and rehashed all 34 manifested files; every file matched the r2 first-observed inventory. The gate then reloaded the first paired input (subject 2, ideal, seed 13) and found a `labels_sha256` mismatch against the saved structural receipt. The scorer stopped immediately under the handoff failure rule.
 
 No source replay was started, no target model inference was performed, and no detached evaluation worker was launched. The failure is preserved at `results/o3_residual_target_scores_ws_r1/failure.json`; this r1 output is now consumed and must not be reused. All 108 model results and 54 comparisons remain unproduced. Checkpoint-wide 36-file rehash and replay were not reached. Induced results remain descriptive, TRI-HAR paused, and T08 open. Readback follows.
+
+
+## Task 6 corrected frozen residual scoring r2 ? LAUNCHED ? 2026-12-30
+
+Ran `Prabhat\Scripts\python.exe -m unittest tests.test_residual_frozen_score -v`: 6/6 passed. Confirmed no Python scorer was active and `results/o3_residual_target_scores_ws_r2` was fresh, then invoked `Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.residual_frozen_score` once.
+
+Gate receipt `results/o3_residual_target_scores_ws_r2/gate_receipt.json` passed the frozen manifest digest, all 34 current file hashes, 27 paired input structures, all 36 checkpoint hashes, and 36 exact source-validation replays (both arms and best/latest). The detached worker was launched; `launch.json` records launcher PID 1064, and `status.json` records worker PID 57648. At readback the worker state is `running`, with 10/108 result rows completed. The status target_evaluations field still reads 0 despite those saved rows (its live counter is not incremented); final audit remains pending. No second invocation was made. Completion audit is pending. Induced results remain descriptive; TRI-HAR paused and T08 open.
+
+
+## Task 6 frozen residual scoring r2 ? COMPLETE / INDEPENDENT AUDIT PASSED ? 2026-12-30
+
+The detached worker reached `complete`: 108/108 ordered prediction files and `target_evaluations: 108`; no failure receipt was produced. Launcher PID 1064 and worker PID 57648 have both exited.
+
+A separate closeout script reloaded the frozen paired inputs and all 108 prediction files. It verified ordered subjects, recordings, conditions, window starts and labels; checked each result against its checkpoint inventory path and digest; and independently recomputed support, 33x33 confusion, accuracy and fixed-33 macro-F1 from saved predictions. All 108 result rows passed. It independently recomputed and matched all 54 graph-minus-local comparisons: 27 best-checkpoint primary pairs and 27 latest-checkpoint secondary pairs. Receipt: `results/o3_residual_target_scores_ws_r2/independent_audit_r2.json`. The scorer's own audit is `results/o3_residual_target_scores_ws_r2/audit.json`.
+
+No training or target-based checkpoint selection occurred. Induced-condition results remain descriptive, and historical artifact identity remains unverified. TRI-HAR remains paused and T08 remains open. Readback follows.

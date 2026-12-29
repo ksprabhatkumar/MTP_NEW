@@ -378,20 +378,34 @@ def main(argv=None):
         run_evaluation()
         return
     with queue_lock(ROOT/'results/.t11_device.lock'):
-        gate=preflight()
+        if OUTPUT.exists():
+            raise FileExistsError(f'Fresh Task 6 output required: {OUTPUT}')
+        try:
+            gate=preflight()
+        except BaseException as exc:
+            OUTPUT.mkdir(parents=True,exist_ok=False)
+            atomic_json(OUTPUT/'failure.json',{'stage':'preflight','error':repr(exc),
+                                               'target_inference_started':False,
+                                               'detached_worker_launched':False})
+            raise
         OUTPUT.mkdir(parents=True,exist_ok=False)
         atomic_json(OUTPUT/'gate_receipt.json',gate)
         atomic_json(OUTPUT/'status.json',{'state':'gates_passed','target_inference_started':False,
                                           'pid':os.getpid(),'target_evaluations':0})
         # Launch one detached child after every gate is recorded.
         import subprocess
-        log=(OUTPUT/'worker.log').open('x',encoding='utf-8')
-        child=subprocess.Popen([sys.executable,'-u','-m','experiments.o3_source_smoke.residual_frozen_score','--worker'],cwd=ROOT,
-                               stdout=log,stderr=subprocess.STDOUT,close_fds=True,
-                               creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-        atomic_json(OUTPUT/'launch.json',{'pid':child.pid,'command':[sys.executable,'-u','-m','experiments.o3_source_smoke.residual_frozen_score','--worker'],
-                                          'detached':True,'output':OUTPUT.relative_to(ROOT).as_posix()})
-        log.close()
+        try:
+            log=(OUTPUT/'worker.log').open('x',encoding='utf-8')
+            child=subprocess.Popen([sys.executable,'-u','-m','experiments.o3_source_smoke.residual_frozen_score','--worker'],cwd=ROOT,
+                                   stdout=log,stderr=subprocess.STDOUT,close_fds=True,
+                                   creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+            atomic_json(OUTPUT/'launch.json',{'pid':child.pid,'command':[sys.executable,'-u','-m','experiments.o3_source_smoke.residual_frozen_score','--worker'],
+                                              'detached':True,'output':OUTPUT.relative_to(ROOT).as_posix()})
+            log.close()
+        except BaseException as exc:
+            atomic_json(OUTPUT/'failure.json',{'stage':'detached launch','error':repr(exc),
+                                               'target_inference_started':False})
+            raise
         print(json.dumps({'launched':True,'pid':child.pid,'output':str(OUTPUT)},indent=2))
 
 
