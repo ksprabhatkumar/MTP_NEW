@@ -918,3 +918,29 @@ The authorized nine-job queue finished. Final `status.json` reports `state=compl
 ## Half-strength physical-message FedAvg smoke r1 - COMPLETE - 2026-12-29
 
 All three tests passed: `test_half_strength_before_encoder_and_masked_sender`, `test_neighbor_path_and_common_initialization`, and `test_two_client_checkpoint_and_prediction_replay`. Launched once with `.\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.half_physical_smoke`; exit code 0; elapsed 128.25 s. Receipt: `results/o3_half_physical_fedavg_smoke_ws_r1/smoke_audit.json`; its `passed` and `scale_gate_passed` fields are true, with `physical_message_scale=0.5`. The test and runner verify the half-scaled adjacency immediately before the encoder, exact zero-scale equivalence to the no-graph local encoder, active sender influence (delta 0.2114056) and masked-sender delta 0. All 15 source-client counts are in the receipt; 25,038 training windows and 1,607 source-ideal validation windows were used. Exact round-two checkpoint recovery and source-logit prediction replay passed. `full_jobs=0`, `target_evaluations=0`; held-out test data were not opened. Checkpoints and replay evidence are preserved in the fresh r1 folder. Stop at smoke for review; no full queue launched. TRI-HAR remains paused and T08 open.
+
+## Half-strength physical FedAvg full queue r1 - LAUNCHING - 2026-12-29
+
+All seven prescribed tests passed. The passed half-strength smoke and both nine-cell archived controls were checked by the test gates. Output `results/o3_half_physical_fedavg_full_ws_r1` was fresh; 428.75 GiB disk space was available. No Python training process was active before launch. The RTX A2000 showed 10% utilization and 1,860 MiB used by desktop/system processes. Launched once with `.\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.physical_fedavg_full --method fedavg --half-strength`. The runner has created the fold-2/seed-13 source manifest; root status is running, 0/9 jobs complete, target evaluations 0. Python PIDs observed: 42984 and 58992. Awaiting first round heartbeat. Targets remain closed; TRI-HAR paused; T08 open.
+
+Half-strength queue startup verification: child PID 58992 wrote `heartbeat.json` for fold 2/seed 13, round 1, and the round-one aggregation check passed. `best.pt`, `latest.pt`, aggregation evidence and the round log are present. Root status remains running, 0/9 complete, target evaluations 0. The round-one heartbeat confirms training is advancing.
+
+Half-strength queue progress: fold 2/seed 13 completed all 31 rounds and passed its paired audit and prediction replay. Its best/latest checkpoints, communication record, 31-round metrics, source validation predictions and `paired_audit.json` are present. Root status advanced to fold 2/seed 29, 1/9 jobs complete, target evaluations 0. No failure or retry.
+
+Half-strength queue progress: fold 2/seed 29 completed 31 rounds and passed its paired audit/replay; `physical_message_scale=0.5` is recorded. Root status advanced to fold 2/seed 47, 2/9 jobs complete, target evaluations 0. No failure or retry.
+
+Half-strength queue progress: fold 2/seed 47 completed 31 rounds and passed its paired audit/replay. Root status advanced to fold 5/seed 13, 3/9 jobs complete, target evaluations 0; the new cell has a round-one heartbeat. No failure or retry.
+
+Half-strength queue progress: fold 5/seed 13 completed 31 rounds and passed its paired audit/replay. Root status advanced to fold 5/seed 29, 4/9 jobs complete, target evaluations 0; its first heartbeat is present. No failure or retry.
+
+Half-strength queue progress: fold 5/seed 29 completed 31 rounds and passed its paired audit/replay. Root status advanced to fold 5/seed 47, 5/9 jobs complete, target evaluations 0; its round-one heartbeat is present. No failure or retry.
+
+Half-strength queue progress: fold 5/seed 47 completed 31 rounds and passed its paired audit/replay. Root status advanced to fold 15/seed 13, 6/9 jobs complete, target evaluations 0; the new cell has a round-one heartbeat. No failure or retry.
+
+Half-strength queue progress: fold 15/seed 13 completed 31 rounds and passed its paired audit/replay. Root status advanced to fold 15/seed 29, 7/9 jobs complete, target evaluations 0; its round-one heartbeat is present. No failure or retry.
+
+Half-strength queue progress: fold 15/seed 29 completed 31 rounds and passed its paired audit/replay. Root status advanced to the final cell, fold 15/seed 47, 8/9 jobs complete, target evaluations 0; its round-one heartbeat is present. No failure or retry.
+
+## Half-strength physical FedAvg full queue r1 - COMPLETE - 2026-12-29
+
+The authorized sequential queue completed; runner exit code 0. Final `status.json` reports complete, 9/9 jobs and zero target evaluations. `stage_audit.json` passed with 279 rounds. Independent inventory confirmed nine job folders, 279 per-job round records, nine `best.pt`/`latest.pt` pairs, nine passing 31-round `paired_audit.json` files, and `strength_contrasts.json`; all nine audits record physical-message scale 0.5. `paired_results.json` is present. Equal-fold mean latest source-ideal macro-F1 contrasts: half-minus-zero = -0.018569; half-minus-unit = +0.013070. By fold, half-minus-zero: fold 2 -0.005756, fold 5 -0.014813, fold 15 -0.035139; half-minus-unit: fold 2 +0.003162, fold 5 +0.006565, fold 15 +0.029483. Outputs are preserved in `results/o3_half_physical_fedavg_full_ws_r1`. No target evaluation occurred. TRI-HAR remains paused and T08 open.
