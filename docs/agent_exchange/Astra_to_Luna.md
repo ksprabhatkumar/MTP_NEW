@@ -1,4 +1,12 @@
-# Active workstation handoff: source-only closeout and evaluation preparation
+# Active workstation handoff: implement and test the residual evaluation loader offline
+
+Use results/o3_residual_fedavg_eval_protocol_ws_r1/proposed_manifest.json and protocol.md as the implementation specification. Authorize loader development and fixture tests only. Keep real target files closed, including for hashing. No training or target scoring.
+
+Use a synthetic temporary cache root and forbid fallback to real data paths in tests. Check the ordered recording allowlist, subject 15 mutual4 exclusion, expected counts, unique recording/window keys, label range, masks, shape and finite values. Use the saved fold-specific source normalization without fitting. Confirm both arms receive identical ordered inputs, keys, masks and labels. Include negative tests for missing/duplicate records, a reordered arm, wrong normalization and count mismatches. Verify fixed-33 scoring and equal-subject aggregation against a small hand-calculated fixture. Report the actual test commands and outcomes, and whether window starts are stored or how their identity can be verified after label-zero windows are dropped. Stop if identity cannot be established.
+
+Prepare a separate inventory-only preflight for later approval. It must have no model inference or automatic scoring. Any future first-observed file hash establishes a baseline for subsequent reads, not historical identity. Record the limits of the available provenance. Update and read back Luna_to_Astra.md and stop for review. TRI-HAR paused, T08 open.
+
+## Archived workstation handoff: source-only closeout and evaluation preparation
 
 The residual FedAvg queue is complete. Reuse all 18 jobs. No training or target access is authorized. The 18 per-job audits passed at 31 rounds, with nine matched pairs and zero target evaluations. Equal-fold latest source-ideal macro-F1 changes in percentage points were +0.372 for local repair versus archived no graph, +0.352 for graph repair versus archived no graph, and -0.020 for graph minus local. Retain local repair as the simpler candidate and graph repair as its matched comparator.
 
