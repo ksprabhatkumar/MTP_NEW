@@ -8,6 +8,12 @@ from experiments.o3_source_smoke import physical_fedavg_full as full
 
 
 class FullPhysicalTests(unittest.TestCase):
+    def test_half_strength_archived_controls(self):
+        refs = full.references('fedavg')
+        controls = full.half_controls(refs)
+        self.assertEqual(set(controls), set(refs))
+        self.assertEqual(len(controls), 9)
+
     def test_real_source_manifests_and_client_order(self):
         refs = full.references()
         for f in full.common.FOLDS:

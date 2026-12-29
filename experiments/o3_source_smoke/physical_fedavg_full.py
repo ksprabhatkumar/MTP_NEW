@@ -92,12 +92,45 @@ def checkpoint_state(cp, method):
     return cp['server']
 
 
-def run_cell(fold, seed, ref, job, deadline):
+def half_controls(refs):
+    from .half_physical_smoke import OUTPUT as half_smoke
+    smoke = read(half_smoke/'smoke_audit.json')
+    config = read(half_smoke/'config.json')
+    expected = dict(passed=True, method='fedavg', physical_message_scale=.5, scale_gate_passed=True,
+                    recovered_exactly=True, prediction_replay_exact=True, rounds=2, full_jobs=0, target_evaluations=0)
+    if (any(smoke.get(k) != v for k,v in expected.items()) or (config['fold'],config['seed']) != (2,13)
+            or smoke['counts'] != read(refs[2,13].parents[1]/'source_manifest.json')['counts']['client_windows']
+            or smoke['edge']['active_delta'] <= 0 or smoke['edge']['masked_delta'] != 0):
+        raise ValueError('Incomplete half-strength smoke')
+    stage = read(OUTPUT/'stage_audit.json')
+    if (stage['passed'],stage['jobs'],stage['rounds'],stage['target_evaluations']) != (True,9,279,0):
+        raise ValueError('Incomplete unit-strength FedAvg reference')
+    controls = {}
+    for (f,s), ref in refs.items():
+        d = OUTPUT/f'fold_{f:02d}_seed_{s}'
+        audit = read(d/'paired_audit.json')
+        if (audit['passed'],audit['fold'],audit['seed'],audit['rounds'],audit['target_evaluations']) != (True,f,s,31,0):
+            raise ValueError(f'Invalid physical reference at {d}')
+        check_orders(read(d/'metrics.json')['history'],read(ref/'metrics.json')['history'])
+        with np.load(d/'predictions/round31.npz') as full, np.load(ref/'predictions/source_validation_ideal.npz') as none:
+            for key in ('subjects','recordings','window_starts','scenarios','labels'):
+                np.testing.assert_array_equal(full[key],none[key])
+        controls[f,s] = audit['physical_minus_none']
+    return controls
+
+
+def run_cell(fold, seed, ref, job, deadline, *, full_delta=None):
     f = fold['test_subject']
     cfg = build_config(f,seed)
     method = ref.name
     cfg.update(experiment=f'physical_graph_clean_{method}', methods=[method])
     cfg['model']['arm'] = 'physical_clean'
+    factory = physical_model
+    if full_delta is not None:
+        from .half_physical_smoke import half_model
+        factory = half_model
+        cfg.update(experiment='half_physical_graph_clean_fedavg')
+        cfg['model'].update(arm='half_physical_clean', physical_message_scale=.5)
     manifest = read(ref.parents[1]/'source_manifest.json')
     check_manifest(fold, manifest, ref)
     initial = common.initial_state(seed)
@@ -130,7 +163,7 @@ def run_cell(fold, seed, ref, job, deadline):
         if time.time() >= deadline-120:
             raise TimeoutError('Workstation time reserve reached')
     m = run_federated(fold, initial,method,job,cfg,heartbeat=job/'heartbeat.json',
-          aggregation_observer=observe, evaluate_known_self=False,allow_existing_output=True,model_factory=physical_model)
+          aggregation_observer=observe, evaluate_known_self=False,allow_existing_output=True,model_factory=factory)
     base = read(ref/'metrics.json')
     check_orders(m['history'],base['history'])
     deltas = {}
@@ -138,7 +171,7 @@ def run_cell(fold, seed, ref, job, deadline):
         cp = torch.load(job/f'{name}.pt',map_location='cpu',weights_only=False)
         if cp['round'] != epoch or cp['config'] != cfg:
             raise ValueError('Checkpoint identity mismatch')
-        model = physical_model(checkpoint_state(cp,method),'cuda')
+        model = factory(checkpoint_state(cp,method),'cuda')
         scores, logits = common.evaluate_part(model,v,'cuda',job/'predictions'/'round31.npz' if name=='latest' else None)
         if name=='best':
             if epoch != 1+int(np.argmax([r['source_validation_ideal']['macro_f1'] for r in m['history']])):
@@ -153,6 +186,10 @@ def run_cell(fold, seed, ref, job, deadline):
                 raise ValueError('Replayed score differs')
             deltas[name][metric] = scores[metric]-other[metric]
     result = dict(passed=True,fold=f,seed=seed,rounds=31,physical_minus_none=deltas,target_evaluations=0)
+    if full_delta is not None:
+        result.update(physical_message_scale=.5,half_minus_none=deltas,half_minus_full={
+            epoch:{metric:value-full_delta[epoch][metric] for metric,value in scores.items()}
+            for epoch,scores in deltas.items()})
     atomic_json(job/'paired_audit.json',result)
     return result
 
@@ -160,9 +197,17 @@ def run_cell(fold, seed, ref, job, deadline):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--method', choices=['fedavg','fedbn'], default='fedavg')
-    method = parser.parse_args(argv).method
+    parser.add_argument('--half-strength', action='store_true')
+    args = parser.parse_args(argv)
+    method = args.method
+    if args.half_strength and method != 'fedavg':
+        parser.error('Half-strength queue requires FedAvg')
     output = OUTPUT if method == 'fedavg' else common.ROOT/'results/o3_physical_fedbn_full_ws_r1'
     refs = references(method)
+    controls = {}
+    if args.half_strength:
+        controls = half_controls(refs)
+        output = common.ROOT/'results/o3_half_physical_fedavg_full_ws_r1'
     with queue_lock(common.ROOT/'results/.t11_device.lock'):
         output.mkdir(exist_ok=False)
         status = dict(state='running',completed_jobs=0,target_evaluations=0)
@@ -180,12 +225,18 @@ def main(argv=None):
                     name = f'fold_{f:02d}_seed_{seed}'
                     status.update(current_job=name)
                     atomic_json(output/'status.json',status)
-                    rows.append(run_cell(fold,seed,refs[f,seed],output/name,deadline))
+                    rows.append(run_cell(fold,seed,refs[f,seed],output/name,deadline,
+                                         full_delta=controls.get((f,seed))))
                     status['completed_jobs'] = len(rows)
                     atomic_json(output/'paired_results.json',rows)
                 del fold
             means = {f:mean(r['physical_minus_none']['latest']['macro_f1'] for r in rows if r['fold']==f)
                      for f in common.FOLDS}
+            if args.half_strength:
+                by_fold = {contrast:{f:mean(r[contrast]['latest']['macro_f1'] for r in rows if r['fold']==f)
+                           for f in common.FOLDS} for contrast in ('half_minus_none','half_minus_full')}
+                atomic_json(output/'strength_contrasts.json',dict(by_fold=by_fold,
+                            equal_fold_mean={k:mean(v.values()) for k,v in by_fold.items()}))
             if method == 'fedbn':
                 prior = read(OUTPUT/'paired_results.json')
                 avg = {(r['fold'],r['seed']):r for r in prior if r['passed'] and r['target_evaluations']==0}

@@ -1,4 +1,19 @@
-# Active workstation authorization: half-strength physical-message FedAvg smoke only
+# Active workstation authorization: nine half-strength physical-message FedAvg training jobs
+
+The half-strength GPU smoke passed. Reuse its receipt and both archived FedAvg controls (no graph and unit-strength physical graph). From the synced workstation checkout, verify the GPU is available and the output directory is fresh. Run once in a durable session:
+
+```powershell
+.\Prabhat\Scripts\python.exe -m unittest -v tests.test_physical_fedavg_full tests.test_physical_fedavg_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Physical federation tests failed' }
+.\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.physical_fedavg_full --method fedavg --half-strength
+if ($LASTEXITCODE -ne 0) { throw 'Preserve stopped queue and report failure' }
+```
+
+Fresh output: results/o3_half_physical_fedavg_full_ws_r1. Folds 2/5/15 by seeds 13/29/47, 31 rounds each, 15 source clients per fold, mag+dot, clean CE, unchanged self contribution, physical neighbor scale 0.5. Use only source ideal validation. Freeze both round-31 fixed-33 macro-F1 contrasts: half minus zero and half minus one. Average seeds within each fold then weight folds equally. Positive half-minus-one alone only demonstrates recovery relative to the stronger mixing setting. Accuracy and earliest-best checkpoints are secondary. This midpoint was chosen after inspection of previous source results.
+
+Check all seven tests and both matched reference grids before launch. Verify 279 round records, nine best/latest pairs carrying physical_message_scale=0.5, nine paired audits, replay, strength_contrasts.json and zero target evaluations. Record PID/output at launch, final status or failure in Luna_to_Astra.md and read back. Stop on failure. Do not rerun either baseline. Keep targets closed, TRI-HAR paused and T08 open.
+
+## Completed half-strength smoke
 
 Both full physical-graph queues are complete. On fold 15, the seed-averaged FedBN physical-minus-none source-ideal macro-F1 differences at rounds 1, 5, 10, 20 and 31 were +0.216, −0.759, −7.688, −6.460 and −6.397 percentage points. The largest supported round-31 class F1 losses were activity IDs 11 (−33.78), 4 (−27.70) and 16 (−25.69). These source diagnostics identify a persistent loss but do not identify its cause. Local BN changed the average graph effect by only −0.003 points.
 
