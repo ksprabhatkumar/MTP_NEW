@@ -1,4 +1,19 @@
-# Active workstation authorization: nine physical-graph FedBN source-only jobs
+# Active workstation authorization: half-strength physical-message FedAvg smoke only
+
+Both full physical-graph queues are complete. On fold 15, the seed-averaged FedBN physical-minus-none source-ideal macro-F1 differences at rounds 1, 5, 10, 20 and 31 were +0.216, −0.759, −7.688, −6.460 and −6.397 percentage points. The largest supported round-31 class F1 losses were activity IDs 11 (−33.78), 4 (−27.70) and 16 (−25.69). These source diagnostics identify a persistent loss but do not identify its cause. Local BN changed the average graph effect by only −0.003 points.
+
+Use one prespecified midpoint to test the strength of sensor mixing with FedAvg. Keep the self term and all learned parameters; multiply only the row-normalized physical adjacency by 0.5 immediately before the encoder. Existing no-graph and full physical FedAvg provide the zero- and unit-strength references. The midpoint is an exploratory choice after reviewing the source results. Avoid a coefficient sweep. Proceed only with the engineering smoke below.
+
+```powershell
+.\Prabhat\Scripts\python.exe -m unittest -v tests.test_physical_fedavg_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Physical-message tests failed' }
+.\Prabhat\Scripts\python.exe -u -m experiments.o3_source_smoke.half_physical_smoke
+if ($LASTEXITCODE -ne 0) { throw 'Preserve smoke failure and report' }
+```
+
+Launch once after sync in fresh results/o3_half_physical_fedavg_smoke_ws_r1. Fold 2, seed 13, all 15 source clients, mag+dot, clean CE, 31-round schedule, two training rounds plus replay of round two. Verify actual half-scaled adjacency, zero-scale equivalence to the no-graph local encoder, sender masking, exact recovery, deterministic source-logit replay and zero target evaluations. Record counts, timing and receipt or failure in Luna_to_Astra.md and read back. Stop even on success. Full training needs separate approval. If pursued, freeze the existing nine fold/seed pairs, fixed round-31 source-ideal macro-F1, and both reference contrasts before launch. Keep targets closed, TRI-HAR paused and T08 open.
+
+## Completed physical FedBN queue
 
 Reuse the passed FedBN smoke, archived no-graph FedBN controls and completed physical FedAvg results. Fold 2/seed 13 smoke verified 15 clients, five local BN state entries, exact recovery and source prediction replay. The final run scores the sample-count-weighted source BN reference on ideal source validation. Primary endpoint: round-31 physical minus no-graph macro-F1 within FedBN. Report its difference from the matched FedAvg graph effect by fold and seed. Earliest-best scores and accuracy are secondary.
 

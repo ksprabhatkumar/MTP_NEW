@@ -25,6 +25,8 @@ class TemporalFactorial(PredictiveRepair):
         x = x * a[:, None, :, None]
         adjacency = self.physical[None] * a[:, None, :]
         adjacency = self.row_normalize(adjacency)
+        if hasattr(self, 'physical_message_scale'):
+            adjacency = adjacency * self.physical_message_scale
         adjacency = adjacency[:, None].expand(-1, t, -1, -1).reshape(b*t, n, n)
         z = self.encoder(x.reshape(b*t, n, -1), adjacency).reshape(b, t, n, -1)
         return z * a[:, None, :, None]

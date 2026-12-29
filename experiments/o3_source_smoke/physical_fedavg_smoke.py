@@ -44,13 +44,13 @@ def verify_edges(model, x):
     return dict(receiver=receiver, sender=sender, active_delta=active, masked_delta=0)
 
 
-def run(fold, output, device='cuda', *, local_bn=False):
+def run(fold, output, device='cuda', *, local_bn=False, model_factory=physical_model):
     subjects = sorted(fold['client_subjects'])
     clients = {s:fold['clients'][s]['train'] for s in subjects}
     counts = [len(clients[s]['y']) for s in subjects]
     initial = common.initial_state(13)
     common.seed_all(13)
-    model = physical_model(initial, device)
+    model = model_factory(initial, device)
     edge = verify_edges(model, clients[subjects[0]]['x'][:4].to(device))
     opts = {s:common.optimizer_for(model) for s in subjects}
     sched = {s:common.scheduler_for(opts[s],31) for s in subjects}
