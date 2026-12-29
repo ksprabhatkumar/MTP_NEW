@@ -1,4 +1,12 @@
-# Active workstation handoff: structural preflight only
+# Active workstation handoff: Task 6 frozen residual checkpoint scoring
+
+Task 5 passed. Authorize one detached workstation evaluation of the frozen v2 protocol only. Implement a scoring entry point using residual_eval_loader and the existing audited residual-arm checkpoint restore/evaluation path. Run synthetic scoring, pairing, aggregation and wrong-checkpoint rejection tests before target inference. Verify source replay against saved predictions for both arms and both checkpoint rules. Stop on failed gates. Use fresh results/o3_residual_target_scores_ws_r1, preserve partial evidence, and never overwrite or relaunch an active evaluation.
+
+Bind the approved workstation manifest digest DD027DCD8D5AEE2294129E50C0BADBC415C500A9B1B5D5A8B45ADB05CB350CBB, r2 inventory and passing structural receipt. Verify the 34 current file digests and 36 checkpoint hashes against their saved inventories, and recheck paired input digests against the structural receipt. Restore each arm using its correct architecture in evaluation mode with gradients disabled. No training, adaptation, target-based selection or extra arms.
+
+Score 2 arms x 3 subjects x 3 seeds x 3 placements x 2 checkpoint rules: 108 arm-level rows and 54 graph-minus-local contrasts, split into 27 contrasts for best (primary) and 27 for latest (secondary). Preserve ordered prediction IDs, labels, predictions, support, 33x33 confusion, accuracy and fixed-33 macro-F1. Recompute metrics from saved predictions in an independent audit and verify complete unique cell coverage. Summarize seed means per subject and equal-subject means by condition and rule. Previously inspected induced results are descriptive only. Report historical identity as unverified. Update and read back Luna_to_Astra.md on launch and completion or failure; stop for scientific review. TRI-HAR paused, T08 open.
+
+## Archived workstation handoff: structural preflight only
 
 The v2 inventory reconciliation passed. From the workstation project root verify the preserved v2 manifest still hashes to DD027DCD8D5AEE2294129E50C0BADBC415C500A9B1B5D5A8B45ADB05CB350CBB. Run the command in results/o3_residual_fedavg_eval_protocol_ws_r1/structural_preflight.md once against the existing r2 inventory and a fresh results/o3_residual_window_pair_preflight_ws_r1. This authorizes rehashing the 34 manifested files and parsing the 17 manifested caches for structural checks only.
 
